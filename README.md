@@ -136,7 +136,7 @@ The two bounds refer to different tests.
 
 ## Companion preprints
 
-- [Reconstructing trees with at least three edges of maximum split size](https://github.com/top-ace/stanley-tree-m3) · v2.0.0 · [Zenodo DOI 10.5281/zenodo.25526420](https://doi.org/10.5281/zenodo.25526420)
+- [Reconstructing trees with at least three edges of maximum split size](https://github.com/top-ace/stanley-tree-m3) · v3.0.0 (100% Lean 4.36 verified) · [Zenodo DOI 10.5281/zenodo.25651282](https://doi.org/10.5281/zenodo.25651282)
 - [Four structural reductions for the chromatic symmetric function of a tree](https://github.com/top-ace/stanley-tree-reductions) · v1.0.0 · [Zenodo DOI 10.5281/zenodo.25647288](https://doi.org/10.5281/zenodo.25647288)
 
 ## License and contact
