@@ -6,6 +6,7 @@
 </p>
 
 <p align="center">
+  <a href="https://doi.org/10.5281/zenodo.25647819"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25647819-007EC6?style=flat-square&logo=zenodo&logoColor=white" alt="DOI · 10.5281/zenodo.25647819"></a>
   <a href="main.pdf"><img src="assets/pdf.svg" alt="Preprint PDF · 74 pages"></a>
   <a href="CITATION.cff"><img src="assets/version.svg" alt="Release · v1.0.0"></a>
   <a href="https://orcid.org/0009-0002-6707-6889"><img src="assets/orcid.svg" alt="ORCID · 0009-0002-6707-6889"></a><br>
@@ -16,6 +17,8 @@
 </p>
 
 <p align="center">
+  <a href="https://doi.org/10.5281/zenodo.25647819"><strong>Zenodo v1.0.0</strong></a> ·
+  <a href="https://doi.org/10.5281/zenodo.25647818">All versions</a> ·
   <a href="main.pdf"><strong>Read the paper</strong></a> ·
   <a href="main.tex">LaTeX source</a> ·
   <a href="code/README.md">Python checks</a> ·
@@ -116,15 +119,20 @@ The two bounds refer to different tests.
 [CITATION.cff](CITATION.cff) provides the citation metadata for this version.
 
 ```bibtex
-@unpublished{YanDiameterSeven2026,
-  author = {Yan, Shuhao},
-  title  = {Trees of diameter seven are determined by their chromatic symmetric functions},
-  year   = {2026},
-  month  = dec,
-  note   = {Preprint, December 26, 2026, v1.0.0},
-  url    = {https://github.com/top-ace/stanley-tree-diameter7}
+@misc{YanDiameterSeven2026,
+  author    = {Shuhao Yan},
+  title     = {Trees of diameter seven are determined by their chromatic symmetric functions},
+  year      = {2026},
+  month     = dec,
+  version   = {1.0.0},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25647819},
+  url       = {https://doi.org/10.5281/zenodo.25647819}
 }
 ```
+
+- **Version 1.0.0 DOI:** [10.5281/zenodo.25647819](https://doi.org/10.5281/zenodo.25647819)
+- **All-versions Concept DOI:** [10.5281/zenodo.25647818](https://doi.org/10.5281/zenodo.25647818)
 
 ## Companion preprints
 
