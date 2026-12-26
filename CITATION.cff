@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+message: "Please cite the preprint when using this manuscript, its verification programs or its Lean proofs."
+title: "Trees of diameter seven are determined by their chromatic symmetric functions"
+type: software
+authors:
+  - family-names: Yan
+    given-names: Shuhao
+    affiliation: "Nankai University, Tianjin, China"
+    orcid: "https://orcid.org/0009-0002-6707-6889"
+    email: "topaace@gmail.com"
+contact:
+  - family-names: Yan
+    given-names: Shuhao
+    affiliation: "Nankai University, Tianjin, China"
+    orcid: "https://orcid.org/0009-0002-6707-6889"
+    email: "2612088@mail.nankai.edu.cn"
+version: "v1.0.0"
+date-released: "2026-12-26"
+url: "https://github.com/top-ace/stanley-tree-diameter7"
+repository-code: "https://github.com/top-ace/stanley-tree-diameter7"
+license:
+  - CC-BY-4.0
+  - MIT
+  - Apache-2.0
+license-url: "https://github.com/top-ace/stanley-tree-diameter7/blob/v1.0.0/LICENSE"
+keywords:
+  - chromatic symmetric function
+  - tree reconstruction
+  - algebraic combinatorics
+  - Lean 4
+preferred-citation:
+  type: unpublished
+  title: "Trees of diameter seven are determined by their chromatic symmetric functions"
+  authors:
+    - family-names: Yan
+      given-names: Shuhao
+      affiliation: "Nankai University, Tianjin, China"
+      orcid: "https://orcid.org/0009-0002-6707-6889"
+      email: "topaace@gmail.com"
+  year: 2026
+  month: 12
+  version: "v1.0.0"
+  notes: "Preprint, December 26, 2026."
+  url: "https://github.com/top-ace/stanley-tree-diameter7"

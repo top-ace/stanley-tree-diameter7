@@ -1,0 +1,232 @@
+\section{Two zero centres in a single star}\label{sec:two-star}
+
+Both centres are now zero. We first suppose $\nu=1$. By
+Proposition~\ref{prop:forest} there are no isolates. For each zero
+vertex $j$ put
+\[
+ T_j=\sum_{v\sim j,\ h_v>0}Y^{d_v}Z^{h_v},
+ \qquad F_j(Z)=T_j(1,Z).
+\]
+Here every positive vertex has at most one zero neighbour, so the
+weighted sum of Lemma~\ref{lem:incidence} is available. Continue to
+write $a=(Y-Z)/(Z-1)$, $f_p=1+aY^p$.
+
+\subsection{The zero forest is one edge}
+
+\begin{prop}\label{prop:two-edge}
+If $F$ consists of the central edge, the tree is determined.
+\end{prop}
+\begin{proof}
+Let $d=d_A\le e=d_B$. Both sides have positive children.
+Write $R_J=\prod_{v\sim J,\ h_v>0} YK_{d_v,h_v}$ for each side.
+The terms selecting just one or both zero vertices in~\eqref{eq:subset},
+together with the incidence sum, give
+\begin{align}
+ &(1-Y^{-e})T_A+(1-Y^{-d})T_B,\label{eq:edgeinc}\\
+ &(1+XY^{e-1})R_A+(1+XY^{d-1})R_B-(1+X/Y)R_A R_B.\label{eq:edgeratio}
+\end{align}
+In the second expression we removed the term with neither centre in
+state $*$ and divided by $g$. When $d=e$, \eqref{eq:edgeinc}
+determines $T_A+T_B$ and hence $R_A R_B$. Then~\eqref{eq:edgeratio}
+determines the sum. Recover the unordered pair and use
+$[X]R_A=Y^d(Y^{-1}-1)T_A$ and its counterpart.
+
+Let $e>d$. Since all positive child types are known in aggregate,
+write $\Delta(T_A+T_B)=\delta(Z)$. By~\eqref{eq:edgeinc},
+\[
+ \Delta T_A=-\delta Y^{e-d}\frac{Y^d-1}{Y^{e-d}-1}.
+\]
+If $\delta\ne0$, then $s=e-d$ divides $d$ and the change is
+$-\delta(Y^s+\cdots+Y^d)$ with step $s$. All change of direct
+terminal counts by label is at $B$. If $B$ branches in $H$,
+Proposition~\ref{prop:rows} identifies its row by $e$, impossible.
+Otherwise $B$ has a unique positive child. Since $\delta(1)=0$,
+each indicated exponent would require a child in both candidates.
+Thus $s=d,e=2d$ and that child has size $d$.
+
+For $d\ge2$, the first $Y$ coefficient of $R_A$ is unchanged since
+only labels of size-$d$ children could change and their factors
+start with $Y$. Both $R_A,R_B$ vanish at $Y=0$ since both sides
+have a child. In~\eqref{eq:edgeratio} compare $[Y]$ to see that
+\[
+ (1-X[Y]R_A)\prod_{\ell\in c_B}\frac{XZ^\ell}{1+XZ^\ell}
+\]
+is unchanged. The first factor is nonzero at $X=0$.
+The poles in $X$ therefore give $c_B$, a contradiction.
+For $d=1$ the change requires one size-one child at each centre.
+There are three terminal vertices including the one at $B$.
+The number of pairs at distance seven is the product of the labels
+at the two children. Dividing the product of all three labels by it
+identifies the remaining label. Thus $\delta=0$ and both $T_J$ are
+known.
+
+Corollary~\ref{cor:side-deriv} gives total aggregates. For $d\ne e$
+the two selected weights at $X=0$ differ by $a(Y^d-Y^e)$, so the
+side aggregates are known as well. Propositions~\ref{prop:starfinish}
+and~\ref{prop:edge} finish.
+\end{proof}
+
+\subsection{Identifying a distinguished leaf of the zero star}
+
+Let $A$ be the star centre of weight $d$, with $q\ge2$ star leaves
+of weights $p_i$. The second centre $B$, of weight $b$, is one of
+these leaves and has positive children. Put
+\[
+ D(Y,Z)=\sum_{v\sim B,\ h_v>0,\ d_v>0}(Y^{d_v}-1)Z^{h_v}.
+\]
+Define $D_{\rm tot}$ by the same sum over all positive children.
+Then $T_B=F_B+D$, $T_A=F_A+D_{\rm tot}-D$. Other star leaves
+satisfy $T_i=F_i$. By the highest pole in Lemma~\ref{lem:incidence}
+we know the multiset of first coordinates of the positive children
+at $B$, hence their number $r\ge1$ and the number $m$ at $A$.
+The star layer is $G(L)$ on $q$ forms
+$L_i=\sum_{v\sim i,\ h_v>0} x_{h_v}$, by Lemma~\ref{lem:top}.
+In particular $\sum_i F_i$ is known.
+
+\begin{lemma}\label{lem:starweight}
+The weight $b$ is determined.
+\end{lemma}
+\begin{proof}
+At $V=X$ set $V_j=Y^{d_j}\prod_{v\sim j,\ h_v>0}K_{d_v,h_v}$.
+Conditioning on $A$, the expression~\eqref{eq:subset} is
+\begin{equation}\label{eq:selectedstar}
+\begin{split}
+ \mc P={}&\prod_i(1+XY^{p_i}+gV_i)
+     +XY^d\prod_i(1+XY^{p_i}+gV_i/Y)\\
+ &+gV_A\prod_i(1+XY^{p_i-1}-(1+X/Y)V_i).
+\end{split}
+\end{equation}
+Put $L=(Y+X)/(1+X)$. At $Z=1$ we have $V_i=L^{p_i}$, with the
+additional factor
+\[
+ D_*=\prod_{v\sim B,\ h_v>0,\ d_v>0}
+    \frac{Y(1+XY^{d_v-1})}{(1+XY^{d_v})L}
+\]
+on row $B$. It is known and has pole order $r$ at $X=-Y$.
+Also $V_A|_{Z=1}$ is known and regular there, since the remaining
+positive child sizes are known and $d\ge q-1$.
+
+Compare two different choices $b,b'$. Take the linear coefficient
+in $Z-1$ of $\mc P/g^q$ and divide by $L^{\sum p_i}D_*$.
+Selecting all leaves in the first two products gives a difference of
+$(1+XY^{d-q})\Delta\sum_i\dd_Z\log V_i|_{Z=1}$, with at most a
+simple pole at $X=-Y$. Omitting exactly one selected leaf gives
+the difference
+\[
+ \frac{(1+XY^{d-q+1})(D_*^{-1}-1)}{(1+X)(Y-1)}
+      \left(\frac{1+XY^b}{L^b}-\frac{1+XY^{b'}}{L^{b'}}\right).
+\]
+This has pole order $\max(b,b')\ge2$ since $d-q+1\ge0$.
+Only for $q=2$ can the last product in~\eqref{eq:selectedstar}
+also contribute. Its terms using zero or two $V_i$ agree at $Z=1$.
+Terms using one $V_i$ have the extra factor $1+X/Y$ and the
+remaining reciprocal has pole order at most $\max(b,b')$.
+The highest pole is therefore impossible.
+\end{proof}
+
+\begin{lemma}\label{lem:star-types}
+The types on the two sides and the aggregates of the forms $L_i$
+at each weight are determined.
+\end{lemma}
+\begin{proof}
+Use $W_A,W(p)$ for the centre and leaf weights in~\eqref{eq:starW}.
+Let $M=\Delta F_A$ and $D_p^0=\Delta\sum_{p_i=p}F_i$.
+We have $\sum_p D_p^0=0$ and
+\begin{equation}\label{eq:star-type}
+ W_A M+\sum_p W(p)D_p^0+(W(b)-W_A)\Delta D=0 .
+\end{equation}
+Here $W(b)-W_A\ne0$ by its pole of order $q$ at $Z=1$.
+From the first variation of $G$ in Lemma~\ref{lem:columns}, followed
+by $z_i=Z^i$, we have $\sum_p D_p^0 P_0(v)/(v+p)$ constant in $v$,
+where $P_0=\prod_i(v+p_i)$. With a repeated size all $D_p^0$ vanish.
+Otherwise
+\[
+ D_p^0=\lambda(Z) u_p,\qquad u_p=1/\prod_{s\ne p}(s-p),
+ \qquad \sum_p u_p=0.
+\]
+In expressions involving $\lambda$ we take this term to be absent
+when sizes repeat.
+
+If $m=0$, $\Delta D=0$. As $Y\to\infty$ the ratios $W(p)/W_A$
+have a common finite limit by $d\ge q-1$ and~\eqref{eq:starW}.
+Thus $M=0$. For distinct sizes the smallest size gives the unique
+lowest term of $\sum u_p W(p)$ at zero, so $\lambda=0$.
+
+Let $m>0,b=d$. For $\lambda\ne0$ sizes are distinct, with minimum
+at most $d$. A smaller minimum contributes the sole lowest power
+in~\eqref{eq:star-type}. If the minimum equals $b=d$, then
+\[
+ W(b)-W_A=aY^b\left(\prod_{i\ne B}f_{p_i}
+                            -\prod_{i\ne B}(1-Y^{p_i})\right)
+\]
+has order at least $b+p'$ at zero, with $p'$ the next size.
+The $Y^b$ comparison gives $M=-\lambda u_b$ and the $Y^{p'}$
+comparison then forces $\lambda=0$. Even with repeated sizes the
+display has order greater than $d$, giving $M=0$ and then $\Delta D=0$.
+
+Let $m>0,b\ne d$. The branching row at $A$ is identified by weight,
+so $M=\Delta D(0,Z)$. Divide~\eqref{eq:star-type} by $a^q Y^{\sum p_i}$
+and expand at $Z=1$. The multiplier of $\Delta D$ has constant one,
+and that of $M$ has zero constant. The coefficient multiplying
+$\lambda$ has zero constant and linear term in $Z-1$ equal to
+\[
+ -\frac{\sum_p u_pY^{-p}}{Y-1}
+ \quad(q\ge3),\qquad
+ -(1-Y^d)\frac{\sum_p u_pY^{-p}}{Y-1}\quad(q=2).
+\]
+This follows by expanding the omitted factor in~\eqref{eq:starW}.
+For two leaves use $W(p)-W(s)=a(Y^p-Y^s)(1-Y^d)$.
+It has a pole at $Y=0$ from the largest $p$. The first change in
+$\Delta D$ is polynomial in $Y$, and $M$ cannot change earlier.
+Thus neither unequal leading orders nor equal ones can cancel.
+This gives $\lambda=\Delta D=M=0$. The positive powers in $D$
+give the types at $B$, hence all types at $A$ by subtraction.
+The value $F_A$ also gives the direct terminals of $A$.
+\end{proof}
+
+\begin{prop}\label{prop:two-star}
+When both centres are zero and $F$ is a star with at least two leaves,
+the tree is determined.
+\end{prop}
+\begin{proof}
+It remains to mark row $B$ among the leaves of its weight.
+For nonconstant sizes Lemmas~\ref{lem:star-types} and~\ref{lem:columns}
+give the unordered rows. For constant sizes we have their first $q-1$
+elementary functions.
+
+In~\eqref{eq:selectedstar} first pretend all positive neighbours of
+$B$ are terminals with the same labels. Return to the actual sum
+by multiplying $V_B$ by
+$D_0=\prod_{v\sim B,\ h_v>0,\ d_v>0} K_{d_v,h_v}/K_{0,h_v}$,
+which is known with $[X]D_0=(Y^{-1}-1)D$.
+If $b$ occurs only once, its aggregate marks it. Otherwise take
+$i_0\ne B$ of the same weight. At $X^2$ the correction to the
+difference of the two hypothetical sums is
+\begin{equation}\label{eq:markstar}
+ (Y^{-1}-1)^2 D\,\Delta F_B\,aY^b
+  \left(\prod_{i\notin\{B,i_0\}}f_{p_i}
+      -Y^d\prod_{i\notin\{B,i_0\}}(1-Y^{p_i})\right).
+\end{equation}
+Indeed $D_0-1$ consumes one order. In the first product the change
+at $B$ and the opposite total change at its peers leave the multiplier
+$f_b-aY^b=1$. In the last product the corresponding subtraction is
+$(1-Y^b)-(-Y^b)=1$. The middle product already has a factor $X$.
+This gives~\eqref{eq:markstar}, whose bracket is one at $Y=0$.
+
+The hypothetical sums agree through order two if the rows are known
+or $q\ge3$, since in the constant-size case the first two moments
+suffice. Hence $\Delta F_B=0$. If $q=2$ with equal sizes, the
+hypothetical second difference by~\eqref{eq:bernoulli} is
+$(Y^{-1}-1)^2aY^b(1-Y^d)\Delta\sum_i F_i^2/2$.
+After adding~\eqref{eq:markstar} and cancelling the common factor,
+positive powers of $Y$ in $D$ again force $\Delta F_B=0$.
+
+This marks $L_B$ and identifies its direct terminals after removal
+of its positive child types. Dividing the elementary product by
+the known linear factor, or recursively subtracting its coefficients,
+recovers all elementary functions of the other $q-1$ forms.
+Their rows are therefore known. The two selected weights of
+Corollary~\ref{cor:side-deriv} differ already at $X=0$, by
+$W_A-W(b)\ne0$. The corollary gives the separate aggregates.
+Apply Propositions~\ref{prop:starfinish} and~\ref{prop:edge}.
+\end{proof}

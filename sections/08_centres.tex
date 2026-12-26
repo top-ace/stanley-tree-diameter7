@@ -1,0 +1,231 @@
+\section{Recognizing two positive centres}\label{sec:heads}
+
+Return to $\nu=0$, and let $D$ be the forest induced by the positive
+vertices of $K$, known component by component through
+Lemma~\ref{lem:peel}. If both centres are positive, $D$ has just one
+nonsingleton component. Its diameter is five when both sides have a
+positive child, three or four when just one side does, and at most
+three when neither does. In the last case $H$ has just two positive
+vertices. If there is a zero centre, all its children are positive
+and give separate nonsingleton stars in $D$. Thus a unique
+nonsingleton component of diameter at least three excludes a zero
+centre. We must distinguish the two positive vertices of $H$ in
+the remaining small-diameter case.
+
+\subsection{A degeneration with a vanishing centre factor}
+
+For $i\in H$ put
+\[
+ A_i(s)=\prod_{\ell\in c_i}(s-\ell),\quad
+ P_i=\prod_{\ell\in c_i}(1+XZ^\ell),\quad
+ N_i^*=\prod_{\ell\in c_i}(1+VZ^\ell),\quad
+ D_i=\prod_{\ell\in c_i}(Y+XZ^\ell).
+\]
+These are local three-colour quantities, separate from the star
+series. At a positive centre, a child $i$ contributes, conditional
+on the centre being in state $0$ or $1$, respectively,
+\begin{equation}\label{eq:child}
+ U_i=P_i+XY^{p_i}Z^{h_i}N_i^*+\ind{h_i=0}gD_i,\qquad
+ \widehat U_i=P_i+VY^{p_i}Z^{h_i}N_i^*+\ind{h_i=0}gD_i/Y .
+\end{equation}
+This follows by summing the terminals in~\eqref{eq:three}.
+With two positive centres set $L_J=P_J\prod_{i\sim J}U_i$ and
+$R_J=XY^{d_J}Z^{h_J} N_J^*\prod_{i\sim J}\widehat U_i$,
+where the products index only children. Then
+\begin{equation}\label{eq:positive}
+ \FF=L_A L_B+R_A L_B+L_A R_B+W R_A R_B.
+\end{equation}
+
+Use the substitution
+\begin{equation}\label{eq:degenerate}
+ Z=1+\epsilon,\quad X=-1+\alpha\epsilon,\quad V=-1+\beta\epsilon,
+ \qquad g=Y\beta-\alpha Z.
+\end{equation}
+Let $\Lambda$ count terminals at positive vertices of $H$.
+If the zero children number $b$ and have total size $M_0$, put
+$C_0=(Y\beta-\alpha)^b(Y-1)^{M_0}$.
+For a positive vertex of $H$ write $t_i=p_i$ at a child and
+$t_J=p_J+m_J=d_J-b_J$ at a centre. Formula~\eqref{eq:child} gives
+\begin{equation}\label{eq:reg}
+ [\epsilon^\Lambda]\FF/C_0
+   =\prod_{i\in H,\ h_i>0}\big(A_i(\alpha)-Y^{t_i}A_i(\beta)\big).
+\end{equation}
+Indeed $P_i,N_i^*$ start at order $p_i$ with coefficients
+$A_i(\alpha),A_i(\beta)$. A zero child starts with its third-state
+term, reducing its selected centre exponent by one. Also $W\to1$.
+
+\begin{lemma}\label{lem:cancel}
+Suppose $p_A=m_A=0$. Write $x=h_A$, let $b_1$ count the zero
+children of size one at $A$, and let $L$ be their terminal label sum.
+Set
+\[
+ a(s)=s-x+b_1-\frac{(Y-1)L}{Y\beta-\alpha}.
+\]
+Then the coefficient of $\epsilon^{\Lambda+1}$ in $\FF$, divided by
+$C_0$, is
+\begin{equation}\label{eq:cancel}
+ \big(a(\alpha)A_B(\alpha)-a(\beta)Y^{t_B}A_B(\beta)\big)
+ \prod_{i\text{ positive child}}
+                \big(A_i(\alpha)-Y^{p_i}A_i(\beta)\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Divide each zero child contribution at $A$ by $gD_i$, with an extra
+factor $1/Y$ removed when the centre is selected. Its two residual
+factors start at one. Only size one can affect the linear coefficient.
+For a single label $\ell$ their respective linear coefficients are
+\[
+ u_\ell=-\frac1{Y-1}+\frac{\ell}{Y\beta-\alpha},
+ \qquad Yu_\ell .
+\]
+The state sum at $A$ has zero constant. Its linear coefficient is
+$\alpha-x+\sum(1-Y)u_\ell$ or $\beta-x+\sum(1-Y)u_\ell$
+according to the state of $B$, since $WX=V$. All common factors
+therefore enter only through their leading coefficients.
+\end{proof}
+
+\subsection{When a child could replace a centre}
+
+\begin{prop}\label{prop:recognize}
+The two-positive-centre condition is determined among trees of
+diameter seven.
+\end{prop}
+\begin{proof}
+By the opening observations suppose the two positive vertices in $H$
+are the two centres, in configuration I. A possible rival II has a
+zero centre $C$ with exactly one positive child $J$, a positive
+centre $B'$ with only zero children and no terminals, and no other
+positive vertices in $H$. Indeed each positive child at $C$ forms
+a separate star, and $B'$ must be isolated in $D$. Write $n$ for
+the number of children at $B'$. By Proposition~\ref{prop:rows}
+the side counts in I are $n,1$. At most one centre in I has
+terminals, since otherwise the diameter of its component is three.
+If $n>1$ the branching centre has none by the row data. Thus write
+$A,B$ for the centres in I with respectively $n,1$ children and
+$0,q$ terminals. The child $J$ in II has $q+1$ terminals by the
+order of the nonsingleton component. Put
+\[
+ x=h_A,\quad y=h_B,\quad z=h_{B'},\quad w=h_J,\qquad
+ \mset{(n,x),(q+1,y)}=\mset{(n,z),(q+1,w)} .
+\]
+Here $w$ is a label. Write $k=d_C$, let $l$ be the size of the
+sole child of $B$, and let $P$ be the size multiset at $A$.
+The zero weights in each tree are $P\sqcup\{l\}$.
+
+For a zero vertex take the vector of its positive neighbour labels
+excluding its positive centre. In II the row at $C$ thus includes
+one occurrence of $w$. Write $\Delta_d$ for the sum of these vectors
+at weight $d$ in II minus the sum in I, and $\mathbf e_j$ for the
+coordinate vectors. By Lemma~\ref{lem:top} the normalized highest
+star layer in I is a product with heads $x,y$ and in II is one
+factor with head $z$. In the variables of~\eqref{eq:head}, at
+$\mathbf x=\one$ put $v=u+1$ and $Q(v)=\prod_{p\in P}(v+p)$.
+The common value is $(v+l)Q(v)$. Differentiate in an arbitrary
+direction and divide by this value. The contribution from the rows
+to the difference is $\sum_d\Delta_d/(v+d)$. It equals the explicit
+head derivative of I minus that of II, divided by the common value.
+For a head $h$ with size list $M$ of length $s$, its explicit
+derivative at slot $h+j$ before division is
+\begin{equation}\label{eq:head-deriv}
+ \sum_{i=j+1}^s e_{s-i}(M)v^{i-1}.
+\end{equation}
+For the reciprocal projection use Proposition~\ref{prop:rows} at
+each degree $d\ge2$, and subtraction from the terminal total at
+degree one.
+
+\paragraph{At least one terminal at $B$.}
+Suppose $q>0$. Write $M$ for the total terminal count. In the
+coefficient of $\epsilon^{q+1}$ divide both candidates by
+$(Y\beta-\alpha)^{n+1}(Y-1)^{M-q}$. By Lemma~\ref{lem:cancel}
+and direct conditioning in II the equality is
+\begin{equation}\label{eq:rival}
+ a(\alpha)A_B(\alpha)-Y^q a(\beta)A_B(\beta)
+       =A_J(\alpha)-Y^q A_J(\beta).
+\end{equation}
+In II, taking $C$ in state $*$ leaves a factor $1-Y^{-1}$ at
+$B'$ and $Y(Y\beta-\alpha)(Y-1)^{|c_C|}$ at $C$ and its terminals.
+The effective exponent of $J$ is $q$. In an ordinary state at $C$
+the leading sum at $B'$ is zero, costing one more order.
+At $\alpha=Y\beta$, $A_B(Y\beta)-Y^q A_B(\beta)\ne0$, so the
+residue in~\eqref{eq:rival} implies $L=b_1=0$. At $Y=0$ it gives
+$c_J=c_B+\mathbf e_x$. Comparing the $u^n$ coefficient of the
+two star expressions and cancelling the common terminal data gives
+\[
+ \mathbf e_x+\sum_{j=0}^{n-1}\mathbf e_{x+j}+\mathbf e_y
+        =\mathbf e_w+\sum_{j=0}^n\mathbf e_{z+j}.
+\]
+The assignment $z=x,w=y$ would force $\mathbf e_x=\mathbf e_{x+n}$.
+Thus $z=y,w=x,n=q+1$ and the intervals give $x=y+1$.
+
+With $\mathbf r=(1/i)_{i\ge1}$, formula~\eqref{eq:head-deriv}
+and the reciprocal projection now give
+\begin{align}
+ \sum_d\frac{\Delta_d}{v+d}
+  &=\frac{l\sum_{j=1}^n e_{n-j}(P)v^{j-1}
+                    (\mathbf e_{y+j}-\mathbf e_y)}{(v+l)Q(v)},\label{eq:vect}\\
+ \sum_d\frac{\langle\Delta_d,\mathbf r\rangle}{v+d}
+  &=\frac1x\left(\frac1{v+k}-\frac1{v+n}\right).\label{eq:proj}
+\end{align}
+Indeed the extra label $x$ is counted at $C$ and is removed at the
+row of $J$, of degree $n$. Projection in~\eqref{eq:vect} is negative
+for $v\ge0$, so $k>n$. The numerator at coordinate $y+1$ is a
+nonzero constant. Thus the $n+1$ weights are distinct, since the
+left side has only simple poles. For $d\notin\{k,n\}$ both rows
+there are ordinary zero children, with equal reciprocal moments
+of orders $0,\ldots,d-1$. Their nonzero difference is supported on
+$y,\ldots,y+n$. Vandermonde inversion forces $d\le n$.
+The $n$ distinct weights other than $k$ are therefore $1,\ldots,n$.
+Since $b_1=0$, we have $l=1$. At $v=-1$ all coordinates $y+1$ through
+$y+n$ of the residue are nonzero, and so is coordinate $y$ since
+$0<Q(-1)<Q(0)$. This is impossible for a difference of two singletons,
+as $n=q+1\ge2$.
+
+\paragraph{No terminals at either centre.}
+Let $q=0$. Choose $z=x,w=y$, interchanging the sides of I if
+$n=1$. The $u^n$ coefficient forces the one terminal at $J$ to
+have label $x+n$. Now~\eqref{eq:head-deriv} gives
+\begin{equation}\label{eq:no-terminal}
+ \sum_d\frac{\Delta_d}{v+d}
+   =\frac{Q(v)\mathbf e_y-\sum_{j=0}^n e_{n-j}(P)v^j\mathbf e_{x+j}}
+           {(v+l)Q(v)} .
+\end{equation}
+A coordinate $x+j\ne y$ has monomial numerator, so again the weights
+are distinct. Projecting against $\mathbf r$ adds $1/y$ at $k$ and
+removes $1/(x+n)$ at one. Hence
+\begin{align}
+ f(v)&=\frac{\sum_{j=0}^n e_{n-j}(P)v^j/(x+j)}{Q(v)}
+        =\int_0^1 t^{x-1}\frac{Q(tv)}{Q(v)}\,dt \notag\\
+     &=\frac{k-l}{y(v+k)}+\frac{v+l}{(x+n)(v+1)} .\label{eq:twopoles}
+\end{align}
+For $d\in P$ all $n+1$ indicated coordinates of the residue in
+\eqref{eq:no-terminal} are nonzero, since $Q(-d)=0$. If $d\ne k$,
+the reciprocal moments as above imply $d\le n$.
+
+For $n\ge2$, $1\notin P$ by the singleton support bound.
+At $v=-\min P$ the integral numerator is positive, so $\min P=k>1$.
+Regularity at $-1$ forces $l=1$. Let $N=Qf$. At every $d\in P$
+above $k$, $N(-d)=0$ and $xN+vN'=Q$ implies a double zero.
+Thus $f(-d)=0$. But $f=(k-1)/(y(v+k))+1/(x+n)$ has at most one
+zero. This gives $n\le2$, and for $n=2$ the other $d>k>1$ violates
+$d\le n$.
+
+Finally write $P=\{p\}$ when $n=1$. Then
+$f=1/(x+1)+p/(x(x+1)(v+p))$.
+If $k=l$, \eqref{eq:twopoles} forces $p=1,l=1+1/x$, so $x=1,l=2$.
+If $k=p=1$, $l>1$, the residue at $-1$ in~\eqref{eq:no-terminal}
+is $(\mathbf e_{x+1}-\mathbf e_x)/(l-1)$. Integrality gives $l=2$.
+The positive entry belongs to $J$, so $y=x+1$. The right residue
+of~\eqref{eq:twopoles} is then $-1/y+1/(x+1)=0$, impossible.
+If $k=p>1$, regularity at $-1$ gives $l=1$ and the residue at
+$-p$ makes $p/(p-1)$ integral. Thus $p=2$ and comparison gives
+$y=x(x+1)/2$. Now $\Delta_1=\mathbf e_y-2\mathbf e_x+\mathbf e_{x+1}$
+must be a difference of singletons, forcing $y=x=1$.
+
+In both surviving cases~\eqref{eq:no-terminal} gives rows
+$\{1\},\{2,2\}$ in I in order of increasing size. In II, $C$ has
+one terminal labelled 1, and $J$ and the remaining zero child each
+have one labelled 2. In terms of unordered pairs of original degrees
+minus one, the core edge count in I minus II is
+$[1,1]+[2,2]-2[1,2]$. Original leaf edges cannot change it.
+This contradicts Lemma~\ref{lem:two}.
+\end{proof}

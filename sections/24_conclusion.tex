@@ -1,0 +1,114 @@
+\section{Aligning the sides and completing the proof}\label{sec:finish}
+
+A subtlety remains when the two multisets of zero rows and the two
+lists of positive types have each been recovered up to reversal.
+The two reversals are initially independent. The equal-reciprocal-sum
+part of Proposition~\ref{prop:asymmetric} works directly with this
+information. We give a separate criterion for the relative orientation,
+which also explains when the transverse derivative can distinguish
+the two sides.
+
+\subsection{A factor retained by just one selected centre}
+
+\begin{lemma}\label{lem:orientation}
+Suppose $M_A=M_B$, $a=b$, the individual zero branch collections
+are different, and there is a positive child. If both zero collections
+and both positive type lists are known up to independent reversals,
+their relative orientation is determined. Moreover the two selected
+weights in Corollary~\ref{cor:side-deriv} differ.
+\end{lemma}
+\begin{proof}
+Let $m=|M_A|$. We have $a=b\ge m+1$ since at least one side has
+a positive child. At $V=X$ put $g=(1+X)(Y-Z)/(Z-1)$.
+For a zero row $c$ of size $p$ define
+\begin{align*}
+ D_c&=\prod_{\ell\in c}(1+XZ^\ell),&
+ E_c&=\prod_{\ell\in c}(Y+XZ^\ell),\\
+ A_c&=(1+XY^{p-1})D_c-(1+X/Y)E_c,\\
+ B_c&=(1+XY^p)D_c+gE_c,&
+ \widehat B_c&=(1+XY^p)D_c+gE_c/Y .
+\end{align*}
+They describe the child at centre states $*,0,1$ respectively.
+For side $J$ put
+\[
+ F_J=\prod_{i\in J}A_{c_i},\quad
+ N_J=\prod_{i\in J}B_{c_i}+XY^{a-1}\prod_{i\in J}\widehat B_{c_i},
+ \qquad R_J=\prod_{v\sim J,\ h_v>0}K_{d_v,h_v},
+\]
+where the first two products run over zero children. Multiply
+\eqref{eq:subset} by the product of the $D_c$ over all zero children.
+The contribution with exactly one centre in state $*$ is
+\begin{equation}\label{eq:one-selected}
+ gY^a(F_A N_B R_A+F_B N_A R_B).
+\end{equation}
+With both or neither centre in that state, the type lists enter only
+through $R_A R_B$ or not at all.
+
+In $\Q(Y,Z)[X]$, $A_c$ is irreducible of degree $p+1$. Indeed
+$Y A_c$ has constant term $Y(1-Y^p)$ and reduces modulo $Y$ to
+$-Z^{\sum_{\ell\in c}\ell}X^{p+1}$. Apply Eisenstein over
+$\Q(Z)[Y]$. Its associate class recovers $c$: normalize by the
+constant term $1-Y^p$ of $A_c$. For $p\ge2$ its linear coefficient
+is $(1-Y^{p-1})\sum_{\ell\in c}Z^\ell$, and for $p=1$ its quadratic
+coefficient is $(1-1/Y)Z^\ell$.
+
+No $A_c$ divides any $N_J$. Indeed $a-1\ge m$ clears all powers
+of $Y$ in the denominators and $N_J|_{X=Y=0}=1$. The leading
+coefficient of $Y A_c$ is a unit in the local ring at $Y=0$.
+Long division over this ring would give divisibility modulo $Y$
+by $X^{p+1}$, impossible. The numerator and denominator factors of
+$R_J$ are linear in $X$ and also avoid all $A_c$.
+
+An exchange preserving~\eqref{eq:one-selected} would require
+$(F_A N_B-F_B N_A)(R_A-R_B)=0$. The first factor is nonzero by
+unique factorization and the different zero collections. Thus the
+exchange can only occur for $R_A=R_B$, when $[X]R_J=(Y^{-1}-1)T_J$
+shows that the lists coincide. Likewise
+$F_A N_B R_A-F_B N_A R_B\ne0$ by the same factors, proving the
+assertion about selected weights.
+\end{proof}
+
+\begin{theorem}\label{thm:double}
+Every tree of diameter seven for which the zero forest has matching
+number two is determined by its ordinary chromatic symmetric function.
+\end{theorem}
+\begin{proof}
+Order the side lengths as $m\le n$. Proposition~\ref{prop:path}
+takes care of $m=n=1$. For $m=1<n$ use Lemma~\ref{lem:short}.
+For $m\ge2$, Corollaries~\ref{cor:equal} and~\ref{cor:distinct}
+give the zero row collections and the positive type lists, each pair
+at least up to reversal. If there are no positive children, the
+terminal aggregate left at the centres suffices, so apply
+Proposition~\ref{prop:edge}.
+
+Otherwise, the total aggregates of the positive children are known
+by Proposition~\ref{prop:aggregate}. The positive branches of size
+zero have empty rows. If the two zero collections are equal, use
+Proposition~\ref{prop:symmetric}. Suppose they differ. For different
+profiles they are aligned by size and the selected weights differ
+already at $X=0$ by~\eqref{eq:Wdiff}. Hence
+Corollary~\ref{cor:side-deriv} gives all separate aggregates.
+For equal profiles and equal centre weights Lemma~\ref{lem:orientation}
+aligns the data and again gives the required nonzero difference.
+For equal profiles but different centre weights the reciprocal sums
+are equal. We orient the candidates by the zero branches alone.
+Proposition~\ref{prop:asymmetric} in its equal-sum case needs just
+the total type counts and aggregates, starting with moment order
+zero if necessary. In particular it determines which list belongs
+to each centre even in this case. Thus Proposition~\ref{prop:asymmetric}
+applies whenever the zero collections differ. All branches have now
+been recovered, and Proposition~\ref{prop:edge} finishes.
+\end{proof}
+
+\begin{proof}[Proof of the Main Theorem]
+By Lemma~\ref{lem:cut} the comparison tree has diameter seven.
+The type data, the weighted forest and its matching number agree by
+Lemma~\ref{lem:three} and Proposition~\ref{prop:forest}.
+Corollary~\ref{cor:positive} covers two positive centres and
+Corollary~\ref{cor:onezero} covers one. If both centres are zero,
+their edge is present in the forest. At matching number one it is
+the whole forest or lies in a larger star, handled by
+Propositions~\ref{prop:two-edge} and~\ref{prop:two-star}.
+Theorem~\ref{thm:double} handles matching number two. This exhausts
+the possibilities.
+\end{proof}

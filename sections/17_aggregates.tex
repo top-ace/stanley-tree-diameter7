@@ -1,0 +1,229 @@
+\section{Aggregate labels and the two upper layers}\label{sec:aggregates}
+
+Continue with the zero double star of Section~\ref{sec:variable}.
+Write $T_J=\sum_{v\sim J,\ h_v>0}Y^{d_v}Z^{h_v}$ at a centre $J$.
+Use $L_i(Z)=\sum_{\ell\in c_i}Z^\ell$ at a zero child, which
+specializes the form $L_i(x)$ at $x_\ell=Z^\ell$. Put
+$C_{J,p}=\sum_{i\text{ zero at }J,\ p_i=p}L_i(Z)$.
+
+\subsection{An edge derivative that sees both sides together}
+
+\begin{prop}\label{prop:aggregate}
+We know the total terminal aggregate at each positive child type
+$(p,h)$ and the total terminal aggregate at each zero weight $d$,
+including the centres. If $a\ne b$ the positive child type counts
+are known by side.
+\end{prop}
+\begin{proof}
+In~\eqref{eq:three} set $V=-1+(1+X)Z/Y$, so $g=0$. Each nonempty
+component in state $*$ retains a factor $g$, so only the two
+ordinary states remain. At $X=-1$, $V/X=1$ and its derivative in
+$X$ along this curve is $1-Z/Y$. Subtract the known individual
+vertex derivatives, divide by the product of ordinary vertex sums
+and by $1-Z/Y$. We obtain the sum over core edges of the products
+of the endpoint shares. Denote these shares by
+\[
+ q_{p,h}=\frac{Y^pZ^h}{Y^pZ^h-1},\qquad q_d=q_{d,0},\qquad r_\ell=q_{0,\ell}.
+\]
+For two candidates let $\nu_{p,h}$ be the count difference at $A$
+for positive type $(p,h)$, with the negative at $B$. Write
+$U_{p,h}=\sum_\ell u_{p,h,\ell}r_\ell$ and
+$D_d=\sum_\ell v_{d,\ell}r_\ell$ for the respective total terminal
+aggregate differences at positive type $(p,h)$ and zero weight $d$.
+All zero edges are known. The remaining edges give
+\begin{equation}\label{eq:edge-poles}
+ \sum_{p,h\ge1}q_{p,h}\big(U_{p,h}+(q_a-q_b)\nu_{p,h}\big)
+                         +\sum_{d\ge1}q_d D_d=0 .
+\end{equation}
+If $a=b$, take a largest remaining $p$ and the poles
+$Y=\xi Z^{-h/p}$ as in Lemma~\ref{lem:poles}. This gives
+$U_{p,h}=0$ by descent. A primitive $d$th root at the largest
+remaining $d$ similarly eliminates $D_d$.
+
+Assume $a>b$. For $p\ge3$ use the same descending poles to get
+\begin{equation}\label{eq:puiseux}
+ U_{p,h}+\nu_{p,h}\left(
+   \frac1{1-\xi^{-a}Z^{ha/p}}-\frac1{1-\xi^{-b}Z^{hb/p}}\right)=0 .
+\end{equation}
+By Proposition~\ref{prop:large} the aggregate at size $p$ is fixed,
+so $\sum_h U_{p,h}=0$. Summing~\eqref{eq:puiseux} over $h$, the
+lowest positive powers in $Z^{1/p}$ are $hb$ and separate all
+nonzero differences. Thus the $\nu_{p,h}$ and then the $U_{p,h}$
+vanish. This has used no assignment of a row to its root label.
+
+For the remaining sizes one and two, choose $d$ dividing $a$ or $b$
+and take the residue in $Y$ at a primitive $d$th root $\xi$, divided
+by $\xi$. It gives
+\begin{equation}\label{eq:smallpoles}
+ \sum_{d\mid j}\frac{D_j}{j}
+  +\left(\frac{\ind{d\mid a}}a-\frac{\ind{d\mid b}}b\right)
+      \sum_{\substack{p=1,2\\h\ge1}}
+       \nu_{p,h}\frac{\xi^p Z^h}{\xi^p Z^h-1}=0 .
+\end{equation}
+If some $\nu$ is nonzero let $h_0$ be its smallest remaining label
+and write $x=\nu_{1,h_0},y=\nu_{2,h_0}$. For $d\ge3$ subtract the
+equations at $\xi,\xi^{-1}$ and compare $Z^{h_0}$. This gives
+$x+(\xi+\xi^{-1})y=0$. The trace must be rational, hence an integer,
+and lies strictly between $-2$ and $2$. The only orders are $3,4,6$.
+An order six also allows order three, and three and four together
+likewise force $x=y=0$. For $b=1$ the zero child uses the only
+position at $B$, so no type can change. There remain only
+$(a,b)=(3,2),(4,2)$. The side $B$ can have at most one positive
+child. For $(3,2)$ we have $x=y$, requiring two changes of the same
+nonzero sign, impossible.
+
+For $(4,2)$ the order-four conjugate equations separate all $\nu_{1,h}$
+by successive lowest powers, as their size-two terms agree. The
+residues for orders above four in~\eqref{eq:edge-poles} give $D_j=0$
+for $j>4$ by descent. The order-four equation gives
+\[
+ D_4=-\sum_h \nu_{2,h}(2r_{2h}-r_h).
+\]
+The number of terminals at weight-four zeros is fixed. Indeed the
+children have fixed sizes, and a branching centre is identified by
+its weight in Proposition~\ref{prop:rows}. A nonbranching centre has
+a single zero child and no positive child. Also the sum of squared
+reciprocals of terminal labels at weight-four zeros is fixed by the
+monic rows, subtracting the known size-four positive rows.
+The functions $r_\ell$ are independent by their lowest powers.
+Taking the sum of their coefficients and the sum weighted by
+$\ell^{-2}$ gives $\sum_h\nu_{2,h}=\sum_h\nu_{2,h}h^{-2}=0$.
+With at most one such child at $B$ its presence and label are now
+fixed. Hence every $\nu$ vanishes. We finish as for $a=b$.
+\end{proof}
+
+\subsection{Recording positive neighbours as terminals}
+
+Temporarily delete the terminals below positive children together
+with their original leaves. Each positive child becomes a terminal
+of its original label. The resulting tree has the same zero forest
+and weights, and a new centre row
+$\widetilde c_{J,\ell}=c_{J,\ell}+\#\{i\text{ positive child at }J:h_i=\ell\}$.
+Let $U,\widetilde U$ be the normalized polynomials of the original
+and reduced trees, each normalized with its own positive vertices.
+Use the $u,\tau,x_i$ star coordinates and set $G_J=G(L)$ from
+\eqref{eq:sideG} on the zero children alone.
+
+\begin{lemma}\label{lem:compression}
+Both $[\tau^2]\widetilde U$ and $[\tau]\widetilde U$ are known. More
+precisely, if $n_{p,h,\ell}$ denotes the total terminal count at
+positive children of type $(p,h)$ for the label $\ell$, then
+\begin{align}
+ [\tau^2]U&=[\tau^2]\widetilde U=G_A G_B,\label{eq:top2}\\
+ [\tau]U&=[\tau]\widetilde U+
+     G_A G_B\sum_{p,h,\ell}n_{p,h,\ell}
+             \frac{S_{h+\ell}}{S_h S_\ell}x_{h+\ell}.\label{eq:correction}
+\end{align}
+\end{lemma}
+\begin{proof}
+There are at most two nonsingleton pure zero blocks, one per centre.
+By Lemmas~\ref{lem:block} and~\ref{lem:top}, taking both and keeping
+all positives separate gives~\eqref{eq:top2}. Cutting all positive-positive
+core edges cancels the removed stars against the normalization and
+gives exactly $\widetilde U$. Otherwise degree one requires both pure
+blocks and a single positive-positive edge. Its endpoints cannot join
+a centre. The joined factor is
+\[
+ \frac{(E-u)Z_{h+\ell+1}}{Z_{h+1}Z_{\ell+1}}
+   =\tau^{-1}\frac{S_{h+\ell}}{S_h S_\ell}x_{h+\ell}.
+\]
+The remaining factors give $G_A G_B$ as before. Apply
+Proposition~\ref{prop:aggregate}. We use only these two layers of the
+reduced tree.
+\end{proof}
+
+\begin{lemma}\label{lem:weakdata}
+If both centres branch in $H$, we know $T_A+T_B$ and
+$C_{A,p}+C_{B,p}$ for every $p$. For zero children of size $p\ge3$
+we know the monic rows $N_i$ as a multiset for each size. For size
+two we know $\sum_{p_i=2,\ h_i=0} L_i(y_1)^2$ over children,
+where $(y_j)_\ell=\ell^{-j}$. When a size occurs only twice in total
+its two zero rows are determined. The same row data at a given
+size apply if no nonbranching centre has that weight.
+\end{lemma}
+\begin{proof}
+Subtract the branching centre records of Proposition~\ref{prop:rows}
+from the zero aggregates of Proposition~\ref{prop:aggregate} and from
+the monic list. Add the positive child type total to the centre terminal
+total to get $T_A+T_B$. Subtract the rows of Proposition~\ref{prop:large}
+at sizes at least three. At size two the monic list gives the
+reciprocal sums before the positive rows have been removed. For the
+positive rows, use
+$(1/u+1/v)^2=u^{-2}+v^{-2}+2/(uv)$, the aggregate and the multiset
+of label products. This gives the required residual sum of squares.
+
+For two rows of size at least three use Lemma~\ref{lem:merge}.
+At size two compare pairings $(u,v),(r,s)$ and $(u,r),(v,s)$ of
+the four labels. The square-sum difference is
+$2(1/u-1/s)(1/v-1/r)$, zero only for identical unordered pairings.
+Size one is immediate from the aggregate. The argument at a single
+size requires subtraction only at that weight.
+\end{proof}
+
+\subsection{Which first moments are known by side?}
+
+Use $g_0=(Y-Z)/(Z-1)$ and the weights of Lemma~\ref{lem:incidence}.
+Write $W_{J,p}$ for $W_i$ at one zero child of size $p$ on side $J$.
+The known incidence sum is
+\begin{equation}\label{eq:sideagg}
+ W_A T_A+W_B T_B+\sum_{J,p}W_{J,p} C_{J,p}.
+\end{equation}
+At $X=0$, given that a centre is absent from or present in the
+third-state subset, a child of size $p$ has respective shares
+\[
+ \phi_p=\frac{g_0Y^p}{1+g_0Y^p},\qquad
+ \psi_p=-\frac{Y^p}{1-Y^p},\qquad
+ H_p=\phi_p-\psi_p=\frac{(1+g_0)Y^p}{(1-Y^p)(1+g_0Y^p)} .
+\]
+Thus with $P_M,Q_M$ from Section~\ref{sec:forest},
+\begin{align}
+ W_{J,p}&=W_{\rm tot}\phi_p-W_J H_p,\label{eq:conditional}\\
+ W_A-W_B&=g_0(Y^a Q_{M_A}P_{M_B}(g_0)-Y^b Q_{M_B}P_{M_A}(g_0)).
+ \label{eq:Wdiff}
+\end{align}
+This difference vanishes precisely for $a=b,M_A=M_B$ by factoring
+in the independent variables $g_0,Y$.
+
+\begin{lemma}\label{lem:splitagg}
+Suppose all combined aggregates in Lemma~\ref{lem:weakdata} are
+known. If $W_A\ne W_B$ we know $T_J,C_{J,p}$ on the corresponding
+sides. In the symmetric case $W_A=W_B$, the same conclusion holds
+up to one simultaneous reversal if $\sum_{p_i=p} L_i(Z)^2$ over
+all zero children is also known for every $p$.
+\end{lemma}
+\begin{proof}
+When the weights differ, subtraction in~\eqref{eq:sideagg} gives
+\begin{equation}\label{eq:H-unique}
+ \Delta T_A=\sum_p H_p\Delta C_{A,p}.
+\end{equation}
+The left side is polynomial in $Y$. At a primitive root for the
+largest changing $p>1$, only its $H_p$ has a pole, since
+$1+g_0Y^j$ does not vanish identically in $Z$ at any fixed root
+other than one. For $p=1$ use
+$H_1=Y/((1-Y)(1+Y-Z))$. Descending proves uniqueness.
+
+For equal weights and profiles, compare $[X^2]$ in~\eqref{eq:subset}.
+The logarithm of a positive-neighbour product has coefficients at
+orders one and two given by $(Y^{-1}-1)T_i(Y,Z)$ and
+$-(Y^{-2}-1)T_i(Y^2,Z^2)/2$. All terms linear in individual rows
+are known by the side exchange and the permutations within a size.
+Thus we know
+\begin{equation}\label{eq:subsetquad}
+ \sum_S\omega_S\left(\sum_{J\in S\cap\{A,B\}}T_J+
+                   \sum_{i\in S\setminus\{A,B\}} L_i(Z)\right)^2 .
+\end{equation}
+Given centre indicators $\eta_A,\eta_B$, children occur independently
+with shares $\theta_{J,p}=\phi_p-\eta_J H_p$. This is a rational
+identity allowing signed weights. The conditional mean in the square is
+\[
+ \sum_p\phi_p(C_{A,p}+C_{B,p})+\eta_A D_A+\eta_B D_B,\qquad
+ D_J=T_J-\sum_p H_p C_{J,p}.
+\]
+The second moment adds $\sum_i\theta_{J,p_i}(1-\theta_{J,p_i})L_i(Z)^2$
+to the square of that mean, using each child's own side. On summing
+over centre states these additional terms use only the given square
+sums. We know $D_A+D_B$ and the two configurations with exactly one
+selected centre have equal nonzero weight $g_0Y^aQ_{M_A}P_{M_B}(g_0)$.
+Thus we obtain $(D_A-D_B)^2$, giving the two $D_J$ up to reversal.
+Use the uniqueness argument of~\eqref{eq:H-unique} on each.
+\end{proof}

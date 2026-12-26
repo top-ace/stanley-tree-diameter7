@@ -1,0 +1,273 @@
+\section{Positive centres and proportional rows}\label{sec:ratios}
+
+Assume both centres are positive. We use the notation of
+Section~\ref{sec:heads}. The number of positive children, the
+multiset of zero child sizes, $\Lambda$ and $M_0$ are known. We can
+tell whether both sides have positive children from the diameter-five
+test on $D$. Call a centre \emph{affected} if it has a zero child.
+
+\subsection{Centre types and two substitutions}
+
+\begin{lemma}\label{lem:affected}
+The multiset of original types $(d_J,h_J)$ of affected centres is
+known. When neither is affected, both centre types are known.
+\end{lemma}
+\begin{proof}
+At $V=X$ the multiplicity of $P_{t,h}=1+XY^tZ^h$ in $\FF$ over
+$\Q(Y,Z)[X]$, for $t,h\ge1$, is the number of positive vertices
+of that type less the number of affected centres of that type.
+To check this, factor $gD_i$ out of every zero child and transfer
+the selected-state $Y^{-1}$ to its centre. Apart from terminal
+factors, an affected centre contributes
+\[
+ \prod_{i}(1+r_i)+XY^{t_J}Z^{h_J}\prod_i(1+Yr_i),
+ \quad r_i=\frac{(1+XY^{p_i})P_i}{gD_i},
+\]
+over its zero children. Other positive vertices contribute their
+ordinary factors. None of the extracted factors or denominators
+vanishes identically at $X=-Y^{-t}Z^{-h}$. There, as $Y\to\infty$,
+\[
+ Yr_i=(Z-1)Y^{-p_i}(1-Y^{p_i-t}Z^{-h})(1+o(1)).
+\]
+Both products tend to one, so cancellation can occur only for
+$(t,h)=(t_J,h_J)$. This also settles $t_J=0$. In the possible
+tie, the smallest $p_i<t$ gives terms of the same sign in the
+leading difference. If there is no such $p_i$, the coefficient at
+$Y^{-t}$ is, up to a nonzero common factor,
+$\#\{i:p_i=t\}-b_JZ^{-h}\ne0$. This proves the multiplicity assertion.
+
+If there are no zero children then there are no zero vertices.
+The derivative with respect to $W$ at $V=XW,W=1$ divided by the
+value there is the sum of the products of the two endpoint shares
+over all core edges. Substituting $Y=z^M,Z=z$ for $M$ greater than
+the total leaf count encodes $(d,h)$ by $Md+h$. The pole argument
+of Lemma~\ref{lem:two} gives the edge table by types. Retain only
+edges within $H$. At each type the sum of degrees in $H$ less the
+number of vertices of the type is the sum of the child counts at
+the centres of this type. Its positive support identifies the two
+centre types, including a repeated type.
+\end{proof}
+
+\begin{lemma}\label{lem:ratios}
+When both $t_J>0$, the multiset of $(t_i,c_i)$ on positive vertices
+of $H$ is known. For a ratio $\mu=c_i/p_i$ of a positive child
+let $I$ be the children of this ratio. Suppose neither centre has
+$c_J/t_J=\mu$. Put
+\[
+ f_J(s,z)=\prod_{i\in I\text{ at }J}(s-p_i z-h_i),\qquad
+ D_J^*(s)=\prod_\ell(s-\ell)^{c_{J,\ell}-t_J\mu_\ell},\quad
+ d_J^*=\frac{D_J^*(\beta)}{D_J^*(\alpha)} .
+\]
+Then we know
+\begin{equation}\label{eq:ratio-probe}
+ \prod_{J=A,B}\big(f_J(\alpha,z)-d_J^* f_J(\beta,z)\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+In~\eqref{eq:reg} take $\alpha,\beta$ positive and larger than all
+labels. A row with ratio $c_i/t_i$ gives roots in $Y$ of the form
+\[
+ \xi\prod_\ell
+       ((\alpha-\ell)/(\beta-\ell))^{c_{i,\ell}/t_i},
+       \qquad \xi^{t_i}=1 .
+\]
+Different ratios have distinct moduli as functions of $\alpha,\beta$,
+by clearing rational exponents and comparing factors. Within each
+ratio the multiplicity of a primitive $d$th root times that modulus
+counts the $t_i$ divisible by $d$. Subtract proper multiples from
+largest to smallest. This recovers all pairs. The constant in $Y$
+also gives the aggregate of the terminal rows at positive vertices.
+
+Keeping~\eqref{eq:degenerate}, set
+\begin{equation}\label{eq:follow}
+ Y=(1+\epsilon z)\prod_\ell
+    \left(\frac{1+XZ^\ell}{1+VZ^\ell}\right)^{\mu_\ell}.
+\end{equation}
+Use the positive real branch near zero for generic $\alpha,\beta$.
+The limit $Y_0$ is identically neither $1$ nor $\alpha/\beta$, by
+factor comparison since all labels are positive. For a child in $I$,
+division of~\eqref{eq:child} by $P_i$ now gives leading terms
+$\epsilon(\alpha-p_i z-h_i)$ and $\epsilon(\beta-p_i z-h_i)$.
+Other positive children give nonzero common limiting factors.
+Divide~\eqref{eq:positive} by all positive $P_i$, by $gD_i$ for all
+zero children, by those common limiting factors and by
+$\epsilon^{|I|}$. These divisions use only known products, since
+the residual terminal multiset at the zero children is known. The
+selected centre multiplier tends to $-d_J^*$ after incorporating the
+$Y^{-1}$ factors. Since $W\to1$, the limit is~\eqref{eq:ratio-probe}.
+\end{proof}
+
+\begin{lemma}\label{lem:sumhp}
+If both $t_J>0$, we know for each $t$ the quantity
+\[
+ \sum_{i:\,h_i>0,\ i\in H,\ t_i=t}(h_i-b_{i,1})p_i ,
+\]
+where $b_{i,1}$ counts zero children of size one at a centre and
+is zero at a child.
+\end{lemma}
+\begin{proof}
+Use~\eqref{eq:degenerate} with $Y$ free. Divide by all positive
+$P_i$ in $H$ and all zero child factors $gD_i$, known in aggregate
+by Lemma~\ref{lem:ratios}. Divide the linear coefficient in $\epsilon$
+by the constant. At zero the positive vertices in $H$ are independent,
+with selected shares
+\[
+ Q_i=-v_i/(1-v_i),\qquad v_i=Y^{t_i} A_i(\beta)/A_i(\alpha).
+\]
+Subtract the known individual variations
+$Q_i\,\dd_\epsilon\log(XN_i^*/P_i)|_{\epsilon=0}$, where the derivative
+means the logarithmic derivative of a unit. The remaining expression is
+\begin{equation}\label{eq:variation}
+ \sum_i h_i Q_i+(\alpha-\beta)\sum_{ij}Q_i Q_j+
+ \sum_J\sum_{\substack{i\text{ zero at }J\\p_i=1}}
+ \left(-\frac1{Y-1}+\frac{\ell_i}{Y\beta-\alpha}\right)
+       \big(1+(Y-1)Q_J\big).
+\end{equation}
+The edge sum is on positive vertices in $H$ and follows from
+$W=1+(\alpha-\beta)\epsilon+O(\epsilon^2)$. The last term uses
+the two linear coefficients from Lemma~\ref{lem:cancel}, with $\ell_i$
+the unique label. Differentiate in $\beta$, set $\beta=\alpha$ and
+take the coefficient of $\alpha^{-1}$ at infinity. The edge term
+has no such coefficient and differentiating the parenthesized fraction
+costs $\alpha^{-2}$. Now
+\[
+ \left.\dd_\beta Q_i\right|_{\beta=\alpha}
+ =-\frac{Y^{t_i}}{(1-Y^{t_i})^2}
+       \sum_{\ell\in c_i}\frac1{\alpha-\ell}.
+\]
+The desired sums are therefore the coefficients, up to a common sign,
+of $Y^t/(1-Y^t)^2$, which separate by their lowest powers.
+\end{proof}
+
+\subsection{A size filter for zero children}
+
+\begin{lemma}\label{lem:filter}
+Fix an occurring zero child size $p$. Put
+\[
+ Z=1+\epsilon,\quad X=-1+Y\lambda\epsilon,\quad
+ V=-1+Z\lambda\epsilon+w\epsilon^{p+1},\quad g=Yw\epsilon^p .
+\]
+Let $I_J$ be the size-$p$ zero children at $J$, $r_J=|I_J|$,
+$R_>$ the total number of zero children larger than $p$, and
+$\delta_J$ the indicator that $m_J=0$ and all its zero children
+have size at least $p$. Put
+\[
+ L_i(\lambda)=\lambda^{p_i}-A_i(\lambda),\quad
+ N=\Lambda+\sum_{i\text{ zero child}}\min(p,p_i),\qquad k=|K|-2.
+\]
+Then $\FF$ has no term below $\epsilon^N$ and
+\begin{equation}\label{eq:filter}
+ \frac{[\epsilon^N Y^k]\FF}{w^{R_>}}
+ =\prod_{i\in I_0} L_i(\lambda)
+  \prod_{J=A,B}\left(
+  A_J(\lambda)\prod_{i\in I_J}(w+L_i(\lambda))
+               -\delta_J\lambda^{p_J}w^{r_J}\right),
+\end{equation}
+where $I_0$ consists of all positive children and all zero children
+smaller than $p$.
+\end{lemma}
+\begin{proof}
+The ordinary part of~\eqref{eq:child} at order $p_i$ in either state is
+$D_i^\circ=A_i(Y\lambda)-Y^{p_i}A_i(\lambda)$.
+Its $Y^{p_i}$ coefficient is $L_i(\lambda)$, of degree $p_i-1$
+with positive leading coefficient. At a zero child the third-state
+terms start at order $p$ with $Yw(Y-1)^{p_i}$ and $w(Y-1)^{p_i}$.
+At the indicated lowest order $W$ is one. The bounds for the
+$Y$-degrees on one side are
+\[
+\begin{array}{lcc}
+ \toprule
+ &\text{centre in state }0&\text{centre in state }1\\
+ \midrule
+ \text{centre with its terminals}&p_J&d_J\\
+ i\in I_0&p_i&p_i\\
+ \text{other zero child }i&p_i+1&p_i\\
+ \bottomrule
+\end{array}
+\]
+The selected side has advantage $m_J$ plus the number of smaller
+zero children there. Taking both selected gives degree bound
+$\sum_{i\in H}d_i=k$. The unselected term enters exactly in a tie.
+Each selected centre contributes a minus sign, giving the claimed
+product.
+\end{proof}
+
+\subsection{Both sides have positive children}
+
+\begin{prop}\label{prop:bothactive}
+If both positive centres have a positive child, the tree is determined.
+\end{prop}
+\begin{proof}
+Both $t_J>0$. In Lemma~\ref{lem:ratios} the ratio has coordinate sum
+one exactly at a child. Thus the two centre records $(t_J,c_J,m_J)$
+are known, initially without their labels. In~\eqref{eq:filter} both
+indicators vanish. Normalize in $w$ to a monic polynomial and factor
+it. Each factor gives $L_i$ and hence $A_i$ and $c_i$. This recovers
+all zero children as rooted branches.
+
+For a positive child ratio $\mu$, let $\beta\to+\infty$ in
+\eqref{eq:ratio-probe}. Since $D_J^*(s)\sim s^{-m_J}$, the result is
+\begin{equation}\label{eq:fullside}
+ \prod_J\left(f_J(\alpha,z)-\frac{\ind{\text{all positive children at }J
+                    \text{ lie in }I}}{D_J^*(\alpha)}\right).
+\end{equation}
+A side filled by the group loses exactly one degree of growth at
+$\alpha=\infty$, since the next coefficient contains
+$-z\sum_{i\in I\text{ at }J}p_i$. Other sides lose none. We can
+therefore count filled sides, and when there are none we read all
+linear factors $\alpha-p_i z-h_i$.
+
+\paragraph{Recovering the child type multiset.}
+By Lemma~\ref{lem:affected} the only ambiguity occurs with exactly
+one affected centre $M$ and one unaffected centre $U$. We know
+$t_M=d_M-b$, hence $t_U$, and the types of the children together
+with $U$. For each group, divide the coefficient of $z^{|I|-1}$ in
+\eqref{eq:ratio-probe} by that of $z^{|I|}$. The result is
+\begin{equation}\label{eq:sumratio}
+ \sum_{i\in I}h_i/p_i-
+ \sum_J K_J\sum_{i\in I\text{ at }J}1/p_i,\qquad
+ K_J=\frac{\alpha-\beta d_J^*}{1-d_J^*}.
+\end{equation}
+Compare candidates aligning the centre records. Since the sum of
+the two reciprocal sums is known, a change in $\sum h_i/p_i$ requires
+$K_A-K_B$ to be a nonzero constant. At $\beta=\infty$ each $K_J$
+tends to $\alpha$ for $m_J>1$ and to $\alpha-1/D_J^*(\alpha)$
+for $m_J=1$. The latter reciprocal grows linearly. Thus, unless
+both $m_J=1$, we know all the sums and obtain $h_U/t_U$ by subtraction.
+If both $m_J=1$, then $p_M=t_M-1$ and $b_{M,1}$ is known.
+Lemma~\ref{lem:sumhp} gives $\sum h_i p_i$. The known $\sum h_i t_i$
+less this is $h_M+h_U$. This determines $h_U$ in the last case.
+
+\paragraph{Two groups filling entire sides.}
+If just one group fills a side, or one group fills both, subtraction
+of the other groups from the type multiset suffices. Suppose two
+different ratios $\mu,\nu$ each fill one side. If either stays at
+the same centre record in both candidates, \eqref{eq:fullside}
+determines its $f_J$, and subtraction finishes. An exchange requires
+$m_A=m_B$. For either ratio, equal $K_J$ imply equal $d_J^*$ and
+hence equal $D_J^*$ by their common leading normalization. Again
+\eqref{eq:fullside} suffices. A nonconstant difference forbids an
+exchange by~\eqref{eq:sumratio}, since the entire positive reciprocal
+sum changes sides.
+
+It remains that both differences are nonzero constants, forcing
+$m_A=m_B=1$. For each ratio put $Q_J=1/D_J^*$. Taking the same
+limit in $\beta$ shows $Q_A-Q_B$ is a nonzero constant. Then
+\[
+ K_A-K_B=\frac{(\alpha-\beta)(Q_A(\alpha)-Q_B(\alpha))}
+                   {Q_A(\beta)-Q_A(\alpha)}
+\]
+forces both $Q_J$ to be monic linear polynomials. Raising to a common
+power and comparing roots gives
+\[
+ t_A\mu-c_A=\mathbf e_a,\quad t_B\mu-c_B=\mathbf e_b,\qquad
+ t_A\nu-c_A=\mathbf e_c,\quad t_B\nu-c_B=\mathbf e_d,
+\]
+with $a\ne b$. The nonzero vectors $\mathbf e_a-\mathbf e_c$ and
+$\mathbf e_b-\mathbf e_d$ are positive multiples of one another.
+Their positive coordinates must agree, a contradiction.
+
+This gives all child branches. The remaining original leaves and
+terminals at the two centres are needed only in aggregate.
+Proposition~\ref{prop:edge} completes the reconstruction.
+\end{proof}

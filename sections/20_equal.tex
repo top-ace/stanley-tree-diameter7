@@ -1,0 +1,210 @@
+\section{Two identical size profiles}\label{sec:equal}
+
+Suppose $M_A=M_B$, of length $m\ge2$. The uniform profile is
+covered by Proposition~\ref{prop:last}. We give a separation argument
+for nonconstant profiles. Given a size $p$, write $n_p$ for its
+multiplicity on \emph{one} side.
+
+\subsection{The first change of an unordered pair}
+
+\begin{theorem}\label{thm:equal}
+Assume at least two different sizes, with some $n_p\ge2$. If for
+each $n_p=1$ the pair of forms of that size is known as an unordered
+pair, then $G_A G_B$ determines the two lists of forms up to interchange.
+\end{theorem}
+\begin{proof}
+Use the perturbation of~\eqref{eq:linmap}, over $\Q(z)$, with
+$P=\prod_p(v+p)^{n_p}$, $a=P(0)$ and $B=(P-a)/v$.
+Write $H_J$ locally for the logarithm in~\eqref{eq:logside} on
+side $J$. Put
+\[
+ T=H_A+H_B,\qquad D=(H_A-H_B)/2
+\]
+and use primes for another candidate. Let $j,l$ be the orders of
+$D-D'$ and $D+D'$ in $t$, permitting infinity. Interchange the
+second pair to make $j\le l$, and put $k=j+l$.
+
+Before applying $\LL_t$ we have sum $2P\exp(T/2)\cosh D$ and
+half-difference $P\exp(T/2)\sinh D$. Here hyperbolic functions denote formal
+series. Each term of $\cosh D-\cosh D'$ is divisible by
+$(D-D')(D+D')$. Suppose $T-T'$ first changes at $h<k$ with
+coefficient $C=\sum c_p/(v+p)^h$. The sum first changes by $PC$
+there, so $PC$ is a polynomial. The two combinations of the
+half-differences have orders at least $\min(h,j)$ and $\min(h,l)$,
+also after the linear map. Their product has order strictly greater
+than $h$. Since the product of the two sides is the square of the
+half-sum less the square of the half-difference, it follows that
+$B\LL_0(PC)=0$.
+
+We use the following consequence of the proof of
+Lemma~\ref{lem:columns}. For any $h\ge1$, if
+$P\sum_p c_p/(v+p)^h$ is constant, all $c_p$ vanish. Polynomiality
+eliminates the terms with $n_p<h$. Any multiplicity different from
+$h$ makes the constant zero by evaluation. If all equal $h$, then
+$h\ge2$ by the repetition hypothesis, and the derivative at the
+negative smallest size isolates that term. This proves the assertion
+even for $h\ge m$. Thus $T-T'$ vanishes through every order below
+$k$. If $k$ is infinite, one of the two alignments gives the same
+logarithms, hence the same rows.
+
+Suppose $j,l$ are finite. Write
+\[
+ F=[t^j](D-D')=\sum_p\frac{f_p}{(v+p)^j},\quad
+ J=[t^l](D+D')=\sum_p\frac{g_p}{(v+p)^l},
+\]
+\[
+ C=[t^k](T-T')=\sum_p\frac{c_p}{(v+p)^k}.
+\]
+The leading terms of the two combinations of untransformed
+half-differences are $PF,PJ$, so these are polynomials and both
+have nonzero image under $\LL_0$. The change in the untransformed
+sum at order $k$ is the polynomial $P(C+FJ)$. The product identity
+therefore gives
+\begin{equation}\label{eq:eqL}
+ B\LL_0(P(C+FJ))=\LL_0(PF)\LL_0(PJ).
+\end{equation}
+Lower orders agree in the sum, so no higher part of $\LL_t$ enters.
+If $k\ge m$, the polynomial inside the left map has degree at most
+zero, impossible. Thus $k<m$. Write $F_0=F(0)$ and similarly for
+$J,C$. Multiplying~\eqref{eq:eqL} by $v^2$ and cancelling gives
+\begin{equation}\label{eq:eqR}
+ (P-a)(PC-aC_0)=aP(F-F_0)(J-J_0).
+\end{equation}
+In particular $C\ne0$.
+
+\paragraph{Restricting the multiplicities.}
+Equation~\eqref{eq:eqR} gives $C=O(v^{-m})$ at infinity. Therefore
+$\sum_p c_p p^i=0$ for $0\le i<m-k$. Put $d=m-k$ and let $s$ count
+the nonzero $c_p$. Then $s\ge d+1$. Since $PJ$ is polynomial,
+$g_p=0$ for $n_p<l$. Regularity of $P(C+FJ)$ gives
+\begin{equation}\label{eq:cancellation}
+ c_p=-f_p g_p\qquad(n_p<k)
+\end{equation}
+by the pole of order $k$ before multiplication. Thus $n_p\ge l$
+at each of these $s$ positions, and $sl\le m$.
+
+For $l=1$ we have $j=1,k=2,s\ge m-1$. The only possible profile
+has one size repeated twice, all others single. Every single size
+has $c_p=0$ by hypothesis, a contradiction since $m\ge3$.
+For $l\ge2$ the bound $(d+1)l\le j+l+d$ gives
+$d(l-1)\le j\le l$. Thus $d=1$ or $(d,j,l)=(2,2,2)$.
+The latter requires three sizes each occurring twice.
+
+If $d=1$, then $l-1\le j\le l$ and $m\le2l+1$.
+Precisely two $c_p$ are nonzero and they are opposite, so $C_0\ne0$.
+An extra singleton is possible by counting only when $j=l$.
+At its negative $F,J,C$ are regular, contradicting~\eqref{eq:eqR}.
+If one multiplicity is $l+1$, we must have $j=l,k=2l$.
+At the corresponding negative size, rewrite~\eqref{eq:eqR} as
+\[
+ \frac{aC_0}{P}=C-\frac{a}{P-a}(F-F_0)(J-J_0).
+\]
+The same-size pole of order $2l$ cancels by~\eqref{eq:cancellation},
+and $a/(P-a)=-1+O((v+p)^{l+1})$. The right side has pole order at
+most $l$, the left $l+1$. Thus the only remaining two-size profile
+has both multiplicities $l$, with $j=l-1$.
+
+\paragraph{Two sizes, each of multiplicity $l$.}
+Call them $x,y$. By~\eqref{eq:cancellation} all four entries of
+$(f_x,f_y),(g_x,g_y)$ are nonzero and $f_xg_x+f_yg_y=0$.
+Scale them to $(1,z),(z,-1)$ for some $z\ne0$ in the coefficient
+field, scaling $C$ by the product of the two scalars. The same-size
+terms cancel, so $P(C+FJ)$ has linear coefficient $z^2-1$ and
+degree at most one. In the reversed variable $t=1/v$ define
+\begin{align*}
+ U&=(1+xt)(1+yt)^l+z(1+yt)(1+xt)^l
+                              -(xy^l+zyx^l)t^{l+1},\\
+ V&=z(1+yt)^l-(1+xt)^l-(zy^l-x^l)t^l .
+\end{align*}
+Equation~\eqref{eq:eqL} requires
+\[
+ R=UV-(z^2-1)\big((1+xt)^l(1+yt)^l-(xy)^l t^{2l}\big)=0 .
+\]
+Put $L_x=1+xt$, $L_y=1+yt$. Through degree $l$ we have
+\[
+ R\equiv z(L_x L_y^{2l}-L_y L_x^{2l})
+ +t(yz^2-x)L_x^l L_y^l
+ -(1+z)(zy^l-x^l)t^l \pmod{t^{l+1}} .
+\]
+Only the correction in $V$ enters at degree $l$.
+The linear coefficient is $A=yz^2+(2l-1)(y-x)z-x$.
+For $l\ge4$, expansion of the binomials through degree three yields
+\[
+ y[t^3]R-A[z^2 t^3]R
+       =-\frac{l(l-1)(2l-1)}6\, yz(x-y)^3\ne0 .
+\]
+Here $z$ is treated as an indeterminate for coefficient extraction
+before its value is substituted. For $l=2,3$ the Sylvester determinants
+of $A,[t^l]R$ in $z$ are respectively $2xy(x-y)^4$ and
+$-36xy(x-y)^6$. Indeed the resultant for coefficient lists
+$(a,b,c)$ and $(d,e,f)$ in descending order is
+$(af-cd)^2-(ae-bd)(bf-ce)$. Both values are nonzero.
+
+\paragraph{Three sizes, each of multiplicity two.}
+Let $x_1<x_2<x_3$. The two vanishing moments make $(c_1,c_2,c_3)$
+a nonzero multiple of $H=(x_2-x_3,x_3-x_1,x_1-x_2)$.
+Put $V_i=\LL_0(P/(v+x_i)^2)$. Collect the off-diagonal terms in
+\eqref{eq:eqL}, using~\eqref{eq:cancellation} on the diagonal.
+This would give a nonzero relation on the four columns
+\[
+ V_iV_j-B(v)(v+2x_k)\quad(i<j,\ \{i,j,k\}=\{1,2,3\}),
+ \qquad \sum_i H_iV_i^2 .
+\]
+Indeed the off-diagonal quotient before $\LL_0$ is $(v+x_k)^2$.
+The coefficient of the last column is nonzero, so it suffices to
+separate this column from the span of the first three.
+
+Write $s_i$ for the elementary functions of the sizes and
+$\delta=H_1H_2H_3$. Multiplying by $v^2$ and using the definition
+of $\LL_0$ gives the factorization
+\[
+ V_i V_j-B(v)(v+2x_k)
+    =x_k^2(v+2x_i)(v+2x_j)(v+x_k)^2 .
+\]
+After division by $x_k^2$, the coefficients at $v^0,v^1,v^2,v^4$ are
+$4s_3x_k$, $2s_2x_k+6s_3$, $x_k^2+4s_2$, $1$. Thus the functional
+\[
+ \mathcal D(f)=2s_3[v]f-s_2[v^0]f-12s_3^2[v^4]f
+\]
+kills all three columns. On the last column it gives
+\[
+ \mathcal D\Big(\sum H_i V_i^2\Big)=4\delta Q,\qquad
+ Q=s_1^2s_2^2-2s_1^3s_3-6s_1s_2s_3+36s_3^2 .
+\]
+To check this, write $V_i=v^3+c v^2+bv+a$, where
+$c=2(x_j+x_k)$, $b=x_j^2+4x_jx_k+x_k^2$, $a=x_jx_k c$.
+The three coefficients of $V_i^2$ used by $\mathcal D$ are
+$a^2,2ab,c^2+2b$ in ascending order. Substituting and collecting
+cyclically gives the displayed expression. Now
+\[
+ 3Q=s_1^2\sum_{\rm cyc}(x_1x_2-x_2x_3)^2
+           +(s_1s_2-9s_3)^2+27s_3^2>0 .
+\]
+This rules out the last possible first change.
+
+For comparison, on rows $v^0,v^1,v^2,v^4$, with the columns in
+order $12,13,23$ followed by the last column, the determinant is
+\begin{equation}\label{eq:eqdet}
+ -8s_3^2\delta^2 Q .
+\end{equation}
+Indeed replace the second row by $\mathcal D$, multiplying the
+determinant by $2s_3$. The remaining three-by-three minor is
+$-4s_3^3\delta$ by the Vandermonde formula.
+\end{proof}
+
+\begin{cor}\label{cor:equal}
+For identical size profiles with $m\ge2$, the zero row collections
+are determined up to reversal, as are the two positive type lists.
+The two reversals need not yet agree.
+\end{cor}
+\begin{proof}
+Both centres branch. Lemma~\ref{lem:weakdata} supplies the pairs
+needed by Theorem~\ref{thm:equal} and gives $C_A+C_B$ in the notation
+of Section~\ref{sec:last}. That theorem covers nonconstant profiles
+with repetition. Constant profiles are covered by
+Proposition~\ref{prop:last}. For an all-single profile the pairs
+from Lemma~\ref{lem:weakdata} already give all the square sums,
+so Lemma~\ref{lem:splitagg} assigns the individual rows.
+In all cases the recovered zero rows now give the square sums and
+Lemma~\ref{lem:splitagg} recovers $T_A,T_B$.
+\end{proof}

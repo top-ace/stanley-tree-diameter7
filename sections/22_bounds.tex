@@ -1,0 +1,217 @@
+\section{Different profiles and multiplicity bounds}\label{sec:bounds}
+
+Let $2\le m\le n$ and $M_A\ne M_B$. Both centres branch.
+By Lemmas~\ref{lem:weakdata} and~\ref{lem:splitagg} we have the
+first moments by size on each side and the centre type lists, since
+$W_A-W_B\ne0$ in~\eqref{eq:Wdiff}. We also have $G_A G_B$ from
+Lemma~\ref{lem:compression}. Write
+\[
+ P(v)=\prod_{p\in M_A}(v+p),\quad Q(v)=\prod_{p\in M_B}(v+p),
+ \qquad a=P(0),\quad b=Q(0).
+\]
+Here $a,b$ denote products of sizes. Write $m_p,n_p$ for the
+multiplicities of size $p$ on the two sides.
+
+If all grouped power sums match through order $m-1$, the lower
+elementary functions determine $G_A$ and division gives $G_B$.
+Otherwise let $2\le h<m$ be the first changing order on either
+side. For each size let $f_p,g_p$ be the differences of the two
+grouped $h$th power sums in the direction variables $z$, and put
+\[
+ F=\sum_p\frac{f_p}{(v+p)^h},\quad J=\sum_p\frac{g_p}{(v+p)^h},
+ \quad F_0=F(0),\quad J_0=J(0),\qquad S_p=f_p+g_p .
+\]
+The sets of positions with $f_p\ne0$, $g_p\ne0$ are called active
+on the respective sides. Activity requires at least $h$ occurrences.
+Lemma~\ref{lem:columns} applied to the product gives
+\begin{equation}\label{eq:twofrac}
+ R=\frac{PF-aF_0}{P-a}=-\frac{QJ-bJ_0}{Q-b}.
+\end{equation}
+Each side must be active somewhere and $R$ is a nonzero proper
+fraction by the same lemma. We cannot have $F+J=0$: substitution
+would give $(aQ-bP)(F-F_0)=0$, contrary to the distinct profiles.
+This implication applies equally after any linear projection of the
+coefficient space, including the possibility of both sides becoming zero.
+
+\begin{example}\label{ex:rank}
+Arbitrary columns in this comparison need not be independent.
+For $(1,4,4)$ and $(2,2,5)$ both $(P-a)/v$ and $(Q-b)/v$ are
+$v^2+9v+24$. At order two the size-four and size-two single-side
+columns in~\eqref{eq:column} coincide. Their actual rows can already
+be recovered by Lemma~\ref{lem:weakdata}. The restrictions on
+realizable changes are essential.
+\end{example}
+
+\subsection{Two bounds from the same identity}
+
+\begin{lemma}\label{lem:budgets}
+Let $s$ count the nonzero $S_p$, let $\rho$ be the dimension of their
+span over $\Q$, and set $\mc B=\{p:g_p\ne0\}$. Then
+\begin{align}
+ \sum_p p^i S_p&=0\quad(0\le i<m-h),\qquad
+        s\ge m-h+\rho,\label{eq:infinity}\\
+ n-h|\mc B|&\le m-\rho .\label{eq:budget}
+\end{align}
+Moreover every $f_p,g_p$ belongs to the span of the $S_p$.
+If $s=m-h+1$, no size has more than $h$ occurrences on both sides.
+\end{lemma}
+\begin{proof}
+At infinity~\eqref{eq:twofrac} gives $F+J=O(v^{-m})$.
+Compare the coefficients of $v^{-h-i}$ to get the moments.
+The nonzero scalar factors are $(-1)^i\binom{h+i-1}{i}$.
+The Vandermonde kernel on $s$ distinct positions has dimension
+$s-(m-h)$ when nontrivial, giving~\eqref{eq:infinity}.
+Any linear functional annihilating all $S_p$ annihilates $f_p,g_p$
+separately by~\eqref{eq:twofrac} and the observation following it.
+
+Write, without cancellation,
+\[
+ D=(P-a)/v,\qquad N=(PF-aF_0)/v,\qquad
+ U=Q/\prod_{p\in\mc B}(v+p)^h .
+\]
+Since $R+J_0=Q(J_0-J)/(Q-b)$ and $Q-b$ is a unit at each $-p$
+in the support of $Q$, the polynomial $N+J_0D$ is divisible by
+$U$. This divisibility holds under every rational linear projection
+of the coefficient space. If such a projection makes $N+J_0D$ zero,
+the projected $R$ is constant, hence zero by properness. Then all
+projected side differences vanish by Lemma~\ref{lem:columns}.
+Thus the scalar projections of $N+J_0D$ span a space of dimension
+$\rho$ inside the multiples of $U$ of degree at most $m-1$.
+This proves~\eqref{eq:budget}.
+
+If $s=m-h+1$ the kernel is one-dimensional and $F_0+J_0\ne0$.
+Indeed its vanishing would also annihilate the row of values $x^{-h}$
+at the $s$ positive positions. The divided difference of order $s-1$
+of this function is nonzero by the strict sign of its derivative
+of that order. At a size occurring more than $h$ times on both
+sides, substitution of its negative in~\eqref{eq:twofrac} gives
+$F_0=-J_0$, impossible.
+\end{proof}
+
+A row group on a side of multiplicity less than $h$, or of multiplicity
+$h$ with zero change at order $h$, is recovered by Newton's identities.
+We may remove these rows from the auxiliary data at that size.
+Their positions are still counted in $P,Q$. For $p=2$ and $h\ge3$,
+the second moment on each side recovers every row. Off-diagonal
+coefficients count unequal pairs twice, then the diagonal fixes the
+loops. Size one is known from first moments.
+
+\begin{lemma}[A common size with high multiplicity]\label{lem:rolle}
+Put $d=m-h\ge1$. Suppose a size $p$ active at $A$ occurs at least
+$h$ times on both sides, $d+2<h$ and $n-h\ge d+2$.
+These conditions are impossible.
+\end{lemma}
+\begin{proof}
+Set $\widetilde P=P/(v+p)^h,\widetilde Q=Q/(v+p)^h$.
+Expand~\eqref{eq:twofrac} modulo $(v+p)^h$. All other group
+contributions to $PF,QJ$ vanish there, giving
+\begin{equation}\label{eq:jets}
+ \frac{f_p}{a}\widetilde P+\frac{g_p}{b}\widetilde Q
+              \equiv F_0+J_0 \pmod{(v+p)^h}.
+\end{equation}
+Since $\widetilde P$ is monic of degree $d$, $g_p\ne0$.
+The terms of degrees $d+1,d+2$ in $v+p$ imply that
+$\widetilde Q^{(d+1)}$ has a multiple zero at $-p$.
+For a real-rooted polynomial, a multiple zero of its derivative must
+be a zero of the original polynomial with multiplicity one higher.
+Indeed the remaining derivative roots are simple by Rolle's theorem in the
+gaps between distinct roots and the total degree. Repeating this
+argument, $\widetilde Q$ has a zero of order at least $d+3$ there.
+The degree-$d$ coefficient of~\eqref{eq:jets} is then impossible.
+\end{proof}
+
+\begin{prop}\label{prop:high}
+The first difference cannot have order $h\ge5$.
+\end{prop}
+\begin{proof}
+Write $d=m-h$. Among at least $d+1$ positions with $S_p\ne0$,
+at most $\lfloor m/h\rfloor$ have $m_p\ge h$.
+At each other position the smaller-side group can be removed.
+Lemma~\ref{lem:few} then requires $n_p\ge2h-2$, costing at least
+$h-2$ in~\eqref{eq:budget}. These changing groups have size at least
+three, so the monic data are available. Hence
+\[
+ (h-2)(d-\lfloor d/h\rfloor)\le h+d-1 .
+\]
+For $d\ge h$ this implies $d(h-4+2/h)\le h-1$, already false
+at $d=h$. Thus $d<h$ and $d(h-3)\le h-1$, leaving $d\le2$ for
+$h=5$, $d=1$ for $h\ge6$. In particular $d+2<h$.
+There is just one active size $p$ at $A$ since $m<2h$. Its
+multiplicity is at most $h+d<2h-2$. If $n_p<h$, remove the
+opposite group and use Lemma~\ref{lem:few}, impossible.
+Thus $n_p\ge h$ and another group at $B$ has at least $2h-2$
+members. Apply Lemma~\ref{lem:rolle}.
+\end{proof}
+
+\subsection{The first positions and the small-side length}
+
+\begin{lemma}\label{lem:prefix}
+Call the $L=m-h+1$ smallest positions with $S_p\ne0$ the initial
+positions. No active side has multiplicity exactly $h$ at such a
+position. If $\rho=1$ this holds at every position with $S_p\ne0$.
+\end{lemma}
+\begin{proof}
+At an initial position $p$ restrict all directional polynomials to
+$V_{p-1}$. For sizes $s\ge p$ their total differences $S_s$ vanish
+there by the monic lists. For size two at $h=2$ use the weaker
+square sum of Lemma~\ref{lem:weakdata} and the aggregate, and for
+$h>2$ use the recovered pairs. At most $L-1$ nonzero positions
+remain, so~\eqref{eq:infinity} kills all by Vandermonde inversion.
+The individual differences also vanish there by
+Lemma~\ref{lem:budgets}. On a side with exactly $h$ rows the first
+$h$ restricted moments now identify the multiset of restrictions
+of the forms, hence their $u_c$ and $N_c$. Lemma~\ref{lem:few}
+recovers the actual rows. For $\rho=1$ the vanishing of a single
+nonzero $S_p$ on $V_{p-1}$ implies the same for all differences,
+proving the second assertion.
+\end{proof}
+
+\begin{prop}\label{prop:small}
+For $h=2,3,4$ the length $m$ is at most $5,5,7$, respectively.
+There is exactly one active size at $A$, and $\rho=1$.
+\end{prop}
+\begin{proof}
+Count all occurrences at $A$ at cost one. At $B$ subtract $h$ from
+the cost of each active group. The two budgets are $m$ and $m-\rho$
+by Lemma~\ref{lem:budgets}. They include unchanged groups and groups
+where $f_p=-g_p\ne0$. In a lower bound we can ignore recovered rows.
+At each initial position, after the removals specified above,
+an occupied side has at least $h+1$ rows by Lemma~\ref{lem:prefix}.
+The remaining total at the position is at least
+\[
+ k_2=3,\qquad k_3=5,\qquad k_4=6
+\]
+by Lemmas~\ref{lem:few}, \ref{lem:four} and~\ref{lem:weakdata}.
+Otherwise the aggregate change is impossible.
+Write $j$ for the number of initial positions with rows still at $A$.
+
+For $h=3,4$ the combined cost per position is at least two.
+If $A$ has rows left it is at least $h+2$: either all $k_h$
+are at $A$ or $B$ adds at least one to $h+1$. Hence
+\[
+ 2(m-h+1)+hj\le2m-\rho,\qquad 2(m-h+1-j)\le m-\rho.
+\]
+It follows that $j\le1$ and $m\le2h-1$, allowing only one active
+size at $A$.
+
+For $h=2$ let $t$ count the initial positions with exactly three
+remaining rows. These are all on one side. Except possibly for the
+last initial position, their $S_p$ vanish even on $V_p$:
+all larger positions vanish there and at most $m-2$ positions remain.
+Use~\eqref{eq:infinity} again. Corollary~\ref{cor:rank} gives
+$t\le\rho+1$. Each such triple saves one in the cost estimates, so
+\[
+ 2(m-1)+2j-t\le2m-\rho,\qquad 2(m-1-j)-t\le m-\rho .
+\]
+Thus $j\le1,m\le5$, and $j=0$ implies $m\le3$.
+For $m=5$ there must be at least four rows on the one occupied
+initial position at $A$. Indeed if there were just three and they
+formed a triple, the other three positions at $B$ would cost at
+least $6-(t-1)>5-\rho$. If $B$ also has rows there, it pays at
+least one in addition to $6-t$, again too much. For $m=4$ there
+are at least three rows at that one position. For $m=3$ two active
+sizes cannot fit. This proves uniqueness of the active size at $A$
+in all cases. Finally projecting away its coefficient in
+\eqref{eq:twofrac} annihilates every coefficient at $B$ by
+Lemma~\ref{lem:columns}, so $\rho=1$.
+\end{proof}

@@ -1,0 +1,289 @@
+\section{A zero star and possible isolates}\label{sec:single-star}
+
+Suppose $C$ is the only zero centre and $q\ge1$. We again use the
+notation of Section~\ref{sec:single}. There are $r$ isolated zeros,
+the zero children of $B$. Denote their sizes by $t_j$ and their
+label polynomials by $D_j(Z)=\sum_{\ell\in c_j}Z^\ell$.
+For the $q$ zero children at $C$ use $p_i,C_i(Z)$, and write
+$C_0(Z)$ for the label polynomial of $c_C$. Put
+\[
+ T=C_0(Z)+\sum_{i\in I_0}Y^{p_i}Z^{h_i},\qquad
+ H=P+W_C,\quad U=W_C/H,\quad U_i=W_i/H ,
+\]
+with $W_i$ as in~\eqref{eq:starW}. Also put
+\[
+ Q_t^*=\frac{aY^t}{f_t},\qquad
+ R=\prod_j\frac{f_{t_j-1}}{f_{t_j}},\qquad
+ S_e(Y)=\sum_{i=0}^{r-1}Y^{e-i}.
+\]
+If $q=1$ the orientation is determined by Corollary~\ref{cor:edgeorient}
+except for the stated exceptional case.
+
+\subsection{Recognizing the positive head in the presence of isolates}
+
+\begin{lemma}\label{lem:star-first}
+The ordinary invariant determines the rational function
+\begin{equation}\label{eq:star-first}
+ \Phi=UT+\sum_i U_i C_i+\sum_j Q_{t_j}^* D_j+
+     Z^b Y^e\left(\frac{R-1}{Y^{-1}-1}+UR\right).
+\end{equation}
+When $r>0$ the parameters $e,b$ and the orientation of the zero star
+are determined.
+\end{lemma}
+\begin{proof}
+In~\eqref{eq:subset} take $[X]$, remove the known variation of the
+zero factors, and divide by $(Y^{-1}-1)H\prod_j f_{t_j}$.
+All positives other than $B$ have at most one zero neighbour.
+On selection of $B$ each adjacent third state contributes $1/Y$.
+The average multiplier is $(1+(Y^{-1}-1)U)R$, giving exactly
+\eqref{eq:star-first}. If the orientation of a single edge is
+unknown, the normalizing $H$ is symmetric in its weights.
+
+Assume $r>0$. For $q\ge2$, as $Z\to1$ we have
+$U\to0$, $U_i,Q_t^*\to1$, $R\to Y^{-r}$.
+After subtracting $\sum_i p_i+\sum_j t_j$ we obtain $S_e$, giving
+$e$. In the difference of the linear terms in $Z-1$, child rows
+contribute a constant in $Y$ and a change of $b$ contributes
+$\Delta b\, S_e(Y)$. For $q\ge3$ this suffices.
+For $q=2$ the additional term is
+\[
+ Y^{d-\sum_i p_i}\frac{Q}{Y-1}\Delta T(Y,1).
+\]
+It has a double zero at $Y=1$, since $T(1,1)=d-q$. Differentiation
+there and $S'_e(1)>0$ again force $\Delta b=0$.
+
+Let $q=1$ and call the leaf size $p$. First suppose the quantity $S$
+of Corollary~\ref{cor:edgeorient} is positive. At $Z=1$ the values
+of $U,U_1$ are
+\[
+ \frac{Y^d(1-Y^p)}{Y^p+Y^d-Y^{p+d}},\qquad
+ \frac{Y^p(1-Y^d)}{Y^p+Y^d-Y^{p+d}}.
+\]
+The last term in~\eqref{eq:star-first} becomes $S_e+U Y^{e-r}$.
+Using $T(1,1)=d-1$ gives
+$\dd_Y\Phi(1,1)=-2pd+re-r(r-1)/2$ after first setting $Z=1$.
+This gives $e$.
+
+The normalized star coefficient of $\tau$ now requires the unique
+zero edge to form the only nonsingleton pure zero block. Its factor
+$Z_2-u^2$ has linear coefficient one. The remaining coefficient is
+$F_b$ of~\eqref{eq:head} on the $r$ isolate lists. For $r\ge2$
+Lemma~\ref{lem:head} recovers $b$ and those lists. For $r=1$ we
+know just $x_b+L_{c_1'}$, with $c_1'$ the isolate row. Put
+$t=t_1$ and $\delta=Z^b-Z^{b'}$, so $\Delta D_1=-\delta$.
+If $\delta\ne0$, insert $R=1+(Y^{-1}-1)Q_t^*$ into~\eqref{eq:star-first}.
+At $Z=\tau_t$ the denominator $H$ is nonzero by
+Lemma~\ref{lem:starforest}, and $\delta(\tau_t)$ is nonzero.
+The residue of the difference requires
+\begin{equation}\label{eq:singleiso}
+ Y^d(Y^{e-1}-1)(1-Y^p)=(Y^e-1)(Y^t-Y^p).
+\end{equation}
+If $e=1$, this gives $t=p$. If $e>1$, the lowest power and its
+sign give $t<p,d=t$. The highest gives $d=1$, and then
+$(1-Y^{e-1})(1-Y^p)=(1-Y^e)(1-Y^{p-1})$ gives $p=e$.
+
+For $e=1,t=p$, $B$ has neither terminals nor positive children.
+If $I_0$ is empty its type is unique. Otherwise $C$ is the unique
+branching centre, so $c_C$ is known and $\Delta T=-Y\delta$ by the
+positive type list. Substitution into~\eqref{eq:star-first} gives
+$(1-Y^d)\Delta C_1+(Y-1)\delta=0$, impossible since $d\ge2$.
+For $e>1,t=d=1,p=e$ we have $T=0$ and after division by $U_1$
+the difference is
+\[
+ \Delta C_1+\delta(Y^e-1)Y^{1-e}\frac{1-Y^e}{1-Y}=0 .
+\]
+The multiplier of $\delta$ depends on $Y$. Thus $b$ and the isolate
+row are determined.
+
+If $S=0$ in Corollary~\ref{cor:edgeorient}, $B$ is the unique positive
+vertex of $H$ and $e=r$. Its label is known, so again $F_b$ gives
+all isolates. The combined terminal list at the two ends of the zero
+edge is known. Exchanging different weights $d,p$ would, after
+subtraction of~\eqref{eq:star-first} and division by $U-U_1$, make
+$Y^r R Z^b$ independent of $Y$. This is impossible by its value
+at zero and its nonvanishing as a rational function.
+\end{proof}
+
+\subsection{Aggregates on the star}
+
+\begin{lemma}\label{lem:star-agg}
+The lists of types in $I,J$, the vector $c_C$ and the terminal
+aggregates for each size of star leaf and each size of isolate are
+known. If $q=1$ the individual zero rows are known as well.
+\end{lemma}
+\begin{proof}
+For $r>0$ remove the known last term of~\eqref{eq:star-first}.
+At $Z=\tau_t$ only the isolates of size $t$ can have a pole.
+Lemma~\ref{lem:starforest} keeps $H$ nonzero there. The residue
+gives the aggregate polynomial evaluated at the nonconstant $\tau_t$,
+so determines the polynomial itself. Remove the isolate contributions.
+For $r=0$ instead retain $Y^e Z^b$ inside $T$ by writing
+$\widetilde T=T+Y^e Z^b$. For $r>0$ write $\widetilde T=T$.
+
+In both cases we have $W_C\widetilde T+\sum_i W_i C_i$ after
+multiplication by $H$. Since $d\ge q$, formula~\eqref{eq:starW}
+gives $W_i/W_C\to1$ at $Y=\infty$.
+Divide by $W_C$ and read the positive powers of $Y$.
+They identify $I$ (adding the already known $B$ for $r>0$)
+and then $J$ by subtraction. The constant gives $C_0+\sum_i C_i$.
+
+For $q\ge2$ the highest normalized star coefficient is
+$G(L) F_b(M)$, with $L$ the leaf forms of the star and $M$ the
+isolate forms, by Lemma~\ref{lem:top}. The second factor is one
+when $r=0$. The two factors are monic in $u$, and the next coefficient
+of $F_b$ is given by the isolate total and the shifts. The next
+coefficient of $G$ thus yields $\sum_i L_i$ after removing its known
+shifts. This determines $C_0$.
+
+To separate the sizes write $D_p=\Delta\sum_{i:p_i=p} C_i$.
+Then $\sum D_p=\sum (W_i/W_C)D_p=0$, taking one representative in
+the second sum for each $p$. For a nonzero relation divide by the
+largest $Z$ power of these polynomials and take $Z\to\infty$.
+As $a\to-1$ the weights $W_i/W_C-1$ tend to
+\[
+ \frac{Y^{p-d}-1}{1-Y^p}.
+\]
+For $p<d$ the different pole orders at zero separate the coefficients.
+For $p>d$ first remove the common constant $-1$ using the constant
+coefficient of the relation, then take the distinct lowest
+nonconstant powers $Y^{p-d}$ in increasing order. A remaining
+$p=d$ coefficient vanishes by $\sum D_p=0$, contradicting the choice
+of power.
+
+For $q=1$ the isolates have already been recovered. When $d\ne p$
+use $W_C\ne W_1$ and the combined label sum. If $d=p$, sum out the
+isolates with $B$. The effective selected weight of $B$ is
+\[
+ B_*=XY^e Z^b\prod_j
+ \frac{1+XY^{t_j}+gY^{t_j-1}\prod_{\ell\in c'_j}K_{0,\ell}}
+      {1+XY^{t_j}+gY^{t_j}\prod_{\ell\in c'_j}K_{0,\ell}} .
+\]
+For $r=0$ the factor from $B$ is simply included in the product
+over $I$, so its identity in $I$ need not be known. Each endpoint
+has a product of positive-neighbour ratios, including
+$(1+B_*/Y)/(1+B_*)$ at $C$. Their product is known from the combined
+data. The terms of~\eqref{eq:subset} selecting exactly one end have
+common multiplier $gY^d(1+XY^{d-1})$, so we know the sum too.
+In the linear $X$ coefficient divided by $Y^{-1}-1$ only the $C$
+end has the extra
+$\sum_{i\in I_0}Y^{p_i}Z^{h_i}+Y^e Z^bR$. This vanishes at $Y=0$
+and is positive for $Y>Z>1$, so identifies that end.
+\end{proof}
+
+\subsection{A common factor between the star and the isolates}
+
+\begin{lemma}\label{lem:star-sep}
+For $q\ge2$ the product $G(L)F_b(M)$ and the data of
+Lemma~\ref{lem:star-agg}, together with~\eqref{eq:subset}, determine
+the two lists of zero rows.
+\end{lemma}
+\begin{proof}
+Put $P_0(v)=\prod_i(v+p_i)$ over the star leaves, $a_0=P_0(0)$.
+In the perturbation of Lemma~\ref{lem:columns}, at a first changing
+order $2\le h<q$ write $c_p,d_t$ for the grouped power sum differences
+of $L_i(z),M_j(z)$, respectively. Dividing the product variation by
+its constant and by $(-1)^{h-1}/h$ gives
+\begin{equation}\label{eq:shared}
+ \frac{P_0\sum_p c_p/(v+p)^h-a_0\sum_p c_p/p^h}{P_0-a_0}
+       +\sum_t\frac{d_t}{(v+t)^h}=0 .
+\end{equation}
+The first numerator is polynomial. A real root of $P_0-a_0$
+has multiplicity at most two, since at a critical point with
+$P_0=a_0$ we have $P_0''/P_0=-\sum_i(v+p_i)^{-2}<0$.
+Thus $h\ge3$ forces all $d_t=0$.
+
+For $h=2$ suppose some $d_t\ne0$. Then $-t$ is a double root,
+different from the negatives of the star leaf sizes.
+If these sizes take $s$ values, Rolle's theorem and degree give
+at most $s-1$ such roots. At most $q-s$ repeated sizes can give
+$c_p\ne0$. Rearranging~\eqref{eq:shared} gives
+\[
+ \sum_p\frac{c_p}{(v+p)^2}+\sum_t\frac{d_t}{(v+t)^2}
+ =\frac{a_0}{P_0}\left(\sum_p\frac{c_p}{p^2}
+                            +\sum_t\frac{d_t}{(v+t)^2}\right).
+\]
+The right side is $O(v^{-q})$. The at most $q-1$ distinct positions
+on the left have moments zero in orders $0,\ldots,q-3$.
+By Vandermonde inversion there must be exactly $q-1$ positions,
+every repeated star size occurs exactly twice, and the nonzero
+coefficients are proportional. A nonzero $c_p$ is a difference of
+two sums of squares of forms with the same sum, hence a product of
+two nonzero linear forms up to a scalar. Thus it, and each nonzero
+$d_t$, survives $z_i=Z^i$.
+
+On the other hand compare $[X^2]$ in~\eqref{eq:subset}. The term
+selecting $B$ already contains $X$ and its first variations are
+fixed by the aggregates. With $B$ unselected the isolate factors are
+\[
+ \prod_j\left(1+XY^{t_j}+gY^{t_j}\prod_{\ell\in c'_j}K_{0,\ell}\right).
+\]
+Divide the difference by $H\prod_j f_{t_j}$. The star contribution
+is regular at $Z=\tau_t$ by Lemma~\ref{lem:starforest}. In the
+isolate factors the logarithm of each product of $K_{0,\ell}$ has
+coefficients linear in its row. Its linear $X$ term is
+$(Y^{-1}-1)D_j(Z)$. Thus the only unknown contribution is
+\[
+ \frac{(Y^{-1}-1)^2}{2}\sum_t
+          \frac{aY^t}{(1+aY^t)^2}\,d_t((Z^i)_i).
+\]
+The double pole at $\tau_t$ forces $d_t((\tau_t^i)_i)=0$ and hence
+$d_t((Z^i)_i)=0$, a contradiction. The entire argument also allows
+an empty list of isolates.
+
+Lemma~\ref{lem:columns} now forces all $c_p=0$ at every order through
+$q-1$, so $G$ is fixed, and division gives $F_b$. Recover the isolate
+rows by Lemma~\ref{lem:head} if present. For nonconstant star sizes
+Lemma~\ref{lem:columns} finishes. Suppose they all equal $p$.
+If their last elementary function changes, its difference survives
+$x_i=Z^i$ by Remark~\ref{rem:splitdiff}.
+
+For clarity put $R_i=\prod_{\ell\in c_i}K_{0,\ell}$. With $B$
+unselected the three alternatives at $C$, apart from the common
+isolate factor, give
+\begin{align*}
+ &\prod_i(1+XY^p+gY^p R_i)
+    +XY^d\prod_i(1+XY^p+gY^{p-1}R_i)\\
+ &\hspace{12mm}+gY^d R_C\prod_i(1+XY^{p-1}-(1+X/Y)Y^p R_i),
+\end{align*}
+where $R_C$ accounts for other positive neighbours and equals one
+at $X=0$. If $r=0$ we may sum over $B$ by including it in $R_C$.
+Any term explicitly selecting $B$ with $r>0$ cannot affect the first
+difference at $X^q$. Define
+$\mc B_q(s)=\dd_v^q\log(1+s(\exp v-1))|_{v=0}=s+O(s^2)$.
+Taking logarithms of the products, the degree-$q$ part in the rows
+uses only the $q$th power of the linear term of $\log R_i$.
+All lower moments agree. Therefore the $X^q$ difference, after removing
+the common isolate constant, is
+$(Y^{-1}-1)^q\Delta\sum_i C_i(Z)^q/q!$ times
+\begin{equation}\label{eq:bernoulli}
+ f_p^q\mc B_q(aY^p/f_p)+
+ aY^d(1-Y^p)^q\mc B_q(-Y^p/(1-Y^p)).
+\end{equation}
+Its multiplier begins at $Y=0$ with $a(0)Y^p\ne0$. By Newton's
+identities the power sum difference is $(-1)^{q-1}q$ times the
+nonzero last difference just described. This is impossible.
+\end{proof}
+
+\begin{example}\label{ex:68}
+Consider a zero star of leaf sizes $2,2,8$ and isolates of sizes
+$6,6$. The centres have no terminals and no positive children,
+and $b=1$. Write $x=x_1,y=x_2,S=2x+2y$. Take the first two leaf
+forms to be $L_1,L_2$ with sum $S$ and the third to be $2S$.
+The polynomial $G$ then coincides with $F_1$ on $L_1+S,L_2+S$:
+the two lower elementary functions are $3S$ and $L_1L_2+2S^2$.
+Use $(2x,2y)$ on the star and $(x+y,x+y)$ with $S$ added on
+the isolates, then interchange these choices. The two trees have
+68 vertices each. Their highest layers coincide, whereas the isolate
+square sum changes by $\pm2(Z-Z^2)^2$. This explains the second
+comparison in Lemma~\ref{lem:star-sep}.
+\end{example}
+
+\begin{cor}\label{cor:onezero}
+Every tree of diameter seven with exactly one zero centre is determined.
+\end{cor}
+\begin{proof}
+Use Corollary~\ref{cor:single0} if $q=0$. For $q>0$ combine
+Lemmas~\ref{lem:star-first} and~\ref{lem:star-agg}, adding
+Lemma~\ref{lem:star-sep} when $q\ge2$. These are precisely the
+inputs to Proposition~\ref{prop:single-ready}.
+\end{proof}

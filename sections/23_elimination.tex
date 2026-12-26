@@ -1,0 +1,201 @@
+\section{Excluding the low orders}\label{sec:low}
+
+Under the assumptions of Section~\ref{sec:bounds}, call the sole
+active size at $A$ the distinguished size $p$. By
+Proposition~\ref{prop:small} we may divide all moment differences
+by $f_p$ and work with rational scalars. The other sizes on side $A$
+occur fewer than $h$ times by the bounds in that proof. Consequently
+each other nonzero position of the total difference must have at
+least $k_h$ rows at $B$. We use $x^i$ in a list to mean $i$
+occurrences of the size $x$.
+
+\subsection{Profiles that survive the counts}
+
+\begin{lemma}\label{lem:profiles}
+After the bounds in Section~\ref{sec:bounds}, any possible comparison
+is included in the following table. Letters $x,y,z$ stand for distinct
+sizes different from $p$. The extra size $t$ need not be distinct.
+\[
+\begin{array}{@{}cccl@{}}
+ \toprule
+ h&m&M_A&M_B\\
+ \midrule
+ 2&3&p^3&x^3\ \text{or }(x^3,t)\\
+ 2&3&(p^2,t)&(p^2,x^3,y^3)\\
+ 2&4&p^4&(x^3,y^3)\ \text{with at most one extra row}\\
+ 2&4&(p^3,t)&(x^3,y^4)\\
+ 2&5&(p^4,t)&(x^3,y^3,z^4)\\
+ 4&7&(p^6,t)&(x^6,y^6,z^6)\\
+ \bottomrule
+\end{array}
+\]
+In the second line the changes at $p$ are opposite.
+\end{lemma}
+\begin{proof}
+First treat $h=3,4$. For any uniform $M_A=p^m$,
+the reduced denominator of $R$ has roots $p(\zeta-1)$ with
+$\zeta^m=1,\zeta^h\ne1$, by~\eqref{eq:twofrac}. In all five cases $m\ge4$ and $0<2(m-h)<m$. Thus for
+$\zeta=\exp(2\pi i/m)$ neither $\zeta$ nor $\zeta^2$ has $h$th
+power one. The two corresponding roots have different nonzero
+moduli, since $|\zeta+1|=2\cos(\pi/m)>1$.
+At such a root $w$ we have $Q(w)=b$ and $|p+w|=p$.
+For $u=|w|^2$, taking squared moduli gives
+\begin{equation}\label{eq:concave}
+ \sum_{t\in M_B}\log\left(1+\frac{p-t}{pt^2}u\right)=0 .
+\end{equation}
+The arguments are positive since no $t+w=0$. On their common
+positive interval the sum is strictly concave unless every $t=p$.
+It has a zero at zero and cannot have two more zeros. A single size
+throughout contradicts~\eqref{eq:infinity}. Thus a uniform $A$
+is excluded for these orders.
+
+For $h=3,m=4$, the two required initial positions would cost at
+least four at $B$ unless $p$ is initial. Then $A$ must be uniform.
+For $h=4,m=5$, a nonuniform $A$ has exactly four copies of $p$.
+There must be at least four at $B$ as well, since otherwise we could
+remove that group and recover the four at $A$ by Lemma~\ref{lem:few}.
+There is another size of multiplicity at least six at $B$.
+Lemma~\ref{lem:rolle} with $d=1$ applies.
+
+For $(h,m)=(3,5)$ or $(4,7)$ the position $p$ must be initial.
+The other two or three required positions use the entire $B$
+budget, each at cost two. There are no copies of $p$ at $B$:
+even an active group of exactly $h$ is forbidden by
+Lemma~\ref{lem:prefix}. Hence $A$ needs at least $h+2$ copies of $p$.
+This leaves just the last line of the table after the uniform
+exclusion. For $h=4,m=6$ the two other positions require four
+of the five available units at $B$. Again $p$ is initial and $A$
+has at least five copies. If exactly five, there must be at least
+five at $B$ by Lemmas~\ref{lem:few} and~\ref{lem:prefix}. The cost
+is exhausted and there are exactly three positions with nonzero
+sum. This contradicts the last assertion of Lemma~\ref{lem:budgets}.
+The alternative is uniform.
+
+Now $h=2$. There are at most two nonzero positions consisting of
+three residual rows, by Corollary~\ref{cor:rank}. For $m=5$,
+$A$ has at least four copies of $p$. The other three required
+positions cost at least $6-2=4$ at $B$, exhausting its budget.
+They must have $3,3,4$ rows. For $m=4$, $p$ is initial and occurs
+at least three times at $A$. At least two other sizes cost at least
+two at $B$. If $p$ were active at $B$ it would need at least three
+rows, using the last unit. Then three positions have nonzero sum
+and $p$ exceeds two on both sides, impossible by
+Lemma~\ref{lem:budgets}. With just three $p$ at $A$ this group
+itself uses one of the two triple allowances, so the other positions
+require $3,4$ rows. With four $p$ at $A$ the two triples and at most
+one extra row exhaust the possibilities.
+
+For $m=3$ and $p$ initial, $A=p^3$. Activity at $p$ on both sides
+would again require two groups above two at $B$ and exhaust the
+budget, contradicting Lemma~\ref{lem:budgets}. Two other positions
+would give three triples. Thus $B$ has just one other active group,
+with three rows and at most one extra row. If $p$ is not initial,
+the two initial positions are triples at $B$, exhausting its two units.
+With two copies of $p$ at $A$, $p$ must be active at $B$ by the
+two-row recovery. With three copies it must also be active, or
+there would again be three triples. Hence there are exactly two
+copies at $B$, whose change must be opposite to that at $A$ by
+Lemma~\ref{lem:prefix}. This is the second line.
+\end{proof}
+
+\subsection{The remaining polynomial identities}
+
+Scale the sizes and $v$ by the common unit $p$, so the distinguished
+size is one. Both sides in~\eqref{eq:twofrac} have the same scaling
+factor. Write
+\begin{equation}\label{eq:ND}
+ D=(P-a)/v,\qquad E=P/(v+1)^h,\qquad N=(E-E(0))/v .
+\end{equation}
+Then $R=N/D$. Recall $U=Q/\prod_{x\in\mc B}(v+x)^h$.
+
+\begin{lemma}\label{lem:fullcost}
+If $\deg U=m-1$, then $N,D$ are coprime and
+\begin{equation}\label{eq:fullcost}
+ D\mid Q-b,\qquad U=D+cN\qquad(c\ne0).
+\end{equation}
+The same conclusion holds for the reduced numerator and monic
+denominator when $\deg U$ equals the reduced denominator degree.
+\end{lemma}
+\begin{proof}
+For a reduced numerator and denominator $N_0,D_0$ we have
+$D_0\mid Q-b$ by~\eqref{eq:twofrac}. At each $-x$ from $Q$,
+$Q-b$ is nonzero. The calculation of Lemma~\ref{lem:budgets}
+therefore gives $U\mid N_0+J_0D_0$. This nonzero polynomial has
+degree at most $\deg D_0\le m-1$. In the equality case $J_0\ne0$,
+and comparison of leading coefficients gives the assertion.
+\end{proof}
+
+\begin{prop}\label{prop:low}
+None of the profiles of Lemma~\ref{lem:profiles} admits the required
+nonzero first difference.
+\end{prop}
+\begin{proof}
+\textit{Quadratic denominators.}
+For $A=1^3$ we have $D=v^2+3v+3,N=1$. If $B=x^3$, the two
+monic quadratic denominators are equal, forcing $x=1$.
+If $B=(x^3,t)$ then $U=(v+x)(v+t)=D+c$. Since
+$Q=U(v+x)^2$, reduction modulo $D$ requires $(v+x)^2$ to be
+constant. This gives $2x=3$, and $x+t=3$ gives $t=x=3/2$.
+But $Q\bmod D=(-3/4)^2\ne(9/4)^2=Q(0)$.
+
+For $A=(1^2,t)$ and $B=(1^2,x^3,y^3)$ we have
+$D=v^2+(2+t)v+1+2t,N=1$. Now $U=(v+x)(v+y)=D+c$ and
+$Q=U^3(v+1)^2$. The coefficient of $v$ in the remainder of
+$(v+1)^2$ is $-t$, forcing $t=0$.
+
+For $A=1^4$ the reduced fraction is $1/((v+1)^2+1)$.
+Thus $\deg U\le2$ and the opposite profile can only be $(x^3,y^3)$.
+Here $U=(v+1)^2+1+c$ and $Q=U^3$. Reduction modulo the denominator
+requires $c^3=(c+2)^3$, impossible over the reals.
+
+\paragraph{Cubic and quartic denominators.}
+For the remaining second-order cases let $A=(1^{m-1},t)$ with
+$m=4,5$. Use $w$ for the size occurring four times at $B$.
+Then $\deg U=m-1$ and $Q(v+w)^2=U^3$.
+By~\eqref{eq:fullcost}, $N^3\bmod D$ must be a nonzero multiple
+of $(v+w)^2$. For $m=4$ the remainder is
+$t(t+v)(t+2v+3)$, of discriminant $t^2(t-3)^2$. Thus $t=w=3$.
+The coefficient of $v^2$ in $U=D+cN$ gives $x+2w=t+3$, impossible.
+
+For $m=5$ the remainder is
+\[
+ t\big((2t-1)v^3+(2t^2+5t-4)v^2+(6t^2-5)v+
+                        4t^2-5t-2\big).
+\]
+Hence $t=1/2$. The quadratic discriminant
+$t^2(4t^4-40t^3+120t^2-40t-7)$ is nonzero at this value.
+
+\paragraph{A square of degree six.}
+Here $A=(1^6,t)$ and $B=(x^6,y^6,z^6)$. Thus $U$ is a monic
+square of degree six, $D$ has degree six and $N$ is monic quadratic.
+The highest four coefficients of $U=D+cN$ force its monic square
+root to be
+\[
+ V=v^3+\frac{t+6}2v^2+\frac{-t^2/4+3t+6}2v+
+                       1+\frac{3t}2-\frac{3t^2}8+\frac{t^3}{16}.
+\]
+Put $L=V^2-D-N[v^2](V^2-D)$. Both coefficients of $L$ must vanish.
+Expanding~\eqref{eq:ND} gives
+\begin{align*}
+ 256[v^0]L/t&=t^5-52t^4+256t^3-544t^2+704t-512,\\
+ 32[v]L/t&=-3t^4+16t^3-36t^2+48t-32 .
+\end{align*}
+Modulo three the second polynomial is $(t+1)^3$, while the first
+takes value one at $-1$ modulo three. Since the first is monic,
+any common monic factor over $\Q$ would be integral and retain its
+degree on reduction. Thus no common root is possible for $t\ne0$.
+\end{proof}
+
+\begin{cor}\label{cor:distinct}
+For different profiles $M_A,M_B$ of lengths at least two, all zero
+rows and the type lists at their corresponding centres are determined.
+\end{cor}
+\begin{proof}
+Propositions~\ref{prop:high}, \ref{prop:small} and~\ref{prop:low},
+with Lemma~\ref{lem:profiles}, exclude every first change below $m$.
+Thus $G_A,G_B$ are determined separately. When $m=2$ this already
+follows from the first moments and division. Lemma~\ref{lem:columns}
+recovers nonconstant sides. Since $T_A,T_B$ were assigned by
+Lemma~\ref{lem:splitagg}, the reduced centre rows are assigned as
+well, and Proposition~\ref{prop:last} recovers any uniform sides.
+\end{proof}

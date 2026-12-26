@@ -1,0 +1,109 @@
+% A single entry point for both pdfLaTeX and the cached Tectonic build.
+\documentclass[11pt,oneside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage[a4paper,textwidth=159mm,textheight=238mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage{xcolor,microtype}
+\definecolor{ink}{HTML}{183F5A}
+\definecolor{refs}{HTML}{12635F}
+\usepackage[unicode,colorlinks,linkcolor=ink,citecolor=refs,urlcolor=refs,
+ bookmarksnumbered,pdfauthor={Shuhao Yan},
+ pdftitle={Trees of diameter seven are determined by their chromatic symmetric functions},
+ pdfsubject={Reconstruction of finite trees, preprint v1.0.0, December 26, 2026},
+ pdfkeywords={chromatic symmetric function, tree reconstruction, diameter seven}]{hyperref}
+\newcommand{\authorsignature}{%
+  {\large\bfseries Shuhao Yan\par}
+  \vspace{2pt}
+  {\small Nankai University, Tianjin, China\par}
+  {\small\ttfamily
+   \href{mailto:topaace@gmail.com}{topaace@gmail.com}\quad
+   \href{mailto:2612088@mail.nankai.edu.cn}{2612088@mail.nankai.edu.cn}\par}
+  \vspace{3pt}
+  {\small\sffamily
+   \href{https://orcid.org/0009-0002-6707-6889}{ORCID 0009-0002-6707-6889}%
+   \quad December 26, 2026 $\cdot$ v1.0.0\par}}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{2}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.3em}
+\clubpenalty=6000
+\widowpenalty=6000
+\newtheorem*{mainthm}{Main Theorem}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\lc}{lc}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\mult}{mult}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\sm}{\smallsetminus}
+\newcommand{\dd}{\partial}
+\newcommand{\mc}[1]{\mathcal{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\res}[1]{\mathop{\rm Res}_{#1}}
+\newcommand{\ind}[1]{\mathbf 1_{\{#1\}}}
+\newcommand{\mset}[1]{\{\!\{#1\}\!\}}
+\newcommand{\sect}[1]{\par\input{sections/#1}}
+\newcommand{\lab}[1]{\textup{#1}}
+\makeatletter
+\def\ps@paper{\let\@oddfoot\@empty\let\@evenfoot\@empty
+ \def\@oddhead{\small\color{ink}\sffamily\leftmark\hfil\thepage}
+ \let\@evenhead\@oddhead
+ \def\sectionmark##1{\markboth{\thesection\quad ##1}{}}}
+\makeatother
+\begin{document}
+\pagestyle{paper}
+\sect{01_intro}
+\clearpage
+\markboth{Contents}{}
+{\small\tableofcontents}
+\clearpage
+\sect{02_tools}
+\sect{03_forest}
+\sect{04_stars}
+\sect{05_partitions}
+\sect{06_calculus}
+\sect{07_positive}
+\sect{08_centres}
+\sect{09_ratios}
+\sect{10_one_side}
+\sect{11_bare_children}
+\sect{12_marking}
+\addtocontents{toc}{\protect\newpage}
+\sect{13_independent}
+\sect{14_star}
+\sect{15_two_centres}
+\sect{16_variable}
+\sect{17_aggregates}
+\sect{18_last}
+\sect{19_short}
+\sect{20_equal}
+\sect{21_rows}
+\sect{22_bounds}
+\sect{23_elimination}
+\sect{24_conclusion}
+\sect{25_checks}
+\input{references}
+\end{document}

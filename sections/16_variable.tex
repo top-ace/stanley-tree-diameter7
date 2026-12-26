@@ -1,0 +1,285 @@
+\section{Independent moments on a zero double star}\label{sec:variable}
+
+It remains to treat $\nu=2$. By Proposition~\ref{prop:forest} both
+centres are zero, with known weights $a,b$ and nonempty zero child
+size multisets $M_A,M_B$ of lengths $m,n$ respectively, oriented up
+to the symmetries of the weighted forest. Positive children, if present,
+have known types in aggregate by Lemma~\ref{lem:three}. The immediate
+problem is to subtract their rows from the monic data without knowing
+their individual root labels. All sums and products over positive
+children in this section exclude direct terminals.
+
+\subsection{A specialization with free moments}
+
+\begin{lemma}\label{lem:variable}
+Let $s$ be an indeterminate and $\Lambda$ the linear functional on
+polynomials with $\Lambda(1)=1,\Lambda(x)=0,\Lambda(x^j)=\mu_j$
+for $j\ge2$, where the $\mu_j$ are independent. For a positive child
+define
+\[
+ f_i(x)=\prod_{\ell\in c_i}(1+(s-\ell)x),\qquad
+ a_i=\Lambda(f_i),\qquad D_i=a_i-f_i .
+\]
+On side $J$ put $I_J=\prod_i a_i$, $K_J=\Lambda(\prod_i D_i)$ and
+let $K_{AB}$ be the corresponding $K$ on all positive children.
+Let $\epsilon_J$ indicate $c_J=\varnothing$ at the centre. Even without identifying the indicators, the ordinary invariant determines
+\begin{equation}\label{eq:variable}
+\begin{split}
+ \mc P={}&I_A I_B-\epsilon_A(-s)^mK_A I_B
+                 -\epsilon_B(-s)^n I_A K_B\\
+          &+\epsilon_A\epsilon_B(-s)^{m+n-1}(K_AK_B-K_{AB}).
+\end{split}
+\end{equation}
+In particular we can recover the multiset of pairs of size $p_i\ge2$
+and elementary coefficients $e_2(c_i),\ldots,e_{p_i}(c_i)$ of the
+labels in that row.
+\end{lemma}
+\begin{proof}
+Use distinct rational nodes $x_r$ and weights $w_r$ to realize
+$\Lambda(f)=\sum_r w_r f(x_r)$ through every degree used. This is
+a Vandermonde system and requires no positivity. We may take extra
+nodes to keep the weights nonzero. Put $\sigma=1/(1+s)$, $H=1-\sigma$,
+$\rho_r=-\sigma+\epsilon(1+s x_r)$ and substitute
+\[
+ p_j=H(-1)^{j-1}+\sigma\sum_r w_r\rho_r^{j-1}.
+\]
+Here $p_1=1$. The special colour with weight $H$ cannot carry
+original leaves, and its same-colour edge factor is $-1/s$.
+At a terminal of label $\ell$ with ordinary parent colour $r$, the
+sum including the joining edge is
+\begin{align*}
+ \sigma\Lambda((1+\rho)^\ell)+\rho_r(1+\rho_r)^\ell
+       &=H^\ell\epsilon(1+(s-\ell)x_r)+O(\epsilon^2),
+\end{align*}
+where $\rho=-\sigma+\epsilon(1+sx)$. For a special parent the leading
+term is $\sigma H^\ell$. Thus at the lowest possible order
+$T=\sum_{i\text{ positive child}}p_i$ every zero child and every
+centre with terminals must be special. After the indicated common
+factors a positive child gives $a_i$ at a special parent and
+$a_i-f_i(x_r)$ at an ordinary parent, using the same-colour correction
+$\rho_r/(\sigma w_r)$.
+
+Write $N$ for the number of positive vertices of $K$ and $L$ for
+the total number of original leaves. Divide the coefficient of
+$\epsilon^T$ by
+\[
+ \sigma^{N-T}H^{L+m+n+2}(-1/s)^{m+n+1}.
+\]
+The $T$ terminals beneath positive children have lost their separate
+factors $\sigma$. With both centres special we obtain $I_A I_B$.
+Making just $A$ ordinary changes the scalar by
+$(\sigma/H)(-s)^{m+1}=-(-s)^m$, and similarly at $B$.
+Making both ordinary changes it by $(-s)^{m+n-1}$, with their
+same-colour edge subtracting the evaluation at a single common
+node. This gives~\eqref{eq:variable}.
+
+At $s=0$ after normalization, only the first term remains, giving
+\begin{equation}\label{eq:var0}
+ \prod_i\left(1+\sum_{j=2}^{p_i}(-1)^j e_j(c_i)\mu_j\right).
+\end{equation}
+Each nonconstant factor is affine linear and normalized to have
+constant one. Unique factorization proves the assertion and shows
+that the proposed order is attained.
+\end{proof}
+
+\subsection{The highest homogeneous part}
+
+For $p_i\ge2$ write $f_i=\sum_j b_{ij}x^j$ and put
+\[
+ U_i=\sum_{j=2}^{p_i} b_{ij}\mu_j,\qquad
+ V_i=\sum_{j=1}^{p_i} b_{ij}\mu_{j+1}.
+\]
+Let $r_J$ count these rows and $l_J$ count the size-one positive
+children on side $J$. Set $l=l_A+l_B$, $r=r_A+r_B$,
+$\alpha=(-s)^m,\ \beta=(-s)^n,\ \gamma=(-s)^{m+n-1}$ and
+\[
+ F_J=\prod_{i\in J,\ p_i\ge2}U_i,\quad F=F_AF_B,\qquad
+ W_J=\prod_{i\in J,\ p_i=1}(\ell_i-s),\quad
+ D_J=\sum_{i\in J,\ p_i\ge2}V_i/U_i .
+\]
+Here $\ell_i$ is the sole terminal label in a size-one row.
+
+\begin{lemma}\label{lem:toplist}
+Up to a nonzero factor in $\Q(s)$, the top candidate part of
+\eqref{eq:variable} in ordinary total degree in the moments is
+\begin{equation}\label{eq:toplist}
+ F(C+\lambda_A D_A+\lambda_B D_B).
+\end{equation}
+The list below allows interchange of the two sides and the corresponding
+parameters. The notation $-$ in a weight column means zero.
+\[
+\begin{array}{@{}lccc@{}}
+ \toprule
+ \text{condition}& C &\lambda_A&\lambda_B\\
+ \midrule
+ \epsilon_A=\epsilon_B=0\ \text{or }l=0&1&-&-\\
+ (\epsilon_A,\epsilon_B)=(1,0),\ l_A=0&1&-&-\\
+ (1,0),\ l_A\ge2&\mu_{l_A}&-&-\\
+ (1,0),\ l_A=1&1&\alpha W_A&-\\
+ (1,1),\ l_A,l_B\ge2&\mu_{l_A}\mu_{l_B}&-&-\\
+ (1,1),\ l_A\ge2,\ l_B=0&\mu_l&-&-\\
+ (1,1),\ l_A=l_B=1&\mu_l&-&-\\
+ (1,1),\ l_A\ge2,\ l_B=1&
+       \mu_{l-1}+\delta\mu_l&-&\delta\mu_{l-1}\\
+ (1,1),\ l_A=1,\ l_B=0&
+       1-\beta(1-r_B)&W_A(\alpha+\gamma r_B)& W_A\gamma\\
+ \bottomrule
+\end{array}
+\]
+Here $\delta=\gamma W_B/\alpha$. The list specifies homogeneous
+parts, without assuming that a displayed sum cannot cancel.
+\end{lemma}
+\begin{proof}
+The top part of $I_J$ is $F_J$. In $K_J$ a size-one row contributes
+$(\ell_i-s)x$, and another contributes $U_i-(f_i-1)$.
+After multiplication and application of $\Lambda$, the indicated
+parts, with no higher terms, are
+\[
+\begin{array}{ccc}
+ l_J&\text{degree}&\text{part}\\ \hline
+ 0&r_J&(1-r_J)F_J\\
+ 1&r_J&-W_J F_JD_J\\
+ \ge2&r_J+1&W_J\mu_{l_J}F_J .
+\end{array}
+\]
+For $l_J=0$ one must include both the all-$U$ choice and each
+choice of one negative term. For $l_J=1$ the all-$U$ choice gives
+zero since $\Lambda x=0$. Otherwise only that choice contributes
+at the indicated degree. The same computation gives $K_{AB}$.
+Insert these parts in~\eqref{eq:variable}. For $l=0$ the scalar is
+$1-\epsilon_A\alpha(1-r_A)-\epsilon_B\beta(1-r_B)
+ +\epsilon_A\epsilon_B\gamma r_A r_B$, with constant one.
+For $(1,1),l_A\ge2,l_B=0$ it is $-W_A(\alpha+\gamma r_B)$.
+For the penultimate row divide by $-\alpha W_A$. In the last row
+the term $-K_{AB}$ contributes $W_AF(D_A+D_B)$ before multiplication
+by $\gamma$. These computations give the table.
+\end{proof}
+
+\subsection{Reading a multiplicity at the intersection of two hyperplanes}
+
+\begin{lemma}\label{lem:order}
+Let $P\ge3$ be the greatest size of a positive child. For any
+candidate multiset $c$ of $P$ positive labels form $U_c,V_c$ as above.
+In~\eqref{eq:toplist} first restrict to $V_c=0$ and then take the
+order of vanishing at $U_c=0$, the other coordinates generic. This
+order is exactly the multiplicity of $c$. In particular the displayed
+part is nonzero.
+\end{lemma}
+\begin{proof}
+Put $b_i=\prod_{\ell\in c_i}(s-\ell)$, $R_i=b'_i/b_i$ and
+$T_i=b_i''/(2b_i)$. The coefficients immediately below the leading
+one in $f_i$ are $b_i R_i,b_i T_i$. The change from
+$\mu_P,\mu_{P+1}$ to $U_c,V_c$ is triangular with nonzero diagonal
+$b_c,b_c$. For a different row of size $P$, $R_i\ne R_c$ by
+the poles and residues of the logarithmic derivative. After eliminating
+$\mu_P$, the coefficient of $\mu_{P-1}$ in $U_i$ is
+$b_i(R_i-R_c)\ne0$. Smaller $U_i$ are unaffected.
+
+Let the candidate occur $d$ times. In the polynomial~\eqref{eq:toplist}
+each correction term corresponding to one of these occurrences
+vanishes on $V_c=0$. The remaining terms have a factor $U_c^d$.
+To show exactness, after removing this power it suffices to exhibit
+a nonzero value on $U_c=V_c=0$. We use the bracket only with all
+remaining denominators nonzero.
+
+Take $s$ sufficiently negative, set $\mu_{P-1}=1$ and
+$\mu_j=\varepsilon^{P-1-j}$ for $2\le j<P-1$, solve the two
+equations for $\mu_P,\mu_{P+1}$, and set higher moments equal to one.
+As $\varepsilon\to0^+$,
+\[
+ \mu_P\to-R_c,\qquad \mu_{P+1}\to R_c^2-T_c.
+\]
+Both limits are positive by the negative signs of $1/(s-\ell)$.
+For a remaining row of size at most $P-2$, $V_i/U_i\sim\varepsilon^{-1}$.
+For size $P-1$ the limit is $R_i-R_c=-1/s+O(s^{-2})>0$.
+For another row of size $P$ put $D=R_i-R_c$ and
+$W=b_i'b_c-b_i b_c'=b_i b_cD\ne0$. Its limiting ratio is
+\begin{equation}\label{eq:logder}
+ \frac{T_i-T_c}{R_i-R_c}-R_c
+     =\frac{W'}{2W}-R_c=\tfrac12(D+D'/D).
+\end{equation}
+Indeed $W'=b_i''b_c-b_i b_c''$. The leading terms in $W$ cancel,
+so $k=2P-\deg W\ge2$. Hence~\eqref{eq:logder} is
+$-k/(2s)+O(s^{-2})>0$.
+For the finitely many remaining rows one choice of $s$ and then
+$\varepsilon$ works simultaneously. Except in the last row of
+Lemma~\ref{lem:toplist} with $r_B=0$, the bracket has positive
+constant part $C$ and nonnegative weights under this choice.
+
+\paragraph{The exceptional sign.}
+Write $s=-t<0$ and let $\ell$ be the label at the unique size-one
+positive child. The bracket to be checked is now
+\begin{equation}\label{eq:bad-sign}
+ 1-t^n+t^m(\ell+t)\sum_{c_i\ne c,\ p_i\ge2}V_i/U_i .
+\end{equation}
+If the sum is empty this is nonzero identically as a polynomial.
+A size at most $P-2$ makes the sum tend to positive infinity for
+fixed sufficiently large $t$. Otherwise take the indicated limits.
+The sum has leading term $d_0/t$, where a size $P-1$ row contributes
+one and a size $P$ row contributes $k/2\ge1$. Identical vanishing
+requires $m=n$ and $d_0=1$, hence just one row. At $s=0$ the
+size-$P-1$ ratio is regular, impossible in~\eqref{eq:bad-sign}.
+The size-$P$ ratio has at most a simple pole there by~\eqref{eq:logder},
+so $m=n=1$.
+
+For this last row let $f=b_i/b_c$. Then $D=f'/f$, $f$ is nonconstant,
+$f(0)>0$, $f(\infty)=1$. Identical vanishing would give
+\[
+ \frac{f''}{f'}=\frac{2(1+s)}{s(\ell-s)}
+          =\frac{2/\ell}{s}-\frac{2+2/\ell}{s-\ell}.
+\]
+Cancel the common factors of $b_i,b_c$. A finite pole of $f$ exists
+since $f$ is nonconstant with limit one at infinity. At a pole $u$
+of order $k$, $f'$ has a pole of order $k+1$, so $f''/f'$ has
+residue $-(k+1)$. All poles of $f$ are positive integers. Thus the
+only pole is $u=\ell$ and $\ell(k-1)=2$. The reduced numerator has
+$k$ positive integer roots $v_i$, none equal to $\ell$. The pole
+of $f''/f'$ at zero forces $f'(0)=0$ since $f$ is regular there.
+Taking $f'/f$ at zero gives $\sum_i 1/v_i=k/\ell$.
+For $\ell=1,k=3$ each $v_i\ge2$, impossible. For $\ell=2,k=2$
+we get $(v_1-1)(v_2-1)=1$, forcing $v_1=v_2=2$.
+This rules out the exceptional bracket.
+
+For an explicit transverse test through the resulting point, vary
+only $\mu_P,\mu_{P+1}$ by adding $x/b_c,-x b_c'/b_c^2$, respectively.
+This keeps $V_c=0$ and gives $U_c=x$. The coefficient of $x^d$
+is the product of the remaining $U_i$ times the nonzero bracket.
+\end{proof}
+
+\begin{prop}\label{prop:large}
+The terminal rows of all positive children of size at least three are
+known with multiplicities, without assignment to root labels or sides.
+For size two the multiset of label products is known.
+\end{prop}
+\begin{proof}
+The maximum size is known. For size two use~\eqref{eq:var0}.
+For $P\ge3$ apply Lemma~\ref{lem:order} to every candidate at the
+maximum, using the finite alphabet of terminal labels. We describe
+how to descend without knowing the row of the table in
+Lemma~\ref{lem:toplist} that applies. A product of a moment monomial
+and the $U_i$ identifies every size at least three by factorization.
+Indeed $U_i$ is nonmonomial then, and the ratio of its two highest
+coefficients is $R_i$.
+
+If a moment of index above $P+1$ occurs, take the highest coefficient
+in the largest such variable. This leaves a moment monomial times
+$F$ up to scalar, including the case $l>P+1$ in the penultimate row.
+Otherwise differentiate the top part in $\mu_{P+1}$. If nonzero,
+take its highest coefficient in $\mu_P$. This is a nonzero scalar
+times a moment monomial times $\prod_{2\le p_i<P}U_i$.
+For a pure monomial multiplier this is direct. For weights free of
+moments the derivative comes from $V_i$ at size $P$ and the highest
+coefficient contains $\prod_{p_i=P}b_i$ times the sum of the
+corresponding weights. These weights have the same sign when nonzero
+at $s<0$. In the penultimate row with $l\le P$ there is only the
+extra factor $\mu_{l-1}$. For $l=P+1$, differentiating $\delta\mu_l$
+gives one copy and differentiating $V_i$ adds one copy per maximal
+row on side $B$, because $\mu_{l-1}=\mu_P$. Their sum is nonzero.
+
+If the derivative is zero, all maximal rows have zero correction
+weight and $C$ is independent of $\mu_{P+1}$. Divide out the now
+known maximal factors and repeat at the next largest remaining size.
+The same bracket and sign tests apply. The exceptional sign case
+cannot enter this division step since all its remaining rows have
+nonzero weight. This proves the descent.
+\end{proof}

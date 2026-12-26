@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="930" height="235" viewBox="0 0 930 235" role="img" aria-label="The same central edge in a tree of diameter seven, its first pruning of diameter five, and its second pruning, a double star of diameter three.">
+<title>The same central edge in a tree of diameter seven, its first pruning of diameter five, and its second pruning, a double star of diameter three.</title>
+<rect width="930" height="235" rx="14" fill="#f1f5f9"/>
+<g transform="translate(7 0)">
+<rect x="3" y="8" width="294" height="219" rx="10" fill="#fff"/>
+<rect x="20" y="21" width="28" height="28" rx="7" fill="#153c59"/>
+<text x="34" y="41" text-anchor="middle" font-family="Georgia,DejaVu Serif,serif" font-size="18" font-style="italic" fill="#fff">T</text>
+<text x="59" y="41" font-family="Arial,DejaVu Sans,sans-serif" font-size="17" font-weight="bold" fill="#153c59">Original tree</text>
+<path d="M31 132L65 132" stroke="#628496" stroke-width="2.5"/>
+<path d="M65 132L99 132" stroke="#628496" stroke-width="2.5"/>
+<path d="M99 132L133 132" stroke="#628496" stroke-width="2.5"/>
+<path d="M133 132L167 132" stroke="#d67a24" stroke-width="5"/>
+<path d="M167 132L201 132" stroke="#628496" stroke-width="2.5"/>
+<path d="M201 132L235 132" stroke="#628496" stroke-width="2.5"/>
+<path d="M235 132L269 132" stroke="#628496" stroke-width="2.5"/>
+<path d="M133 132L116 96" stroke="#628496" stroke-width="2.5"/>
+<path d="M116 96L82 96" stroke="#628496" stroke-width="2.5"/>
+<path d="M82 96L48 96" stroke="#628496" stroke-width="2.5"/>
+<path d="M82 96L65 68" stroke="#628496" stroke-width="2.5"/>
+<path d="M167 132L184 168" stroke="#628496" stroke-width="2.5"/>
+<path d="M184 168L218 168" stroke="#628496" stroke-width="2.5"/>
+<path d="M218 168L252 168" stroke="#628496" stroke-width="2.5"/>
+<path d="M99 132L65 166" stroke="#628496" stroke-width="2.5"/>
+<path d="M201 132L235 98" stroke="#628496" stroke-width="2.5"/>
+<path d="M167 132L184 90" stroke="#628496" stroke-width="2.5"/>
+<path d="M133 132L116 174" stroke="#628496" stroke-width="2.5"/>
+<circle cx="31" cy="132" r="5.8" fill="#147969"/>
+<circle cx="65" cy="132" r="5.8" fill="#147969"/>
+<circle cx="99" cy="132" r="5.8" fill="#147969"/>
+<circle cx="133" cy="132" r="7" fill="#153c59"/>
+<circle cx="167" cy="132" r="7" fill="#153c59"/>
+<circle cx="201" cy="132" r="5.8" fill="#147969"/>
+<circle cx="235" cy="132" r="5.8" fill="#147969"/>
+<circle cx="269" cy="132" r="5.8" fill="#147969"/>
+<circle cx="116" cy="96" r="5.8" fill="#147969"/>
+<circle cx="82" cy="96" r="5.8" fill="#147969"/>
+<circle cx="48" cy="96" r="5.8" fill="#147969"/>
+<circle cx="65" cy="68" r="5.8" fill="#147969"/>
+<circle cx="184" cy="168" r="5.8" fill="#147969"/>
+<circle cx="218" cy="168" r="5.8" fill="#147969"/>
+<circle cx="252" cy="168" r="5.8" fill="#147969"/>
+<circle cx="65" cy="166" r="5.8" fill="#147969"/>
+<circle cx="235" cy="98" r="5.8" fill="#147969"/>
+<circle cx="184" cy="90" r="5.8" fill="#147969"/>
+<circle cx="116" cy="174" r="5.8" fill="#147969"/>
+<text x="150" y="211" text-anchor="middle" font-family="Arial,DejaVu Sans,sans-serif" font-size="15" fill="#31546d">19 vertices  ·  diameter 7</text>
+</g>
+<g transform="translate(315 0)">
+<rect x="3" y="8" width="294" height="219" rx="10" fill="#fff"/>
+<rect x="20" y="21" width="28" height="28" rx="7" fill="#153c59"/>
+<text x="34" y="41" text-anchor="middle" font-family="Georgia,DejaVu Serif,serif" font-size="18" font-style="italic" fill="#fff">K</text>
+<text x="59" y="41" font-family="Arial,DejaVu Sans,sans-serif" font-size="17" font-weight="bold" fill="#153c59">After one pruning</text>
+<path d="M65 132L99 132" stroke="#628496" stroke-width="2.5"/>
+<path d="M99 132L133 132" stroke="#628496" stroke-width="2.5"/>
+<path d="M133 132L167 132" stroke="#d67a24" stroke-width="5"/>
+<path d="M167 132L201 132" stroke="#628496" stroke-width="2.5"/>
+<path d="M201 132L235 132" stroke="#628496" stroke-width="2.5"/>
+<path d="M133 132L116 96" stroke="#628496" stroke-width="2.5"/>
+<path d="M116 96L82 96" stroke="#628496" stroke-width="2.5"/>
+<path d="M167 132L184 168" stroke="#628496" stroke-width="2.5"/>
+<path d="M184 168L218 168" stroke="#628496" stroke-width="2.5"/>
+<circle cx="65" cy="132" r="5.8" fill="#147969"/>
+<circle cx="99" cy="132" r="5.8" fill="#147969"/>
+<circle cx="133" cy="132" r="7" fill="#153c59"/>
+<circle cx="167" cy="132" r="7" fill="#153c59"/>
+<circle cx="201" cy="132" r="5.8" fill="#147969"/>
+<circle cx="235" cy="132" r="5.8" fill="#147969"/>
+<circle cx="116" cy="96" r="5.8" fill="#147969"/>
+<circle cx="82" cy="96" r="5.8" fill="#147969"/>
+<circle cx="184" cy="168" r="5.8" fill="#147969"/>
+<circle cx="218" cy="168" r="5.8" fill="#147969"/>
+<text x="150" y="211" text-anchor="middle" font-family="Arial,DejaVu Sans,sans-serif" font-size="15" fill="#31546d">10 vertices  ·  diameter 5</text>
+</g>
+<g transform="translate(623 0)">
+<rect x="3" y="8" width="294" height="219" rx="10" fill="#fff"/>
+<rect x="20" y="21" width="28" height="28" rx="7" fill="#153c59"/>
+<text x="34" y="41" text-anchor="middle" font-family="Georgia,DejaVu Serif,serif" font-size="18" font-style="italic" fill="#fff">H</text>
+<text x="59" y="41" font-family="Arial,DejaVu Sans,sans-serif" font-size="17" font-weight="bold" fill="#153c59">After two prunings</text>
+<path d="M99 132L133 132" stroke="#628496" stroke-width="2.5"/>
+<path d="M133 132L167 132" stroke="#d67a24" stroke-width="5"/>
+<path d="M167 132L201 132" stroke="#628496" stroke-width="2.5"/>
+<path d="M133 132L116 96" stroke="#628496" stroke-width="2.5"/>
+<path d="M167 132L184 168" stroke="#628496" stroke-width="2.5"/>
+<circle cx="99" cy="132" r="5.8" fill="#147969"/>
+<circle cx="133" cy="132" r="7" fill="#153c59"/>
+<circle cx="167" cy="132" r="7" fill="#153c59"/>
+<circle cx="201" cy="132" r="5.8" fill="#147969"/>
+<circle cx="116" cy="96" r="5.8" fill="#147969"/>
+<circle cx="184" cy="168" r="5.8" fill="#147969"/>
+<text x="150" y="211" text-anchor="middle" font-family="Arial,DejaVu Sans,sans-serif" font-size="15" fill="#31546d">6 vertices  ·  diameter 3</text>
+</g>
+</svg>

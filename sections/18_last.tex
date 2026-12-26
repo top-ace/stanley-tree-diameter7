@@ -1,0 +1,204 @@
+\section{Recovering the missing elementary function}\label{sec:last}
+
+Work on the reduced tree of Lemma~\ref{lem:compression}. Use
+$G_J$ from~\eqref{eq:top2} and put $C_J=\sum_\ell\widetilde
+c_{J,\ell}x_\ell$ for its direct terminal form. These two forms
+are known as soon as $T_A,T_B$ are, since one sets $Y=1$ and
+replaces $Z^\ell$ by $x_\ell$. We sometimes need only $C_A+C_B$.
+Fix a side of length $s$, suppress its subscript and write $E_s=e_s(L)$
+for the missing function.
+
+\subsection{The correction for one side}
+
+\begin{lemma}\label{lem:correction}
+Let $\Theta$ denote the normalized $\tau^0$ coefficient of a single
+side with the central edge cut. For two candidates with equal $G$
+and the same centre row, let $D=\Delta E_s$. If $s\ge2$ then
+\begin{equation}\label{eq:theta}
+ \Delta\Theta=(u+C)D+\sum_i b_i\dd_iD-
+       \frac1{2(s-1)}\sum_{i,j} B_{ij}\dd_i\dd_jD ,
+\end{equation}
+where $\dd_i=\partial/\partial x_i$ and
+\[
+ b_i=x_i x_{i+1}+u(x_{i+1}-x_i),\qquad
+ B_{ij}=b_{i+j}\frac{S_{i+j}}{S_i S_j}.
+\]
+For variable centre row, its entire contribution before differencing is
+\begin{equation}\label{eq:centrechange}
+ \sum_i \widetilde c_i\sum_{k=0}^s e_{s-k}
+                         \frac{S_{i+k}}{S_i}x_{i+k}.
+\end{equation}
+At the whole-tree level
+\begin{equation}\label{eq:globaltheta}
+ [\tau]\widetilde U
+ =\Theta_A G_B+G_A\Theta_B+
+  \sum_{j=0}^m\sum_{k=0}^n e^A_{m-j}e^B_{n-k}J_{j+k},
+ \qquad J_0=1,\quad J_i=S_i x_i\ (i>0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:block} the following possibilities exhaust the
+constant layer on a side. With no terminal entering the centre
+block and no pair entering one child, the choices of the children
+give $\prod(E+L_i)Z_1$, with constant part $uE_s$. A direct terminal
+of label $i$ entering the centre block gives~\eqref{eq:centrechange}
+by applying $E^k(E-u)$ to $Z_{i+1}$. If the terminal reaches the
+centre through child $r$, there is one more edge, and the sum is
+\[
+ \sum_{r,i}c_{r,i}\sum_{k=0}^{s-1} e_{s-1-k}^{(-r)}
+                              \frac{S_{i+k}}{S_i} b_{i+k},
+\]
+where the superscript omits that child. The summed coefficient of
+the last factors is $\dd_i e_{s-k}$. Only $k=0$ in either expression
+can change with a fixed centre and equal $G$.
+
+If two terminals enter the same child outside the centre block,
+the centre block must be a nonsingleton pure zero block. The sum
+over unordered pairs is
+\[
+ \frac12\sum_{i,j} B_{ij}\sum_{k=1}^{s-1} S_k
+   \sum_r (c_{r,i}c_{r,j}-\ind{i=j}c_{r,i}) e_{s-1-k}^{(-r)}.
+\]
+This uses $(E-u)^2 Z_{i+j+1}$. Linear terms are determined by
+lower elementary functions. For quadratic terms use
+\[
+ e_a^{(-r)}=\sum_{v=0}^a(-L_r)^v e_{a-v},\qquad
+ \sum_r c_{r,i}c_{r,j}L_r^v
+ =\frac{\dd_i\dd_j\sum_r L_r^{v+2}}{(v+2)(v+1)} .
+\]
+Only $k=1,v=s-2$ can change by Newton's identities.
+Since $\Delta\sum_r L_r^s=(-1)^{s-1}sD$, this proves~\eqref{eq:theta}.
+No additional merger fits this layer. For the central edge retained,
+degree one requires a pure central block. Applying
+$(E-u)E^{j+k}$ to $Z_1$ gives the indicated $J_{j+k}$ at this degree.
+Cutting the edge gives the first two terms of~\eqref{eq:globaltheta}.
+\end{proof}
+
+\subsection{A residue and a highest index}
+
+Suppose a side has constant size $p$, length $s\ge2$ and equal $G$
+between candidates. For $D=\Delta E_s$ we have
+\begin{equation}\label{eq:trans-inv}
+ D(x+c\one)=D(x),\qquad D(\one+t z)=t^s D(z).
+\end{equation}
+Indeed the lower elementary functions match and each form translates
+by the same $pc$.
+
+\begin{lemma}\label{lem:residue}
+Write $\mc R(D)$ for the residue at $u=-x_1$ of
+$\sum_{i,j}B_{ij}\dd_i\dd_jD$. At $x_1=1,x_i=1+t y_i$ for $i\ge2$,
+\begin{equation}\label{eq:t-order}
+ \mc R(D)=t^s\HH f+O(t^{s+1}),\qquad f=D(0,y_2,y_3,\ldots),
+\end{equation}
+where the operator
+\[
+ \HH f=\sum_{i,j\ge2}
+ \frac{\prod_{k=2}^{i+j-1} y_k}
+ {(\prod_{k=2}^{i-1}y_k)(\prod_{k=2}^{j-1}y_k)}
+                  \dd_{y_i}\dd_{y_j}f
+\]
+is injective on each homogeneous degree at least two.
+Moreover, if $D\ne0$, the coefficient of $u^2$ at infinity in
+$\Delta\Theta$ with fixed centre is nonzero.
+\end{lemma}
+\begin{proof}
+Only $i,j\ge2$ have a pole, necessarily simple. The residue of
+the $S$ ratio scales by $t^{(i+j-2)-(i-2)-(j-2)}=t^2$, the
+derivatives by $t^{s-2}$ by~\eqref{eq:trans-inv}, and $b_{i+j}$
+has constant term one. This proves~\eqref{eq:t-order}.
+
+Compare Laurent monomials lexicographically starting at $y_2$, taking
+the larger exponent first. On a monomial, differentiation of a pair
+$i\le j$ followed by the indicated multiplier changes that monomial,
+up to a positive integer factor, by the ratio
+\[
+ \frac{\prod_{k=j+1}^{j+i-1}y_k}{\prod_{k=2}^{i}y_k}.
+\]
+This decreases strictly as $i$ increases, and for fixed $i$ as $j$
+increases. The leading input monomial in a fixed degree has the
+lexicographically smallest sorted list of indices. Choosing its first
+two indices therefore gives the unique largest output, counting
+repeated occurrences with the same sign. This proves injectivity.
+
+At infinity in~\eqref{eq:theta} only the second derivatives can
+contribute to $u^2$, giving
+\begin{equation}\label{eq:high-index}
+ -\frac1{2(s-1)}\sum_{i,j}(x_{i+j+1}-x_{i+j})\dd_i\dd_jD .
+\end{equation}
+By Remark~\ref{rem:splitdiff}, $D$ is a product of $s$ nonzero
+linear forms up to sign. Take the two largest of their maximal
+indices, $a\ge b$, counting factors. The coefficient of the new
+variable $x_{a+b+1}$ comes only from differentiating at those two
+maxima in two distinct factors. In the residual products take
+the highest-index term of every remaining factor. The resulting
+monomial is the same for every such choice, and the coefficients
+are all the product of the original leading coefficients with
+the same sign. It cannot cancel. This last argument uses the
+factorization of $D$.
+\end{proof}
+
+\begin{prop}\label{prop:last}
+Suppose $G_A,G_B$ are assigned to sides. On each side either the
+zero rows are known or all its sizes are equal and its length is
+at least two. Suppose the two centre rows of the reduced tree are
+assigned as well. Then all zero rows are determined up to interchange
+of sides. If both lists have the same length $m\ge2$ and every entry
+equals the same size $p$, it suffices to know $G_A G_B$,
+$C_A+C_B$, $[\tau]\widetilde U$, $m$ and $p$.
+\end{prop}
+\begin{proof}
+First assume both $G$ factors given. In~\eqref{eq:globaltheta} take
+the residue at $-x_1$. The edge term and~\eqref{eq:centrechange}
+are polynomial in $u$. Also $G_J(-x_1)=e_{s-1}^J$ for its length
+$s$, nonzero at $\one$. If only one side can change,
+Lemma~\ref{lem:residue} kills its difference. For unequal lengths,
+the lowest $t$ degree in~\eqref{eq:t-order} kills the shorter-side
+difference first, then the other.
+
+For equal length $m\ge2$ and sizes $p$ at $A$, $q$ at $B$ we get
+\begin{equation}\label{eq:resrelation}
+ e_{m-1}^B\mc R(D_A)+e_{m-1}^A\mc R(D_B)=0 .
+\end{equation}
+The coefficients of $t^m$ give $q^{m-1}D_A+p^{m-1}D_B=0$ by
+injectivity and translation invariance. If $p\ne q$, the centres
+are assigned by hypothesis. A nonzero $D_A$ would make $D_A+D_B$
+a nonzero multiple of $D_A$. The $u^{m+1}$ coefficient at infinity
+of the whole difference is~\eqref{eq:high-index} on $D_A+D_B$,
+since the $G$ are monic of degree $m-1$ and any changed edge term
+has $j=0$ or $k=0$ in~\eqref{eq:globaltheta}. It cannot vanish.
+
+Let $p=q$. We first justify that the factors can indeed be recovered
+up to interchange. At $x_i=1+t z_i,v=u+1$ the common unperturbed
+factor is $((v+p)^m-p^m)/v$. For a primitive $m$th root $\xi$ it has
+a simple root $v_0=p(\xi-1)$. Follow this root in the first candidate's
+$A$ factor over $\C(z)[[t]]$ by recursive solution. One factor of the
+other candidate must share it since the products agree.
+Align these factors. A first change in some $e_r(L(z))$, $1\le r<m$,
+would give at this root the nonzero coefficient
+\[
+ \Delta e_r(L(z))\,\frac{(v_0+p)^{m-r}-p^{m-r}}{v_0}
+\]
+at $t^r$, by expanding $\prod_i(v+p+tL_i(z))$ and
+using~\eqref{eq:linmap}. Primitivity rules out vanishing. Thus the
+two $G$ agree and division gives the other factor.
+
+For $p=q$ we already have $D_A=-D_B$ without assigning centre rows.
+If nonzero, \eqref{eq:resrelation} implies $e_{m-1}^A=e_{m-1}^B$,
+so $G_A=G_B=G$ since
+\[
+ e_{m-1}^J(\one+t z)
+    =\sum_{r=0}^{m-1}(m-r)p^{m-1-r}e_r^J(z)t^r .
+\]
+Write $E_A,E_B$ for the last elementary functions. In the sum of the
+two corrections the differential terms and the $uD$ terms cancel.
+For $k>0$, \eqref{eq:centrechange} depends only on the centre sum
+when the lower rows agree. Terms of the joined-edge sum with exactly
+one last function depend only on $E_A+E_B$. Thus the remaining
+equation is
+\[
+ G\Delta(C_A E_A+C_B E_B)+\Delta(E_AE_B)=0 .
+\]
+Since $G$ is monic of positive degree in $u$, the last difference
+is zero. The sum and product give the two last functions up to
+interchange. Factorization of $\prod_i(v+L_i)$ finishes in every case.
+\end{proof}

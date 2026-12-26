@@ -1,0 +1,295 @@
+\section{What the ordinary invariant determines}\label{sec:tools}
+
+All coefficient fields have characteristic zero. Unless a specialization is
+specified, our variables are algebraically independent. Every calculation
+involves finitely many of them. A multiset records multiplicities, and
+subsets of its entries are subsets of the individual occurrences.
+We say that data are \emph{known} if any two candidates with the same
+ordinary invariant give the same data, up to the stated permutations.
+We use $\Delta$ for the first candidate minus the second.
+
+\subsection{Forests and a distinguished edge}
+
+Write $p_j$ for the power sums, or equivalently for independent formal
+variables. For a tree $T$ on $n$ vertices put
+\begin{equation}\label{eq:cut}
+ U_T=\sum_{S\subseteq E(T)}\prod_{C\in\pi(S)}p_{|C|},
+\end{equation}
+where $\pi(S)$ is the set of components of $(V(T),S)$. Use the same
+definition for a forest.
+
+\begin{lemma}\label{lem:cut}
+The functions $\X_T$ and $U_T$ determine each other. They determine the
+number of pairs of vertices at each distance, the number of matchings
+of each size, and the polynomial
+\[
+ P_T(x,y)=\sum_{\varnothing\ne S\subseteq V(T),\ T[S]\ {\rm connected}}
+                  x^{|S|}y^{|\partial S|},
+\]
+where $\partial S$ is the set of edges with exactly one end in $S$.
+\end{lemma}
+\begin{proof}
+Inclusion--exclusion on monochromatic edges gives Stanley's expansion
+\cite{Stanley}, with the sign of a term in~\eqref{eq:cut} equal to
+$(-1)^{n-|\pi(S)|}$. The weighted degree is $n$.
+For each $k$ sum $\sum_C\binom{|C|}{2}$ over the terms with $k+1$
+components. The result is
+$\sum_d N_d\binom{n-1-d}{k}$, where $N_d$ counts unordered pairs at
+distance $d$. This triangular system determines the $N_d$, in agreement
+with the path counts in~\cite{MMW}. The coefficient of $p_2^j p_1^{n-2j}$
+counts $j$-edge matchings. Finally, at all $p_i=t$,
+\[
+ \frac{\partial U_T}{\partial p_s}
+   =\sum_{|S|=s,\ T[S]\ {\rm connected}}
+          t^{|\partial S|}(1+t)^{n-s-|\partial S|}.
+\]
+Indeed the marked component fixes its internal and boundary edges and
+leaves every other edge free. Divide by $(1+t)^{n-s}$ and use
+$y=t/(1+t)$.
+\end{proof}
+
+\begin{prop}[Allocation at an edge]\label{prop:edge}
+Delete the ends $A,B$ of an edge, rooting each remaining component
+at its former neighbour of $A$ or $B$. The multiset of these rooted
+components together with $U_T$ determines the tree with its distinguished
+unoriented edge.
+\end{prop}
+\begin{proof}
+For a rooted tree $R$ let $S_R$ count the sets of $P_R$ containing the
+root, and put $M_R=y+S_R$. The choices in the child trees $D$ give
+$M_R=y+x\prod_D M_D$. Thus $M_R$ is monic in $x$, is $x^{|R|}$
+modulo $y$, and has constant coefficient $y$. Eisenstein's criterion
+at $y$ gives irreducibility over $\Q[y]$. Factoring $(M_R-y)/x$
+recursively recovers the rooted tree, including the one-vertex case.
+For the two products $F,G$ of $M_R$ on the respective sides,
+\begin{equation}\label{eq:edge}
+ P_T=\sum_R\big(P_R+(y-1)S_R\big)+xy(F+G)+x^2FG .
+\end{equation}
+The three terms count sets containing zero, one or both ends. The sum over $R$ and
+$FG$ are known, hence so is $F+G$ by Lemma~\ref{lem:cut}. The quadratic
+with roots $F,G$ and unique factorization recover both sides up to
+interchange.
+\end{proof}
+
+\subsection{The two prunings and the variables}
+
+We can now restrict both candidates to diameter seven. Delete all
+leaves of $T$ simultaneously to obtain $K$, and all leaves of $K$ to
+obtain $H$. Each pruning shortens the diameter by two, since the ends
+of a longest path in the pruned tree can be extended. Thus $K$ has
+diameter five and $H$ is a double star with central edge $AB$.
+Call the other vertices of $H$ \emph{children}, and the leaves of $K$
+\emph{terminal vertices}. Every side has a child. For $v\in K$ write
+\[
+ h_v=|N_T(v)\setminus K|,\qquad d_v=\deg_K(v)-1.
+\]
+Here and below deleting a graph from a vertex set means deleting its
+vertices. A vertex of $K$ is \emph{positive} if $h_v>0$ and \emph{zero}
+otherwise. Terminal vertices are positive. The label of a terminal
+vertex is its $h_v$. For $i\in H$ put
+\[
+ c_i=\mset{h_v:v\sim i,\ v\in K\setminus H},\qquad p_i=|c_i|.
+\]
+We also regard $c_i$ as the vector $(c_{i,\ell})_{\ell\ge1}$ of its
+label multiplicities. The symbol $p_i$ for a local size, used with a
+vertex index, is separate from the variables of~\eqref{eq:cut}.
+A child has $d_i=p_i\ge1$. A centre $J$ with $m_J$ positive and
+$b_J$ zero children has $d_J=p_J+m_J+b_J$.
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(392,88)
+\color{ink}\linethickness{.65pt}
+\put(38,38){\line(1,0){312}}
+\put(122,38){\line(0,1){25}}
+\put(174,38){\line(0,1){25}}
+\put(218,38){\line(0,-1){24}}
+\put(270,38){\line(0,1){25}}
+\put(38,38){\line(0,1){20}}
+\put(350,38){\line(0,1){20}}
+\newcommand{\dotat}[2]{\put(#1,#2){\makebox(0,0){$\bullet$}}}
+\newcommand{\ringat}[2]{\put(#1,#2){\makebox(0,0){\color{white}$\bullet$}}\put(#1,#2){\makebox(0,0){$\circ$}}}
+\dotat{38}{38}\dotat{350}{38}\dotat{122}{38}\dotat{174}{38}
+\ringat{218}{38}\ringat{270}{38}\dotat{270}{63}\dotat{218}{14}
+\put(38,58){\makebox(0,0){\rule{3.4pt}{3.4pt}}}
+\put(350,58){\makebox(0,0){\rule{3.4pt}{3.4pt}}}
+\put(122,63){\makebox(0,0){\rule{3.4pt}{3.4pt}}}
+\put(174,63){\makebox(0,0){\rule{3.4pt}{3.4pt}}}
+\color{black}\small
+\put(38,71){\makebox(0,0){$\ell$ leaves}}
+\put(350,71){\makebox(0,0){$r$ leaves}}
+\put(122,76){\makebox(0,0){$h_i$}}
+\put(174,76){\makebox(0,0){$h_A$}}
+\put(270,76){\makebox(0,0){$s$}}
+\put(38,23){\makebox(0,0){terminal}}
+\put(122,23){\makebox(0,0){$i$}}
+\put(174,23){\makebox(0,0){$A$}}
+\put(218,51){\makebox(0,0){$B$}}
+\put(231,14){\makebox(0,0)[l]{$t$}}
+\put(270,23){\makebox(0,0){$j$}}
+\put(350,23){\makebox(0,0){terminal}}
+\end{picture}
+
+\begin{minipage}{.92\linewidth}\small
+\textbf{A labelled core.} Filled circles denote positive vertices,
+open circles zero vertices. A square denotes a group of original leaves.
+The terminal labels $s,t$ also stand for their suppressed leaf groups.
+Here $c_i=\{\ell\}$, $c_j=\{r,s\}$ and $c_B=\{t\}$.
+\end{minipage}
+\end{center}
+
+In particular a child branch is rooted at the child and is specified
+by $(h_i,c_i)$, even for $h_i=0$. The other branches are single
+original leaves and stars at the terminal vertices adjacent to a centre.
+
+\subsection{Two and three colours}
+
+There is a useful rule for substituting $p_j=\sum_a m_a r_a^{j-1}$.
+Give a vertex of colour $a$ weight $m_a$ and an edge with both ends
+of colour $a$ the extra factor $1+r_a/m_a$. Other edges have factor
+one. Expanding in edges gives the substitution, since each component
+is a tree. We use rational functions first and specialize only after
+removing removable singularities.
+
+\begin{lemma}\label{lem:two}
+The generalized degree data
+\[
+ \mc G_T=\sum_{S\subseteq V(T)} X^{|S|}Y^{\sum_{i\in S}(\deg_T i-1)}
+                         (V/X)^{|E(T[S])|}
+\]
+and the multiset of unordered pairs of degrees at the ends of edges
+are known.
+\end{lemma}
+\begin{proof}
+For the first assertion, also a consequence of~\cite{AMWZ}, put
+\[
+ a=\frac{Y}{1-Y},\quad b=\frac{X}{VY-X},\quad
+ \rho=\frac{VY-X}{1-Y},\qquad p_j=a+b\rho^j.
+\]
+Divide the colour sum by $a^nY^{1-n}$. Relative to the first colour,
+choosing the second gives a factor $X/Y$ at a vertex and a factor $Y$
+on each incident edge, with correction $V/X$ on each internal edge.
+At $V=X$ this gives the degree sequence. Set $V=X(1+s)$ and divide the
+linear coefficient in $s$ by the constant coefficient. We obtain
+$\sum_{i\le j}m_{ij}q_iq_j$, where $i,j$ are degrees minus one,
+$m_{ij}$ counts these edges and $q_i=XY^i/(1+XY^i)$. For the smallest
+remaining $i$, the double pole at $X=-Y^{-i}$ gives $m_{ii}$.
+After subtracting it the simple pole gives, up to a known sign,
+$\sum_{j>i}m_{ij}Y^{j-i}/(1-Y^{j-i})$. Successively taking the
+lowest power of $Y$ recovers this row. Continue in increasing order.
+This proves the case of~\cite[Theorem 3.4(i)]{LT} needed here.
+\end{proof}
+
+\begin{lemma}[The core sum]\label{lem:three}
+For independent $X,V,Y,Z$ put
+\[
+ W=V/X,\qquad g=\frac{Y(1+V)-Z(1+X)}{Z-1}.
+\]
+On $K$ consider states $0,1,*$, the last available only at a zero
+vertex. Their vertex weights and the nontrivial edge factors are
+\begin{equation}\label{eq:three}
+\begin{array}{c|ccc}
+ &0&1&*\\ \hline
+ i&1&XY^{d_i}Z^{h_i}&gY^{d_i}
+\end{array}
+\qquad
+\begin{array}{c|ccc}
+ &11&1*&**\\ \hline
+ & W&1/Y&-(Y+X)/(Yg).
+\end{array}
+\end{equation}
+The sum $\FF$ of products of these weights is known. So is the multiset
+of all types $(d_i,h_i)$ on $K$.
+\end{lemma}
+\begin{proof}
+Use $a,b,\rho$ from the proof of Lemma~\ref{lem:two} and set
+\[
+ u=(Z-1)/(\rho-Z),\quad v=\rho u,\quad c=au+bv-1,\qquad
+ p_j=au^j+bv^j+c(-1)^j.
+\]
+Then $p_1=1$. Summing the leaves gives factors $1+u,1+v,0$,
+with $(1+v)/(1+u)=Z$. Divide by
+$(au)^{|K|}(1+u)^{n-|K|}Y^{1-|K|}$.
+The all-first-state edge factor before division is $1/Y$. Transferring
+one $Y$ at every incidence of a nonzero state yields~\eqref{eq:three}.
+In particular the last entry is $(1+1/c)/Y$.
+At $V=X$, $g=(1+X)(Y-Z)/(Z-1)$. Each nonempty component of the
+vertices in state $*$ retains one factor $g$ after the internal edge
+corrections. Hence at $X=-1$ we get $\prod_i(1-Y^{d_i}Z^{h_i})$.
+Every monomial in the factors has positive total degree. Read off
+the lowest positive degree and divide out its factors, repeatedly.
+This also gives the leaf-adjacency information of~\cite[Theorem 3.4(v)]{LT}.
+\end{proof}
+
+A vertex in $K$ is terminal exactly when $d=0$. In particular the
+types on $H$ and the full terminal label multiset are known. For a
+positive vertex write
+\begin{equation}\label{eq:shares}
+ P_{t,h}=1+XY^tZ^h,\qquad q_{t,h}=\frac{XY^tZ^h}{P_{t,h}},\qquad
+ K_{t,h}=\frac{P_{t-1,h}}{P_{t,h}} .
+\end{equation}
+At $V=X$ the states $0,1$ have no interaction. Each adjacent vertex in
+state $*$ lowers $t$ by one in the vertex sum. For zero vertices
+the same notation with $h=0$ applies to their ordinary states.
+
+\subsection{Monic data at the second pruning}
+
+\begin{lemma}[Differences of univariate polynomials]\label{lem:diff}
+For nonconstant polynomials $E_i$ in characteristic zero,
+$\prod_i(E_i(x)-E_i(y))$, given up to a nonzero scalar, determines
+the multiset of $(E_i-E_i(0))/\lc(E_i)$.
+\end{lemma}
+\begin{proof}
+Substitute $x=z/t,y=1/t$ and multiply by $t$ to the total degree.
+A factor of degree $d$, normalized by its leading coefficient, becomes
+\[
+ z^d-1+\sum_{j=1}^{d-1}a_j(z^j-1)t^{d-j}.
+\]
+At $t=0$ multiplicities of primitive roots, subtracting proper multiples
+in descending order, recover the degrees. For the largest $d\ge2$
+take a primitive $d$th root $\xi$. Only degree $d$ factors vanish there.
+Each has a unique formal root beginning at $\xi$, since the coefficient
+multiplying a new root coefficient is $d\xi^{d-1}\ne0$. These roots
+with multiplicities are determined by the product over the Laurent
+series field. Substituting one such root, the coefficient of $t^{d-j}$
+gives $a_j$ in descending order, with multiplier $\xi^j-1\ne0$.
+Divide out all recovered difference factors and repeat. Linear factors
+all give the same normalized polynomial.
+\end{proof}
+
+\begin{prop}[Rows and branching centres]\label{prop:rows}
+For $i\in H$ put $r_i=\deg_H i-1$ and
+\[
+ E_i(s)=s^{r_i}\prod_{\ell\in c_i}(1-\ell s),\qquad
+ N_i(s)=\frac{E_i(s)-E_i(0)}{\lc(E_i)} .
+\]
+The multiset of $N_i$ is known. A row with $r_i\ge2$ reveals
+$(r_i,c_i)$ in full. Consequently the numbers of children on the
+two sides are known up to interchange.
+\end{prop}
+\begin{proof}
+In $\mc G_T$ put $X=-1+\alpha e,V=-1+\beta e$ and
+$Y=(\alpha/\beta)(1+e)$. Summing all original leaves first contributes
+$(\alpha e)^{n-|K|}$ and changes the selected weight of each remaining
+vertex to $XY^{d_i}(1+e)^{h_i}$. A terminal vertex of label $\ell$
+now contributes $e(\alpha-\ell)+O(e^2)$ or
+$e(\beta-\ell)+O(e^2)$ according as its parent is unselected or selected.
+Since $V/X\to1$, after removing the original leaf factor, the coefficient
+of $e^{|K|-|H|}$ is
+\[
+ \prod_{i\in H}\left\{\prod_{\ell\in c_i}(\alpha-\ell)
+       -(\alpha/\beta)^{d_i}\prod_{\ell\in c_i}(\beta-\ell)\right\}
+ =\alpha^{|K|-2}\prod_i(E_i(1/\alpha)-E_i(1/\beta)).
+\]
+Apply Lemma~\ref{lem:diff}. For a child $E_i'(0)=-\sum_{\ell\in c_i}\ell$
+is nonzero, and $r_i=1$ also gives a simple zero of $N_i$. All other
+rows have a zero of multiplicity $r_i$ and retain their nonzero roots.
+Each centre absent from this last list has exactly one child.
+\end{proof}
+
+For a child of size $p$, $N_i$ is the monic polynomial with roots
+$1/\ell$ for $\ell\in c_i$, less its constant. For a centre there are
+also $r_i$ zero roots before deletion of the constant. Newton's identities
+therefore retain all reciprocal power sums of orders $1,\ldots,d_i-1$.
+If two full monic rows with the same $N_i$ share a root, evaluation at
+that root fixes the missing constant.

@@ -1,0 +1,183 @@
+\section{How many rows can support a first change?}\label{sec:rows}
+
+We need restrictions supplied by actual terminal rows. A row $c$ of
+size $p$ has $L_c(z)=\sum_\ell c_\ell z_\ell$. In the finite union
+of the label supports put $y_i=(\ell^{-i})_\ell$, with $y_0=\one$,
+and $V_i=\operatorname{span}(y_0,\ldots,y_i)$. The data
+\[
+ A_c(s)=\prod_{\ell\in c}(s-1/\ell)=N_c(s)+b_c,\qquad
+ u_c=(L_c(y_1),\ldots,L_c(y_{p-1}))
+\]
+use reciprocal roots in this section. By Newton's identities $N_c$
+and $u_c$ determine one another. Two different rows with equal $N_c$
+have disjoint support. If $\sum_c L_c(z)^i$ is known as a polynomial,
+all the coordinate moments of degree $i$ are known by the multinomial
+formula.
+
+\subsection{Recovery at small multiplicity}
+
+\begin{lemma}\label{lem:few}
+Let $h\ge2$. Among rows of common size suppose the multiset of $N_c$
+and all moment polynomials of orders below $h$ are given. These data
+recover the rows when their number is at most $h$, or at most
+$2h-3$ for $h\ge3$.
+\end{lemma}
+\begin{proof}
+Remove common rows and pair the remainder by $N_c$. If there are
+$r<h$ distinct $u_c$, take a linear functional separating them and
+interpolate the indicator of each group in degree at most $r-1$.
+Multiply by each label coordinate to get the group aggregate.
+In a fixed group a single label determines the whole row by the
+common-root observation. Its total multiplicity divided by its
+multiplicity in this row gives the row count.
+
+With at most $h$ rows we are left only with exactly $h$ distinct
+$u_i$. Write $\tau_i$ for their distinct linear functional values.
+The row differences satisfy
+$\sum_i\tau_i^j(c_i-c'_i)=0$ for $0\le j\le h-2$. The Vandermonde
+kernel has dimension one, so all difference vectors are proportional.
+Their positive and negative parts each sum to $p$ by disjoint support.
+Consequently the unordered pairs of rows are identical, contradicting
+distinctness of the $u_i$.
+
+Now assume at most $2h-3$ pairs. For any label $\ell$ occurring
+after cancellation, at most one row in each pair contains it. On the
+less frequent side it occurs in $r\le h-2$ rows. The $(r+1)$st
+elementary function of the entries $c_\ell$ is zero on both sides,
+by the first $h-1$ powers. Nonnegativity and Newton's identities
+give the same multiset of nonzero entries. Let $s$ count the distinct
+positive values, and let $r_v$ count the rows with value $v>0$.
+Interpolate the indicator of $v$ on these values and zero. Multiplying
+it by any coordinate monomial of degree at most $r_v$ costs at most
+$s+r_v\le r+1\le h-1$. The first $r_v$ moments in that group
+recover its $r_v$ forms, contradicting cancellation of all common rows.
+\end{proof}
+
+\begin{lemma}\label{lem:four}
+For $h=3$ in Lemma~\ref{lem:few} one can allow four rows.
+\end{lemma}
+\begin{proof}
+After cancellation and pairing there must be four residual pairs.
+At most two distinct $N_c$ are covered by the interpolation argument.
+With three, the differences of the three group aggregates are
+proportional by the zeroth and first weighted equations. The two
+singleton groups would then have equal $N_c$ by disjoint support
+as in Lemma~\ref{lem:few}. Thus there are four distinct values.
+Order a separating functional as $\tau_1<\cdots<\tau_4$.
+
+At a fixed label let $v$ be the column of differences. Its positive
+and negative parts are the actual two columns. Their first and second
+power sums agree and $\sum\tau_i v_i=0$. If either has just one
+nonzero entry, both do, of equal value, contradicting distinct
+$\tau_i$. Thus each nonzero column uses all four positions, with
+two positive and two negative entries and the same unordered pair
+of magnitudes on either sign. Up to overall sign its possibilities
+are
+\[
+ \mathrm{I}=(x,-y,y,-x),\qquad
+ \mathrm{II}=(s,-s,-t,t),\qquad
+ \mathrm{III}=(s,-t,-s,t)
+\]
+with positive letters. Indeed having the two earliest positions
+positive is impossible by the weighted equality, as is
+$(x,-x,y,-y)$. Let the successive gaps of the $\tau_i$ be $a,b,c$.
+The required ratios in the three cases are
+\[
+ x/y=b/(a+b+c),\qquad t/s=a/c,\qquad t/s=(a+b)/(b+c)
+\]
+respectively. For any two columns the dot products of their positive
+parts and of their negative parts agree, by the mixed second moments.
+For I and II either relative sign requires $x=y$. For I and III
+it requires $x/y=t/s$ or $s/t$, both strictly larger than $x/y$.
+
+If only II and III occur, each has a single possible direction.
+If independent, both must occur with positive first coordinate
+because the sum of the actual columns is zero. For two such columns
+the dot products require $(s-t)(s'-t')=0$. This forces $a=c$,
+making both directions identical. Thus in every case the columns
+are proportional. The same is true of the row differences, again
+contradicting four distinct $N_c$.
+\end{proof}
+
+\subsection{Three rows at second order}
+
+\begin{lemma}\label{lem:three-rows}
+For three rows of size $p$ with common monic data and common aggregate
+between candidates, let $S_p=\Delta\sum_c L_c(z)^2\ne0$.
+It vanishes on $V_{p-1}$. Either its restriction to $V_p$ is nonzero,
+or $p$ is even and the least $i$ for which the polarization
+$S_p(y_i,\cdot)$ is nonzero is $p/2$. At $p=2$ these conclusions
+also hold when the monic data are replaced by equality of the two
+sums of squares at $y_1$.
+\end{lemma}
+\begin{proof}
+The restriction to $V_{p-1}$ follows from the list of $u_c$ and
+the common size. Suppose it vanishes on $V_p$ as well.
+No common row can remain by Lemma~\ref{lem:few}. Pair by $N_c$ and
+write $\delta_i=b_i-b_i'$ for the three nonzero constant differences.
+The power sum difference at $y_p$ in each pair is $-p\delta_i$
+by Newton's identities. The aggregate and polarization with the
+lower powers give
+\[
+ \sum_i\delta_i=0,\qquad \sum_i\delta_i u_i=0.
+\]
+A single $u$ would allow recovery from the aggregate. With two
+values the singleton would have $\delta_i=0$. Thus the three $u_i$
+are distinct and collinear. Write $u_i=u+\tau_i v$ with distinct
+$\tau_i$ and let $d$ be the first nonzero coordinate of $v$, indexed
+from one.
+
+Put $\widehat A_i=t^p A_{c_i}(1/t)$. The products over the three
+rows agree by the aggregate. Divide by the unprimed product and
+use $\widehat A_i-\widehat A'_i=\delta_i t^p$ to obtain
+\[
+ \sum_i\delta_i/\widehat A_i=0\pmod{t^p}.
+\]
+By expanding $\log(1-t/\ell)$,
+$\log\widehat A_i=U+\tau_i V\pmod{t^p}$ with $\ord_t V=d$.
+If $2d<p$, the coefficient of $t^{2d}$ in
+$\sum_i\delta_i\exp(-\tau_i V)$ forces
+$\sum_i\delta_i\tau_i^2=0$, impossible by Vandermonde.
+Thus $2d\ge p$. Exponentiating modulo $t^p$ now shows
+$N_i=N+\tau_i R$, with $\deg N=p,\deg R=p-d>0$, $R(0)=0$.
+
+Expand $\prod_i(N_i+b_i)=\prod_i(N_i+b'_i)$. The pure constants
+agree. Terms with two $N$ factors give
+$\sum_i\delta_i N_j N_k$ with $j,k$ the other indices.
+This equals $R^2\sum_i\delta_i\tau_i^2$, a nonzero multiple of $R^2$.
+The terms with one $N$ factor are in the span of $N,R$.
+Thus $R^2$ is in that span, so $2(p-d)=p$. For $i<d$ the form
+values at $y_i$ are common to all rows and the polarization vanishes.
+At $d$ it is a nonzero scalar times $\sum_i\tau_i(c_i-c'_i)$.
+If zero, the aggregate equation makes the three row differences
+proportional as in Lemma~\ref{lem:few}, impossible.
+
+Finally suppose $p=2$ with only the weaker data. The aggregate gives
+the mixed term with $y_0$, so the restriction to $V_1$ is still zero.
+Write $S_2=z^{\top}Dz$. View each row as an unordered edge
+on the labels, with loops allowed. The aggregate cancels the diagonal
+of incidences, so $D$ is the difference of adjacency matrices with
+loops counted twice. Thus $D\one=0$ and $\sum|D_{ij}|\le12$.
+If $Dy_1=0$, cancel common edges. A label occurring once in each
+graph would have the same neighbour in both by the reciprocal value,
+impossible. Hence there are at most three labels left. On two or
+more labels $\one,y_1$ are independent. A nonzero $D$ would have
+size three and rank one, of the form $k vv^{\top}$ for a
+primitive integer vector $v$. The scalar $k$ is a nonzero integer
+by taking an integer vector pairing to one with $v$. All coordinates
+of $v$ are nonzero and sum to zero, so $\|v\|_1\ge4$. This gives
+$\sum |D_{ij}|\ge16$, a contradiction. Hence the first nonzero
+polarization occurs at one, as required.
+\end{proof}
+
+\begin{cor}\label{cor:rank}
+If nonzero three-row differences of Lemma~\ref{lem:three-rows}
+at distinct sizes lie in a space of dimension $\rho$, there are
+at most $2\rho$ of them. Those vanishing on $V_p$ number at most
+$\rho$.
+\end{cor}
+\begin{proof}
+Those first detected on $V_p$ are independent by restricting at the
+smallest index in a relation. Those first detected by polarization
+at $p/2$ are separately independent by the same argument.
+\end{proof}

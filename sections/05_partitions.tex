@@ -1,0 +1,277 @@
+\section{Cumulants with a distinguished position}\label{sec:marked}
+
+Let $Y_1,Y_2,\ldots$ be independent variables. The letter $Y$ without
+a subscript remains the variable in~\eqref{eq:three}. For a multiset
+$L$ of positive labels, index its positions separately. Write
+$\ell(D)$ for the sum on any set $D$ of positions, $Y_L=\prod_{\ell\in L}Y_\ell$,
+and $\mu(q)=(-1)^{q-1}(q-1)!$. All partitions below are set partitions
+of positions. Define
+\begin{equation}\label{eq:K}
+ K(h;L)=\frac1{Y_L}\sum_{\pi}\mu(|\pi|)
+                 \prod_{D\in\pi}\frac{Y_{h+\ell(D)}}{Y_h},\qquad h\ge1 .
+\end{equation}
+A coefficient table has finite support, entries in $\Q$ and fixed
+length $j=|L|$.
+
+\subsection{Independence and the exception at order two}
+
+\begin{lemma}\label{lem:independence}
+For $j\ge3$ the functions~\eqref{eq:K} are linearly independent over
+$\Q$. For $j=2$ the same conclusion holds for any relation whose
+coefficients satisfy
+\begin{equation}\label{eq:incidence}
+ \sum_L a_{h,L}\mult_s(L)=0\qquad\text{for every }h,s.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Suppose $\sum a_{h,L}K(h;L)=0$ is a nonzero relation.
+For fixed $h$, the monomials $\prod_{\ell\in L}Y_{h+\ell}/Y_\ell$
+are distinct. At the smallest index where two multiplicities differ,
+the numerator contributions still agree. If any $L$ at $h$ contains
+$h$, take the maximum such multiplicity $q$. The coefficient at
+pole order $j+q$ in $Y_h$ can come only from these maximal entries
+and their singleton partitions. Other roots have at most $j$ factors
+of $Y_h$ in the denominator. Distinctness rules out cancellation.
+Hence a contributing multiset never contains its own root.
+
+At pole order $j$ in $Y_h$, the singleton terms at $h$ must cancel
+against partitions at some $s\ne h$ with ordinary labels $h^j$
+($j$ copies of $h$). A block of length $b$ in the latter contributes
+\[
+ \frac{Y_{s+bh}}{Y_s}
+   =\prod_{i=0}^{b-1}\frac{Y_{s+(i+1)h}}{Y_{s+ih}}.
+\]
+Consequently the possible $L$ at $h$ are unions of strings
+$s,s+h,\ldots,s+(b-1)h$ with common start $s$, of total length $j$.
+The smallest label gives $s$, and successive differences of
+multiplicities give the string lengths. Conversely every string
+pattern for a nonzero $a_{s,h^j}$ must occur, since all partitions
+with the same block lengths have the same nonzero coefficient.
+The all-singleton pattern gives $a_{h,s^j}=-a_{s,h^j}$.
+
+For $j\ge3$ the largest possible subscript contributed by the ordered
+pair $(h,s)$ is
+\[
+ D(h,s)=\left(1+\binom j2\right)h+js.
+\]
+It requires a single string and a single block in~\eqref{eq:K}.
+Splitting the string lowers the sum of the labels, and splitting
+the block lowers the largest block sum. At the global maximum we
+must have $h>s$, since the reversed pair occurs and $1+\binom j2>j$.
+In the coefficient of $Y_{D(h,s)}$ the denominator contributed is
+$Y_h\prod_{i=0}^{j-1}Y_{s+ih}$. Its two smallest subscripts are $s,h$.
+The maximal terms therefore have distinct denominators, a contradiction.
+
+For $j=2$ the two possible patterns $(s,s)$ and $(s,s+h)$ have
+opposite coefficients, by the pole comparison. For fixed $h$ take
+the largest contributing start $s$. The label $s+h$ violates
+\eqref{eq:incidence}. This proves the lemma.
+\end{proof}
+
+Indeed, without the extra hypothesis there is a relation
+\[
+ K(1;2,2)-K(2;1,1)+K(2;1,3)-K(1;2,3)=0.
+\]
+
+\subsection{One or two distinguished positions}
+
+Adjoin a position $*$ carrying no ordinary label. Use $E$ as a formal
+variable and $\Psi$ as the linear evaluation sending $E^i$ to $Y_i$
+for $i\ge1$ and $1$ to zero. It fixes coefficients in the sense of
+linearity over their field, and is not multiplicative. If $D_*$ is the
+marked block, put
+\begin{equation}\label{eq:B}
+ B(h;L;E)=
+ \frac1{Y_L}\sum_\pi\mu(|\pi|)
+ \frac{E^{h+\ell(D_*)}}{Y_h}
+ \prod_{D\ne D_*}\frac{Y_{h+\ell(D)}}{Y_h},\qquad
+ B_a=\sum_{h,L}a_{h,L} B(h;L;E).
+\end{equation}
+For $j=0$ this is $E^h/Y_h$ on one row. For $j>0$,
+$\Psi(B_a)=0$. Indeed the mark can be made a singleton or inserted
+in any of the $q$ ordinary blocks, and $\mu(q+1)+q\mu(q)=0$.
+For $d\ge1$ define
+\[
+ R_d(a)=\Psi(E^d B_a)
+       =Y_d\sum_{h,L}a_{h,L}K(h;L\sqcup\{d\}),\qquad
+ z_i=Y_{i+1}/Y_i .
+\]
+
+\begin{lemma}[Two marked factors]\label{lem:product}
+For nonzero tables $a,b$ of any two fixed lengths $j,k\ge0$,
+$\Psi(B_aB_b)\ne0$. In particular $R_d(a)\ne0$ for every $d\ge1$.
+\end{lemma}
+\begin{proof}
+In Laurent monomials compare exponents in the order $Y_1,Y_2,\ldots$,
+taking the smaller exponent first. On the finite support this amounts
+to maximizing the additive score $f(i)=-\epsilon^i$ on $Y_i$ for
+sufficiently small $\epsilon>0$. For $r>0$ the increment
+$f(i+r)-f(i)$ strictly decreases with $i$.
+
+For fixed rows $(h,L),(g,M)$ the two marked blocks join under $\Psi$
+at base $h+g$. Splitting an ordinary position off the joint block to
+form a singleton on its own side strictly improves the score, since
+the new increment starts at $h$ or $g$. The same applies to a
+nonsingleton ordinary block. Thus the first monomial, apart from
+$\mu(j+1)\mu(k+1)$, is
+\begin{equation}\label{eq:singleton}
+ \frac{Y_{h+g}}{Y_hY_g}
+ \prod_{\ell\in L}\frac{Y_{h+\ell}}{Y_hY_\ell}
+ \prod_{i\in M}\frac{Y_{g+i}}{Y_gY_i}.
+\end{equation}
+Fix the second row. For $h<h'$ the order is decided at or before
+$Y_h$, independently of the second row. After common factors are
+removed, at $Y_h$ the first exponent is $-(j+1)-\mult_h L$ and
+the other is at least $-j$. For equal roots the smallest differing
+ordinary multiplicity decides. So there is a unique preferred first
+row independent of the second, and conversely. This yields one
+noncancelling first term. For the last assertion take the second row
+to be $(d,\varnothing)$ and multiply by $Y_d$.
+\end{proof}
+
+\begin{lemma}[Two shifts]\label{lem:two-shifts}
+Suppose $j\ge1$ and $a\ne0$. For a rational linear form
+$W=\sum_i w_i z_i$ and a rational constant $b$,
+\[
+ W R_1(a)+b R_2(a)=0\quad\Longrightarrow\quad W=b=0.
+\]
+\end{lemma}
+\begin{proof}
+Suppose $b\ne0$. At any contributing root $h$, put
+$s=\max_{a_{h,L}\ne0}\mult_h L$. The highest pole of $R_d$ in $Y_h$
+has order $j+1+s$ and coefficient $Y_{h+d}M$, where $M\ne0$ is
+independent of $d$. Only singleton partitions of the maximal rows
+at this root contribute, with distinct Laurent monomials as in
+Lemma~\ref{lem:independence}. Therefore $w_h=0$, and comparison at
+that pole gives $W|_{Y_h=0}=-bY_{h+2}/Y_{h+1}$.
+Only positions $h+1$ and possibly $h-1$ can occur in $W$, with
+$w_{h+1}=-b$. This is incompatible with a second contributing root.
+
+At the unique root $h$ take the largest ordinary label sum $N$
+of a contributing row. The variable $Y_{h+N+2}$ occurs only in $R_2$,
+from one-block partitions, with coefficient
+$\sum_{\ell(L)=N}a_{h,L}/(Y_hY_L)\ne0$. Here $N\ge1$. This rules out
+$b\ne0$, and Lemma~\ref{lem:product} then gives $W=0$.
+\end{proof}
+
+\subsection{A common initial monomial for every shift}
+
+A different monomial order controls several shifts at once. Put
+$Y_i=(1+y_i)^{-1}$ and expand at $y=0$. Compare exponents from the
+largest index downwards, taking the smaller exponent first. For any
+fixed finite list of shifts this is a multiplicative well-order on
+monomials in finitely many variables. We include the coefficient in
+the initial term $\operatorname{in}$.
+
+\begin{theorem}\label{thm:common}
+Let $a\ne0$ have fixed length $j\ge0$. All $R_d(a)$, $d\ge1$,
+have the same nonzero initial term.
+\end{theorem}
+\begin{proof}
+Write $b_i=1+y_i$ and set
+\[
+ A_h=\sum_L a_{h,L}\prod_{\ell\in L}b_\ell,\qquad
+ C_n(b)=\sum_{q=1}^n \genfrac{\{}{\}}{0pt}{}{n}{q}\mu(q)b^q ,
+\]
+where braces denote Stirling numbers of the second kind. The total
+degree of $A_h$ is at most $j$, and some $A_h$ is nonzero by independence
+of monomials in the $b_i$. Replacing every block numerator in $R_d$
+by one gives
+\begin{equation}\label{eq:constant-numerators}
+ U=\sum_h A_h C_{j+1}(b_h).
+\end{equation}
+For every term $y^\alpha$ of $A_h$ group by the part
+$\beta=\alpha_{>h}$ on indices greater than $h$. Associate to this
+group the monomial $M(h,\beta)=y^\beta y_h^{2j+2}$. Let $M_0$ be
+the earliest such monomial. Distinct groups have distinct associated
+monomials since $2j+2>j$.
+
+In the group attaining $M_0$, take a term of maximal $y_h$ exponent.
+Multiply it by $(-1)^j j!\,y_h^{j+1}$ from $C_{j+1}(1+y_h)$.
+This term of~\eqref{eq:constant-numerators} survives. At root $h$
+no smaller $y_h$ exponent can reach it, and all other exponents must
+match. At a different root the $y_h$ exponent is at most $j$.
+The surviving term is strictly earlier than $M_0$, since its
+$y_h$ exponent is at most $2j+1$.
+
+Restore the block numerators in increasing order of their indices.
+Let $R_{d,N}$ denote the expression for $R_d(a)$ in which a block
+numerator $Y_i$ is replaced by one if $i>N$. Keep all denominators,
+including those at ordinary positions. Thus $R_{d,0}=U$ and for
+large $N$ we have $R_{d,N}=R_d(a)$.
+
+Consider the change at level $N$. A root $h$ contributes only if
+$h<N$. Split $L=I\sqcup J$ at this level, with the labels in $I$
+less than $N$ and those in $J$ at least $N$. After removing
+$b^L=\prod_{\ell\in L}b_\ell$, the change depends only on $h,I$
+for fixed $d,N$. Indeed any block meeting $J$ has index greater
+than $N$, so its numerator is one at both levels. There are exactly
+$j-|I|$ such positions. Any bijection between them preserves the
+weights of corresponding partitions, including those in which the
+mark shares a block with one of these positions. The change is
+divisible by $y_N$ since $Y_N-1=-y_N Y_N$. Hence the contribution
+at $h,I$ has the form
+\[
+ y_N H_{h,I}(y_1,\ldots,y_N)\,b^I
+           \sum_J a_{h,I\sqcup J} b^J
+\]
+for a formal series $H_{h,I}$.
+
+If $y^\beta$ has nonzero coefficient in the sum over $J$, some
+term $y^\alpha$ of $A_h$ restricts to $y^\beta$ on indices at least
+$N$. Indeed the coefficient of $y^\beta$ in those variables in
+$A_h$ is a linear combination of the distinct monomials $b^I$ in
+the remaining variables, so it cannot cancel. The exponents above
+$N$ are unchanged in our contribution, and the exponent at $N$
+strictly increases. Every such term is later than $M(h,\alpha_{>h})$,
+hence later than $M_0$. This proves the assertion.
+\end{proof}
+
+\paragraph{Coefficients of the corrections.}
+We give a separate count that keeps track of all factorials.
+Expand every block numerator as $1+(Y_i-1)$ and order the $r>0$
+blocks in which the second term is chosen. Prescribe their ordinary
+multiplicity vectors $\gamma_1,\ldots,\gamma_r$ and indicators
+$\eta_1,\ldots,\eta_r$ for containing the mark. Let
+$\gamma=\sum_a\gamma_a$, $e=\sum_a\eta_a\le1$, and
+$N_a=h+\sum_i i\gamma_{a,i}+d\eta_a$.
+For total block count $q$, the contribution for this ordered list,
+summed over the input at $h$, is
+\begin{equation}\label{eq:selected-blocks}
+ \frac{\mu(q)}{r!\prod_{a,i}\gamma_{a,i}!}
+ \genfrac{\{}{\}}{0pt}{}{j+1-|\gamma|-e}{q-r}
+ b_h^q b^\gamma\,\dd_y^\gamma A_h
+ \prod_{a=1}^r(Y_{N_a}-1).
+\end{equation}
+To see this, choose ordered occurrences of each label, giving the
+falling factorials of the derivative, and restore the selected
+denominators by $b^\gamma$. Forget the order of equal labels within
+each block and the ordering of the selected blocks. The unselected
+positions, including the mark if $e=0$, can be partitioned arbitrarily
+into $q-r$ blocks. The empty partition contributes one. This also
+accounts for equal block types and for ordinary labels equal to $h$.
+The derivative acts on $A_h$ alone.
+
+For $N=\max_a N_a$, every index in $\gamma$ is less than $N$.
+Thus a monomial in~\eqref{eq:selected-blocks} again retains the
+exponents above $N$ and gains at least one at $N$. This gives the
+same comparison with $M_0$ directly from the coefficient formula.
+
+\begin{cor}\label{cor:common}
+Let the nonzero members of a finite family $f_d(z)$ be homogeneous
+polynomials of pairwise different degrees, invariant under the
+simultaneous translations $z_i\mapsto z_i+x$. If at least one is
+nonzero and $\lambda\ne1$ is a constant, then for $a\ne0$
+\begin{equation}\label{eq:common}
+ \sum_{d\ge1} f_d(z)\left(R_d(a)-\lambda\frac{Y_d}{Y_1}R_1(a)\right)\ne0 .
+\end{equation}
+\end{cor}
+\begin{proof}
+All parentheses start with $(1-\lambda)\operatorname{in}U$ by
+Theorem~\ref{thm:common}. Translation invariance gives
+$f_d(z)=f_d(z-\one)$ and
+$z_i-1=(y_i-y_{i+1})/(1+y_{i+1})$ starts with $y_i$.
+Distinct input monomials therefore have distinct initial monomials.
+The initial monomial of each nonzero $f_d$ has the degree of $f_d$,
+so the earliest product in~\eqref{eq:common} is unique.
+\end{proof}

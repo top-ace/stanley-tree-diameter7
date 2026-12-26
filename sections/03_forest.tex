@@ -1,0 +1,233 @@
+\section{The forest on the zero vertices}\label{sec:forest}
+
+Let $F$ be the subgraph of $K$ induced by the zero vertices, with
+weight $d_i$ at $i$. It is induced in $H$ and all weights are positive.
+Its matching number $\nu$ equals the matching number of $T$ minus the
+number of positive vertices. Indeed a matching can avoid the positive
+vertices only on edges of $F$, and a maximum matching of $F$ can be
+extended by matching each positive vertex to an original leaf.
+Thus $\nu$ is known by Lemmas~\ref{lem:cut} and~\ref{lem:three}.
+It is at most two.
+
+\subsection{The weighted forest}
+
+Use $g$ as an independent variable in~\eqref{eq:three} by solving
+for $V$ and set $X=0$. Each nonempty component in state $1$ contributes
+at least one factor $X$. For $\kappa$ the number of components (zero
+for the empty graph), we obtain
+\begin{equation}\label{eq:forest}
+ \ZZ(g,Y)=\sum_{S\subseteq V(F)}
+  (-1)^{|E(F[S])|}g^{\kappa(F[S])}Y^{\sum_{i\in S}d_i}.
+\end{equation}
+For a multiset $M$ of positive integers use
+\[
+ P_M(g)=\prod_{p\in M}(1+gY^p),\qquad Q_M=\prod_{p\in M}(1-Y^p).
+\]
+
+\begin{lemma}\label{lem:starforest}
+A star with centre weight $d$ and $q\ge1$ leaves of weights $M$
+contributes $P_M(g)+gY^dQ_M$. This is nonzero at $g=-Y^{-r}$
+for every positive integer $r$.
+\end{lemma}
+\begin{proof}
+Condition on including the centre. Vanishing would give
+\[
+ \prod_{p\in M}(1-Y^{p-r})=Y^{d-r}\prod_{p\in M}(1-Y^p).
+\]
+There is no $p=r$. On replacing negative exponents by positive ones,
+the number of $p<r$ must be even, and comparison at zero gives
+$d-r=-\sum_{p<r}(r-p)$. Comparison of degrees after the monomial
+is removed gives $2\sum_{p<r}(r-p)=qr$. Thus $d=(1-q/2)r$.
+For $q\ge2$ this is impossible. For $q=1$ the sum would have to be
+positive with an even number of summands.
+\end{proof}
+
+\begin{prop}\label{prop:forest}
+The weighted graph $F$ is determined up to isomorphism.
+\end{prop}
+\begin{proof}
+The zero weights are known by Lemma~\ref{lem:three}. For $\nu=0$
+there is nothing more to do. If $\nu=1$, the nontrivial component
+is a star. By Lemma~\ref{lem:starforest} the factors $1+gY^r$ identify
+exactly the isolates. In a star with $q\ge2$ leaves the highest
+$g$-coefficient is $Y^{\sum_{p\in M}p}$, which identifies the centre
+weight by subtraction. For one edge keep the two ends unordered.
+
+Suppose $\nu=2$. Both centres are zero and each has at least one zero
+child. There are no isolates. Let the centre weights be $a,b$ and the
+two multisets of zero child sizes be $M,N$. Define
+$r_A=Y^a Q_M/P_M$ and $r_B=Y^b Q_N/P_N$. The four choices at the
+centres give
+\begin{equation}\label{eq:forestpair}
+ \ZZ=P_M P_N\{1+g(r_A+r_B-r_A r_B)\}.
+\end{equation}
+If the centre weights are known as a pair, we know $P_MP_N$ and
+$r_A r_B$ and hence also $r_A+r_B$. Recover the two rational functions
+as an unordered pair. Their denominators give $M,N$ by factorization
+in $g$, and their numerators give the corresponding centre weights.
+Proposition~\ref{prop:rows} supplies the weights if both centres branch
+in $H$, where \emph{branch} means have degree at least three.
+
+Otherwise one side has a single child, necessarily zero. Let it have
+size $p$ on side $A$. If the other side has $s\ge2$ zero children, $b$
+is known from its branching row. The coefficient of $g^{s+1}$ is
+$(Y^p+Y^a-Y^{p+a})Y^{\sum_{t\in N}t}$. Dividing by $Y$ to the total
+weight less $b$ gives $Y^{-a}+Y^{-p}-1$, so $\{a,p\}$ and $N$ are
+known. In the expansion
+\[
+ \ZZ=P_N\bigl(1+g(Y^p+Y^a-Y^{p+a})\bigr)
+   +gY^bQ_N\bigl(1+gY^p-Y^a(1-Y^p)\bigr)
+\]
+the linear coefficient inside the last bracket identifies $p$.
+
+It remains to order four weights on a path. Temporarily denote them
+in order by $a,b,c,d$, with $a\le d$. In $[g]\ZZ$ remove the
+singletons and the full path, negate, and replace every exponent by
+its complement in the total weight. This gives
+\[
+ M=Y^{a+b}+Y^{c+d}+Y^{a+d}-Y^a-Y^d.
+\]
+Its lowest exponent is $a$. Compare a second order $a,b',c',d'$
+with $a\le d'$. If $b=b'$ we get $d=d'$ at once. Otherwise remove
+$a,b,b'$ from the multiset and call the remaining weight $r$.
+Equality of $M$ says
+\begin{equation}\label{eq:pathorder}
+ (Y^b-Y^{b'})(Y^a-Y^r)=(Y^d-Y^{d'})(1-Y^a).
+\end{equation}
+If $d=d'$ then $r=a=d$ and the orders are reversals.
+If $d=b',d'=b$, the equation would give $Y^r=1$.
+In the remaining cases $r$ is an end weight and $r>a$ by
+\eqref{eq:pathorder}. Take $b<b'$. For $0<Y<1$ we have $d<d'$,
+and the lowest exponent gives $d=a+b>b$. This forces $d=b'$ and
+$d'=r$ since $d'\in\{b,r\}$. Cancelling $Y^{b'}(1-Y^a)$ gives
+$1-Y^{r-a}=1-Y^{r-b'}$, a contradiction.
+\end{proof}
+
+\subsection{Removing isolated zeros and testing a single edge}
+
+\begin{lemma}\label{lem:peel}
+If $\nu=0$, then $U_T$ determines the forest polynomial of the
+positive vertices of $K$. If the only nontrivial component of $F$ is
+an edge $CL$, first remove the isolated zero vertices from $K$, retaining
+all positive vertices. Let $N$ be the number of positive vertices.
+In the component containing $CL$, cut that edge to form two trees
+$R_C,R_L$ and let $D_i=R_i-i$. If the other components consist of $r$
+isolated positive vertices, then knowledge of $r$
+also determines
+\begin{equation}\label{eq:edgecut}
+ U_{R_C}U_{D_L}+U_{D_C}U_{R_L}-x_1 U_{D_C}U_{D_L},
+\end{equation}
+with variables $x_j$ in place of $p_j$.
+\end{lemma}
+\begin{proof}
+Set $p_j=x_j+(-1)^{j-1}(1-x_1)$ and give $x_j$ weight $j$.
+Since $p_1=1$, summing the original leaf edges at a component $D$
+of a spanning subforest of $K$ gives, with $h=\sum_{v\in D}h_v$,
+\[
+ \sum_{j=0}^h\binom hj x_{|D|+j}
+       +\ind{h=0}(-1)^{|D|-1}(1-x_1).
+\]
+Group by the set of vertices in blocks taking the last summand.
+An isolated zero in $F$ can save one unit of weight. When $F$ has
+no edges, weight $N$ therefore isolates every zero and gives the
+asserted positive forest polynomial.
+
+With one zero edge, using the last summand on both ends contributes
+$(1-x_1)^2-(1-x_1)=-x_1(1-x_1)$ after summing over that edge.
+Using it on just one end forces the edge cut. Using it on neither end
+costs at least two additional units. Thus weight $N+1$ requires every
+isolated zero to take its constant part and gives $x_1^r$ times
+\eqref{eq:edgecut}.
+\end{proof}
+
+For each connected component $D$, $U_D$ is monic and linear in the
+largest variable $p_{|D|}$ and hence irreducible. Consequently in the
+edgeless case we know the individual component polynomials of the
+positive forest, including its isolated vertices. We know each
+diameter by Lemma~\ref{lem:cut}.
+
+\begin{cor}\label{cor:edgeorient}
+Suppose the only nontrivial component of $F$ is an edge. We can decide
+whether both centres are zero. If just one is zero, its end of that edge
+is determined by weight except possibly when there are isolates and
+the only positive vertex of $H$ is the other centre, with no terminal
+neighbours.
+\end{cor}
+\begin{proof}
+If there are isolated zeros, exactly one centre $C$ is zero. The
+isolates are children of the positive centre and leave exactly
+$r$ isolated terminals, with $r$ the sum of their weights. In all
+cases~\eqref{eq:edgecut} gives the sizes of the halves as an unordered
+pair. Its largest variable has index $M=\max(|R_C|,|R_L|)$ and its
+coefficient is the opposite $U_D$, or the sum of the two in a tie.
+The half sizes sum to $N-r+2$.
+
+With just one zero centre write $p=d_L,d=d_C$ and let $s$ be the
+number of isolated zeros. The sizes are
+\[
+ d+1+S,\quad p+1,\qquad S=\sum_{i\in H,\ h_i>0}d_i-s.
+\]
+This follows by counting the edges out of the positive vertices after
+removing the isolates. Here $S\ge0$, with equality exactly in the stated
+exception. For $S>0$ these sizes orient the edge when $d\ne p$.
+
+If both centres are zero, there are no isolates, and both sizes
+strictly exceed the corresponding weight plus one, since both have
+positive children. For coincidence with the preceding pair one must
+have $p>d$, and the smaller half of size $p+1$ must now lie at the
+smaller weight. The other half strictly exceeds $p+1$. The coefficient
+of $x_M$ would be $x_1^p$ in one configuration and the polynomial
+of a forest containing an edge in the other. This is impossible.
+\end{proof}
+
+\subsection{A general identity at equal ordinary states}
+
+Put $a=(Y-Z)/(Z-1)$, so $g=(1+X)a$ at $V=X$. Write $e(S)$ for the
+number of edges induced by $S\subseteq V(F)$ and $q_i(S)$ for the
+number of neighbours of $i$ in $S$. Divide $\FF$ by the ordinary
+positive factors $\prod_{h_i>0}P_{d_i,h_i}$. At $V=X$ the result is
+\begin{equation}\label{eq:subset}
+ \sum_{S\subseteq V(F)}g^{|S|-e(S)}(-1-X/Y)^{e(S)}
+ Y^{\sum_{i\in S}d_i}
+ \prod_{i\in F\setminus S}(1+XY^{d_i-q_i(S)})
+ \prod_{h_i>0}\frac{P_{d_i-q_i(S),h_i}}{P_{d_i,h_i}} .
+\end{equation}
+This is~\eqref{eq:three} conditioned on the vertices in state $*$.
+Define the weights
+\[
+ \omega_S=(-1)^{e(S)}a^{|S|-e(S)}Y^{\sum_{i\in S}d_i},
+ \qquad W_i=\sum_{S\ni i}\omega_S,\qquad W_{\rm tot}=\sum_S\omega_S .
+\]
+
+\begin{lemma}\label{lem:incidence}
+If every positive vertex has at most one zero neighbour, then we know
+\[
+ \sum_{i\in F}W_i T_i,\qquad
+ T_i=\sum_{v\sim i,\ h_v>0}Y^{d_v}Z^{h_v}.
+\]
+If $F$ is a star with $q\ge2$ leaves and no isolates, we can decide
+whether both centres are zero.
+\end{lemma}
+\begin{proof}
+Take the linear coefficient of $X$ in~\eqref{eq:subset}, subtract
+the contribution obtained by replacing the last product by one, and
+divide by $Y^{-1}-1$. The last product contributes precisely
+$\sum_{i\in S}T_i$ after division. For a star with centre $C$ of
+weight $d$, leaf sizes $p_i$ forming $M$, write $f_p=1+aY^p$.
+Then
+\begin{equation}\label{eq:starW}
+ W_C=aY^dQ_M,\qquad W_i=aY^{p_i}\prod_{j\ne i}f_{p_j}
+                     -W_C\frac{Y^{p_i}}{1-Y^{p_i}}.
+\end{equation}
+The one-neighbour hypothesis holds for this star. The coefficient of
+$(Z-1)^{-q}$ divided by $(Y-1)^q Y^{\sum_i p_i}$ gives
+$\sum_i T_i(Y,1)$ over its leaves. It has a positive power of $Y$
+precisely if a leaf is the second zero centre, since that centre must
+have a positive child. All coefficients here are nonnegative.
+\end{proof}
+
+In particular, in matching number one the two possible numbers of zero
+centres have now been distinguished. Isolates together with an edge
+force exactly one zero centre. Matching number two forces both centres
+to be zero. Matching number zero still allows either zero or one zero
+centre.

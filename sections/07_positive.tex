@@ -1,0 +1,336 @@
+\section{Completing the positive branches}\label{sec:positive}
+
+We give sufficient conditions for completing a partially reconstructed
+tree. Throughout this section the zero child rows are known on their
+two sides. A positive neighbour of a centre, other than the opposite
+centre, has type $(p,h)$ with $p=0$ allowed. Its row is the multiset
+$c$ of size $p$. The term \emph{aggregate} at a type means the sum
+of its row vectors. We keep the distinction between aggregates on
+the whole tree and on a specified side.
+
+\subsection{One zero centre}
+
+\begin{prop}\label{prop:onefinish}
+Suppose $C$ is zero and $B$ has label $b>0$. If the centre data,
+positive branch types and aggregates are known on each side, then all
+positive branches can be recovered.
+\end{prop}
+\begin{proof}
+Let $q$ and $r$ be the numbers of zero children at $C$ and $B$,
+respectively. Use~\eqref{eq:H} and put
+\[
+ H=H_C,\quad G=\Psi(H),\quad F=\Psi(E^b H_B)/Y_b .
+\]
+The polynomial $F$ has $w$-degree $r$ with leading coefficient the
+product of the $r$ sizes. Suppose $j\ge2$ is the first order at
+which a side moment changes, with tables $a_C,a_B$. The hypotheses
+supply~\eqref{eq:incidence} on each side.
+
+If $q=0$, the normalized polynomial starts at $t^0$, with constant
+coefficient $F_0$ of degree $r+1$ in $w$. Indeed each zero may be
+isolated or attached to one positive neighbour, with several zeros
+allowed at the same neighbour. The leading coefficient is the product
+of $\deg_K i-1$ over the zeros, since isolation gives $-w$ and each
+attachment contributes $w$ at highest degree. By~\eqref{eq:machine}
+the difference at $t^j$ is
+\[
+ F_0\KK_j(a_C+a_B)+F\Psi(D_{a_C})=0 .
+\]
+Only the cut central edge with the zero centre available can insert
+a first side difference at this order. The second term has degree at
+most $r+j$. Lemma~\ref{lem:transfer} therefore gives $a_C+a_B=0$,
+then $a_C=0$, a contradiction.
+
+Let $q\ge1$. The coefficient of $t^{-1}$ is $GF$. At $t^{j-1}$
+only $GF\KK_j(a_C+a_B)$ can change, by~\eqref{eq:machine}.
+Thus $a_C=-a_B=a$. Denote the order $j+1$ difference of the total
+moments by $c$. At $t^j$ we obtain
+\begin{equation}\label{eq:onefinish}
+ GF\KK_{j+1}(c)
+ -G\VV_a((E+w)E^bH_B/Y_b)+F\VV_a((E+w)H)=0 .
+\end{equation}
+Indeed the changes of the two exponentials start with
+$\pm t^{j+1}D_a$. In the cut term each acts once, with all other
+factors taken at leading order. In the joined term the two changes
+cancel. Terms involving lower coefficients multiply equal moments.
+
+Here are the two leading $w$ coefficients needed in this computation.
+For the $q$ zero child sizes $p_i$ at $C$ put
+\[
+ P=\prod_i p_i,\quad A=e_{q-1}(p),\quad D=e_{q-2}(p),\qquad
+ \lambda=1+P/A,\qquad
+ W_0=\frac{P^2}{A}\sum_i\frac{\sigma_i}{p_i^2}-\lambda D z_1.
+\]
+In particular $D=0$ if $q=1$. The leading term of $G$ is
+$A Y_1 w^{q-1}$. In $(E+w)(H-\lambda G E/Y_1)$ the term independent
+of $E$ is killed by $\VV_a$. Among the remaining terms the $w^q$
+coefficient vanishes and
+\begin{equation}\label{eq:second}
+ [w^{q-1}](E+w)(H-\lambda GE/Y_1)
+       \equiv W_0 E+(D-P)E^2\pmod{\Q(Y_1,Y_2,\ldots)} .
+\end{equation}
+The congruence here means equality after discarding the constant
+in $E$. To verify it, the second coefficients of $[E^0]H,[E]H$
+in descending powers of $w$ are respectively
+$P\sum_i\sigma_i/p_i$ and
+$A\sum_i\sigma_i/p_i-P\sum_i\sigma_i/p_i^2$.
+That of $G/Y_1$ has the additional term $D z_1$.
+The leading $E^2$ coefficient in the displayed product is
+$A+D-\lambda A=D-P$. This computation includes $q=1$ by direct
+expansion of $H=E+p_1w+\sigma_1$.
+
+In~\eqref{eq:onefinish} take $w^{q+r+j}$ and use
+\eqref{eq:marked}, \eqref{eq:append} and Lemma~\ref{lem:independence}.
+We get $c-a[b]+\lambda a[1]=0$ as tables. Substitution into the
+\emph{whole} identity gives
+\[
+ F\VV_a((E+w)(H-\lambda GE/Y_1))
+ -G\VV_a((E+w)E^b(H_B-F)/Y_b)=0 .
+\]
+If $A_B$ denotes the product of the $r$ sizes times their reciprocal
+sum, then $[w^{r-1}](H_B-F)=A_B(E-z_b)$ for $r>0$.
+For $r=0$ the difference is zero. By~\eqref{eq:second} the coefficient
+one degree below the cancelled one gives, writing $R_i=R_i(a)$,
+\begin{equation}\label{eq:isoshift}
+ W_0 R_1+(D-P)R_2-\eta\frac{Y_1}{Y_b}(R_{b+1}-z_b R_b)=0,
+ \qquad \eta=A\sum_{i\text{ zero at }B}1/p_i .
+\end{equation}
+
+When $\eta=0$, Lemma~\ref{lem:two-shifts} rules this out. Indeed if
+$D=P$ then $W_0(\one)=P-\lambda D\ne0$. When $b=1$ replace $W_0$
+by $W_0+\eta z_1$ and $D-P$ by $D-P-\eta$. If the latter vanishes,
+the former at $\one$ is $(1-\lambda)D\ne0$ for $\eta>0$.
+
+Suppose $\eta>0,b\ge2$. At a contributing root $h=b$ the term
+$z_bR_b/Y_b$ gives two extra pole orders in $Y_b$, impossible by
+the pole computation in Lemma~\ref{lem:two-shifts}. At a contributing
+$h\ge2$ different from $b$, that computation forces the coefficient
+of $z_h$ in $W_0$ to vanish and gives
+\[
+ W_0|_{Y_h=0}Y_{h+1}+(D-P)Y_{h+2}
+ -\eta(Y_1/Y_b)(Y_{h+b+1}-z_bY_{h+b})=0 .
+\]
+The only possible competing numerator at $Y_{h+b+1}$ from $W_0$
+has multiplier $Y_{h+1}/Y_{h+b}$, distinct from $Y_1/Y_b$.
+Thus only $h=1$ remains. Its pole eliminates $z_1$ from $W_0$ and
+gives $W_0=(P-D)Y_3/Y_2$. For the maximal ordinary sum $N$, the
+variable $Y_{1+N+b+1}$ now occurs only in $R_{b+1}$ with a nonzero
+one-block coefficient. This contradicts~\eqref{eq:isoshift} and
+finishes the proof.
+\end{proof}
+
+\subsection{Two zero centres with no zero children on one side}
+
+\begin{prop}\label{prop:starfinish}
+Suppose $A,B$ are zero, $B$ has no zero children and the positive
+types are known by side. Assume that the total aggregates are known.
+If $A$ has a zero child or the two centres have different numbers of
+positive branches, assume also that the aggregates are known by side.
+Then the full multiset of positive branches is determined.
+\end{prop}
+\begin{proof}
+First let $A$ have $q\ge1$ zero children. Write
+$G_-=\Psi(H_A)$ and
+\[
+ G=\Psi\left(H_A(E)\left(E+\sum_{i\text{ positive at }B}
+                                      (w+z_{h_i})\right)\right).
+\]
+At $t^{-1}$, the two terms of~\eqref{eq:machine} contribute
+$G_-(-w+\sum_i(w+z_{h_i}))$ and $\Psi((E+w)H_A)$,
+with the sum over the positive branches of $B$. Their sum is $G$.
+If the first side change is at order $j\ge2$, at $t^{j-1}$ we have
+\[
+ G\KK_j(a_A+a_B)+G_-\Psi(D_{a_B})=0 .
+\]
+Only the side $B$ can contribute its own change at this order, as
+$\Phi_t(1)=-tw$ there. The degrees of $G,G_-$ in $w$ are $q,q-1$.
+Lemma~\ref{lem:transfer} gives $a_A+a_B=0$, then $a_B=0$.
+
+Now both sides have no zero children. Put
+$T=L_A+L_B$, $D=(L_A-L_B)/2$ and
+$F(L)=-w+t^{-1}\Psi(\exp(tL)-1)$. The exact expression is
+\begin{equation}\label{eq:empty}
+ P_*\left(F(L_A)F(L_B)+Y_1/t-w^2+
+     t^{-1}\Psi((E+w)(\exp(tT)-1))\right).
+\end{equation}
+Suppose the total collection changes, first at order $k\ge2$ with
+table $c$. Its effect in~\eqref{eq:empty} begins at $t^{k-1}$ with
+$Y_1\KK_k(c)$ of degree $k$ in $w$. Indeed $T-T'$ is divisible
+by $t^k$.
+
+At fixed total $T$, the first product is even in $D$. Let $j,l$ be
+the first moment orders of the signed collections giving $D-D'$ and
+$D+D'$, with respective tables $a,b$. An identically zero collection
+has order infinity. The first possible allocation change is at
+$t^{j+l}$, with coefficient
+\begin{equation}\label{eq:emptysquare}
+ -\Psi(D_a)\Psi(D_b).
+\end{equation}
+To see this, express $D,D'$ in their sum and difference. Every
+surviving term contains both inputs. In $F(L)$ the only dependence
+without an additional $t$ is $\Psi(L)$. Its quadratic product
+gives~\eqref{eq:emptysquare}. If either order is infinite the
+allocation contributes nothing. Otherwise the coefficient is nonzero
+by Lemma~\ref{lem:transfer}, also in order zero because
+$\sum_h b_h(w+z_h)$ is nonzero for a nonzero table.
+
+Thus cancellation requires $j+l=k-1$. We have $j\ge1$ by alignment
+of types. For equal branch counts the order-zero difference of counts
+in $D+D'$ vanishes, so~\eqref{eq:emptysquare} has degree at most
+$j+l$, too small. For unequal counts $d<e$ on sides $A,B$ we have
+$l=0$ and $j=k-1\ge2$ by the side aggregates. The table $a$ is
+then the first difference on side $A$. Put
+$W_0=\sum_{i\in B}z_{h_i}-\sum_{i\in A}z_{h_i}$ over positive branches.
+Cancellation would give
+\[
+ Y_1\KK_k(c)+((e-d)w+W_0)\VV_a(E)=0 .
+\]
+Its top coefficient forces $c=-(e-d)a[1]$. Substituting by
+\eqref{eq:append} gives $W_0\VV_a(E)-(e-d)\VV_a(E^2)=0$.
+The coefficient of $w^j$ contradicts Lemma~\ref{lem:two-shifts}.
+\end{proof}
+
+\subsection{Two nonempty sets of zero children}
+
+Suppose both centres are zero and each has a zero child. For a side
+$J$ let $q_J$ be its number of zero children. Define
+\[
+ P_J=\prod_{i\text{ zero at }J}p_i,\quad
+ s_{J,k}=\sum_{i\text{ zero at }J}p_i^{-k},\quad A_J=P_J s_{J,1}.
+\]
+We have $G_J=A_JY_1w^{q_J-1}+O(w^{q_J-2})$.
+The formula~\eqref{eq:machine}, multiplied by $t^2$, is now
+\begin{equation}\label{eq:pair}
+ P_*\left\{\Phi_t(\HH_A e^{tL_A})\Phi_t(\HH_B e^{tL_B})
+ +t\Phi_t((E+w)\HH_A\HH_B e^{t(L_A+L_B)})\right\}.
+\end{equation}
+
+\begin{prop}[Equal zero branch collections]\label{prop:symmetric}
+If the two zero branch collections coincide, the positive types known
+by side up to interchange and the total aggregates suffice to determine
+all positive branches as one multiset.
+\end{prop}
+\begin{proof}
+Align types, and drop the side subscript on $\HH,H,G,P,A,q$.
+Use $T,D$ and the moment orders $k,j,l$ of the second part of the
+proof of Proposition~\ref{prop:starfinish}. Suppose $k<\infty$.
+The total effect in~\eqref{eq:pair} starts at $t^k$ with
+$G^2\KK_k(c)$ of $w$-degree $2q-2+k$. The exponential of $T$
+has an extra $t$. At fixed total the first product is even in $D$.
+As each occurrence of $D$ now costs a factor $t$, the first possible
+allocation effect is at $t^{j+l+2}$, with coefficient
+\begin{equation}\label{eq:square}
+ G\Psi(H D_aD_b)-\Psi(H D_a)\Psi(H D_b).
+\end{equation}
+The two pure quadratic terms in the exponentials together give the
+first term. The two linear terms give the second. All other changes
+have an extra $t$. If one signed collection vanishes, only the total
+effect remains.
+
+Here $j\ge1$. If $l\ge1$, the coefficient of $w^{2q+j+l+1}$
+in~\eqref{eq:square} is $A Y_1 P\Psi(B_aB_b)$, with no higher terms.
+Indeed $\Psi(H D_a)$ has degree at most $q+j$ since
+$\Psi(B_a)=0$, and likewise for $b$. If $l=0$, write
+$b_0=\Psi(B_b)$. The coefficient of $w^{q+j}$ in $\Psi(H D_a)$
+is $(P+A)R_1(a)$, and that of $w^{q+1}$ in $\Psi(H D_b)$ is
+$Pb_0$. Thus the coefficient at the same stated degree in
+\eqref{eq:square} becomes
+\[
+ A Y_1 P\,\Psi\left(B_a\left(B_b-\frac{P+A}{A}b_0 E/Y_1\right)\right).
+\]
+The inner bracket represents a nonzero table of length zero. If it
+vanished, applying $\Psi$ would give $b_0=0$, then $B_b=0$.
+In both cases Lemma~\ref{lem:product} proves nonvanishing. For
+$k=j+l+2$ the allocation term has degree one higher than the total
+term. For unequal orders the earlier term already contradicts equality.
+This rules out a first total difference.
+\end{proof}
+
+\begin{prop}[Different zero branch collections]\label{prop:asymmetric}
+Align the two candidates by their different zero branch collections.
+Suppose total positive types and their aggregates are known.
+If $s_{A,1}\ne s_{B,1}$ suppose also that positive types and aggregates
+are known on the aligned sides. Then all positive branches are
+determined on each side.
+\end{prop}
+\begin{proof}
+Take the first side moment difference $j$, allowing $j=0$.
+In~\eqref{eq:pair} allocation has no effect before $t^{j+1}$.
+Any first total moment change $k\le j$ would give
+$G_A G_B\KK_k(c)\ne0$ at $t^k$ by Lemma~\ref{lem:transfer},
+since the total moments agree through order one and satisfy
+\eqref{eq:incidence} at order two. The two side tables at $j$ are
+therefore $a,-a$, with $a\ne0$. For $c$ the total difference at
+$j+1$ we get
+\begin{equation}\label{eq:firstmixed}
+ G_A G_B\KK_{j+1}(c)+G_B\Psi(H_A D_a)-G_A\Psi(H_B D_a)=0 .
+\end{equation}
+The first term is zero when $j=0$. All corrections to $H_J$ and
+the joined-edge term have one more power of $t$.
+
+\paragraph{Unequal reciprocal sums.}
+Here $j\ge2$. On each side omit the subscript temporarily and put
+\[
+ r=1/s_1,\qquad b=(s_1^2-s_2)/(2s_1)=e_{q-2}(p)/A,\qquad
+ \lambda=1+r .
+\]
+At $w^{q_A+q_B+j-1}$, \eqref{eq:firstmixed} gives
+$c=-(r_A-r_B)a[1]$, by~\eqref{eq:append} and independence at order
+$j+1$. Substituting it and using~\eqref{eq:transfer} replaces each
+$H_J$ in the side terms by $H_J-\lambda_JG_J E/Y_1$ and removes
+the total term. Apply~\eqref{eq:second} on both sides and divide out
+$A_A A_B Y_1$. The next coefficient gives
+\begin{align}
+ (W_A-W_B)R_1(a)+(\beta_A-\beta_B)R_2(a)&=0,\label{eq:twolower}\\
+ W_J=r_J^2\sum_{i\text{ zero at }J}\sigma_i/p_i^2
+                   -(1+r_J)b_J z_1,\qquad \beta_J&=b_J-r_J .\notag
+\end{align}
+Here $W_J,b_J$ are local to this computation. If both differences
+vanished, setting all $z_i=1$ would give equal values of $b-r$ and
+$r-(1+r)b$, hence also of $rb$. These determine $r>0,b\ge0$
+uniquely, contrary to the hypothesis. Lemma~\ref{lem:two-shifts}
+rules out~\eqref{eq:twolower}.
+
+\paragraph{Equal reciprocal sums.}
+Now $s_{A,1}=s_{B,1}=s>0$. For $j\ge1$ the same highest coefficient
+in~\eqref{eq:firstmixed} has cancelling side terms, so $c=0$,
+using~\eqref{eq:incidence} if $j=1$. This is already true for $j=0$.
+Let $\widehat H_J=H_J/H_J(0)$, normalizing in $E$. We have
+\[
+ \log\widehat H_J
+ =\sum_{k\ge1}\frac{(-1)^{k-1}}{kw^k}
+       \sum_{i\text{ zero at }J}
+                \frac{(E+\sigma_i)^k-\sigma_i^k}{p_i^k}.
+\]
+Equality in all orders would identify the roots $-p_iw-\sigma_i$
+and thus the zero branch collections. Let $k\ge2$ be the first
+different order. The coefficient of $w^{-k}$ in
+$\widehat H_A-\widehat H_B$ is the same as for the logarithms, say
+\begin{equation}\label{eq:zero-difference}
+ F(E)=\sum_{d=1}^k f_d E^d,\qquad
+ f_d=\frac{(-1)^{k-1}}{k}\binom kd
+       \left(\sum_{i\in A}\frac{\sigma_i^{k-d}}{p_i^k}
+                    -\sum_{i\in B}\frac{\sigma_i^{k-d}}{p_i^k}\right),
+\end{equation}
+where both sums run over all zero children on the indicated side.
+This difference is between sides of the same candidate. Every $f_d$
+is invariant under $z_i\mapsto z_i+x$: the change
+$\sigma_i\mapsto\sigma_i+p_i x$ involves only earlier differences.
+In particular $\Psi(F)/Y_1=\sum_d f_d\prod_{i<d}z_i$ is nonzero,
+as seen from the highest power of the common translation.
+
+Divide~\eqref{eq:firstmixed} by both $H_J(0)$.
+Since $\widehat H_J=1+sE/w+O(w^{-2})$, for $j=0$ the coefficient
+of $w^{1-k}$ is $-\Psi(F)\Psi(B_a)$, forcing $\Psi(B_a)=0$.
+The latter equality already holds for $j\ge1$. In all cases
+$[w^j]\Psi(\widehat H_B D_a)=(1+s)R_1(a)$ with no higher terms.
+Subtracting by means of $\widehat H_A-\widehat H_B$, we obtain at
+$w^{j-k}$
+\[
+ sY_1\Psi(F B_a)-(1+s)\Psi(F)R_1(a)=0 .
+\]
+Dividing by $sY_1$ contradicts Corollary~\ref{cor:common}, since the
+nonzero $f_d$ have distinct degrees $k-d$ and $\lambda=1+1/s$.
+No assignment of the first moments to individual sides was used
+in this equal-sum argument.
+\end{proof}

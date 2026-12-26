@@ -1,0 +1,273 @@
+\section{Positive children on just one side}\label{sec:oneactive}
+
+Both centres are positive. Let $A$ have no positive child and let
+$B$ have $m\ge1$. Thus $b_A\ge1$. Whether $b_B=0$ is known from
+Lemma~\ref{lem:affected}. Whether $p_A=0$ is known from the vanishing
+of~\eqref{eq:reg}. The total number $m$ is known from the types.
+
+\subsection{Two elementary readings of the star product}
+
+The highest normalized star layer is $F_{h_A}F_{h_B}$, the product
+over the two lists of zero children, by Lemma~\ref{lem:top}.
+The coefficient one below its leading $u$ power is the linear form
+with vector
+\begin{equation}\label{eq:interval}
+ \sum_{i\text{ zero child}} c_i+
+             \sum_{J=A,B}\sum_{s=0}^{b_J-1}\mathbf e_{h_J+s}.
+\end{equation}
+When both centre labels are known as an unordered pair, identify
+$x_{h_A}=x_{h_B}=x$ and set $u=-x$ in this polynomial product.
+Every nonempty shift product in~\eqref{eq:head} vanishes. Thus we
+know $\prod_{i\text{ zero child}}L_{\bar c_i}$, where the bar merges
+the two centre labels. Factorization gives all the vectors
+$\bar c_i/p_i$ with multiplicities, since their entries sum to one.
+These operations are performed on the normalized polynomial, after
+cancelling the positive star factors.
+
+\begin{lemma}\label{lem:onefilter}
+If $b_B>0$, we can identify $p_*=\min_{i\text{ at }A}p_i$ and recover
+every zero child row of size other than $p_*$. When $p_A>0,b_A=1$
+we also recover $c_A$.
+\end{lemma}
+\begin{proof}
+Both centre types as an unordered pair and all positive child types
+are known by Lemma~\ref{lem:affected}. Centre $B$ branches in $H$.
+If $p_A=0$, $c_B$ is known too, being the only possible nonempty
+branching row of a centre. For $p>p_*$ both indicators
+in~\eqref{eq:filter} vanish. For $p\le p_*$ the polynomial in $w$,
+apart from a nonzero scalar in $\Q(\lambda)$, is
+\begin{equation}\label{eq:special}
+ \left(A_A(\lambda)\prod_{i\in I_A}(w+L_i(\lambda))
+              -\lambda^{p_A}w^{r_A}\right)
+             \prod_{i\in I_B}(w+L_i(\lambda)).
+\end{equation}
+For $p_A>0$ normalizing to be monic gives the next coefficient
+\[
+ \sum_{i\in I_B}L_i+
+ \frac{A_A(\lambda)}{A_A(\lambda)-\lambda^{p_A}}\sum_{i\in I_A}L_i.
+\]
+Its growth degree at infinity is $p$ for $p=p_*$ and $p-1$ for all
+other occurring sizes, by positivity of the leading coefficients
+of the $L_i$. The other sizes now factor directly. If $b_A=1$ the
+one modified factor has constant coefficient of growth degree $p$,
+so all ordinary factors at $p_*$ are identified. The full zero child
+label total is known from~\eqref{eq:reg}. Subtracting gives the
+remaining child row, hence the multiplier in the last display,
+which determines $A_A$ by the order of its reciprocal correction
+$1-(A_A-\lambda^{p_A})/A_A$ at zero.
+
+Suppose $p_A=0$. The polynomial~\eqref{eq:special} vanishes for
+$p<p_*$, drops by exactly one degree in $w$ at $p=p_*$, and the
+regular product applies above it. Indeed at equality the next
+coefficient contains $\sum_{i\in I_A}L_i\ne0$. This identifies $p_*$.
+
+\paragraph{The first surviving correction below the minimum.}
+For $p<p_*$ use the notation of Lemma~\ref{lem:filter} and put
+$S=\sum_{i\text{ at }A,\ p_i=p+1} L_i(\lambda)$.
+After dividing out the leading third-state terms on side $A$,
+its state sum has zero constant term. Its linear term conditional
+on the state of $B$ is $Y\lambda-h_A$ or $\lambda-h_A$ plus
+\begin{equation}\label{eq:plus-one}
+ \frac{1-Y}{Yw(Y-1)^{p+1}}
+    \sum_{i\text{ at }A,\ p_i=p+1}
+        \big(A_i(Y\lambda)-Y^{p+1}A_i(\lambda)\big).
+\end{equation}
+Indeed the ordinary terms of a size $p+1$ child are exactly one
+order higher than its third state, and their relative multiplier
+increases by $Y$ when $A$ is selected. Common first variations
+multiply the zero constant. The expression~\eqref{eq:plus-one}
+has limit $-S/w$ at $Y=\infty$.
+
+At order $\epsilon^{N+1}$ take the coefficient of $Y^k$.
+The degree advantage of selecting $B$ before this correction is
+$m+\#\{i\text{ zero at }B:p_i<p\}$. When it exceeds one the
+unselected term still cannot reach $k$. Up to nonzero scalar and
+after removing $w^{R_>-1}$, the resulting polynomial is
+\begin{equation}\label{eq:oneextra}
+ ((\lambda-h_A)w-S)\prod_{i\in I_B}(w+L_i).
+\end{equation}
+For sufficiently large real $\lambda$ the additional root is
+nonnegative and the required roots are negative.
+
+An advantage of one means $m=1$ and $p$ is the global minimum.
+Let $i$ be the unique positive child and $r=|I_B|$. Dividing the
+same coefficient by $-w^{R_>-1}$ gives exactly
+\begin{equation}\label{eq:tied}
+ L_i\left[A_B(\lambda)((\lambda-h_A)w-S)
+                   \prod_{j\in I_B}(w+L_j)
+                   -\lambda^{p_B+1}w^{r+1}\right].
+\end{equation}
+The last monomial comes from $Y\lambda$ at $A$, the unselected
+$B$ and the leading third-state terms of its size-$p$ children.
+Both states share the same $L_i$.
+
+We can recover $L_i$ here without knowing this group's allocation.
+There is no size-one child at $A$. At $Y=0$,
+\eqref{eq:cancel} gives $(\alpha-h_A)A_B(\alpha)A_i(\alpha)$.
+After removing $A_B$, two candidate rows at $i$ can differ only
+at the two centre labels. Adding the two full intervals of lengths
+$d_J$ to the terminal total and subtracting~\eqref{eq:interval}
+and $c_B$ gives
+\begin{equation}\label{eq:missinginterval}
+ c_i+\sum_{s=b_B}^{d_B-1}\mathbf e_{h_B+s}.
+\end{equation}
+The interval avoids the smaller centre label since $b_B>0$.
+Hence the difference at that label is zero and so is the other one.
+This identifies $c_i$ and then $h_A$ from the displayed product.
+Divide~\eqref{eq:tied} by $L_i$, add back the last monomial and
+divide by $A_B$. We are back at~\eqref{eq:oneextra}. No knowledge
+of $S$ was required.
+\end{proof}
+
+\subsection{Recovering the positive rows}
+
+\begin{lemma}\label{lem:one-regular}
+For $p_A>0$ the centre rows $c_A,c_B$ and the positive child
+branches are determined.
+\end{lemma}
+\begin{proof}
+In Lemma~\ref{lem:ratios} only $B$ has $t_i>p_i$, identifying
+$c_B,t_B$. For $b_B>0$, if both centres branch,
+subtract the vector $c_B$ from the multiset of the two
+branching vectors to get $c_A$, even when they agree. If only $B$
+branches, Lemma~\ref{lem:onefilter} gives $c_A$.
+
+Suppose $b_B=0$. Only $A$ is affected. Its type gives $h_A$ and
+$p_A=d_A-b_A$. Its zero rows are recovered from the single
+$F_{h_A}$ by Lemma~\ref{lem:head}. Let $q$ be their minimum size.
+Normalize~\eqref{eq:positive} under~\eqref{eq:degenerate} by the
+product of all positive $P_i$ in $H$ and all zero $gD_i$. At order
+$\epsilon^q$ multiply by $Y\beta-\alpha$, set $\alpha=Y\beta$ and
+divide by the specialized constant term of the normalized expression.
+This gives
+\begin{equation}\label{eq:find-A}
+ \sum_{\substack{i\text{ zero}\\p_i=q}}
+ \frac{A_i(Y\beta)-Y^q A_i(\beta)}{(Y-1)^q}
+ \left(1+(Y-1)\frac{-a_A}{1-a_A}\right),\qquad
+ a_A=\frac{Y^{p_A}A_A(\beta)}{A_A(Y\beta)} .
+\end{equation}
+Indeed only the ordinary alternatives of these minimum children
+can give the pole. By~\eqref{eq:child} their ratios differ by the
+factor $Y$ between the two centre states at this order.
+The specialized constant term is nonzero since for $p_i=t_i$
+the top $Y$ coefficient of $A_i(Y\beta)-Y^{p_i}A_i(\beta)$ is
+$\beta^{p_i}-A_i(\beta)\ne0$, while $t_B>p_B$. The same positive
+leading coefficients show the sum in~\eqref{eq:find-A} is nonzero.
+Thus we know $a_A$ and its limit $A_A(\beta)/\beta^{p_A}$ at infinity.
+
+When $b_B=0$ we also need $h_B$. Lemma~\ref{lem:sumhp} recovers
+$\sum h_i p_i$ after adding back the known correction $b_{A,1}p_A$.
+Its difference from the known $\sum h_i t_i$ gives $m h_B$.
+For $b_B>0$ the positive child types were already known.
+In both cases remove the record of $A$ from the ratio list.
+For each child ratio distinct from $c_A/p_A$, divide the known
+nonzero factor $1-d_A^*$ out of~\eqref{eq:ratio-probe}.
+The remaining expression is
+$f_B(\alpha,z)-d_B^* f_B(\beta,z)$.
+At $\beta=\infty$ the subtracted term is zero for a proper subgroup
+and $1/D_B^*(\alpha)$ for the entire group. We recover each such
+$f_B$, and any group of ratio $c_A/p_A$ by subtraction of types.
+\end{proof}
+
+\begin{lemma}\label{lem:one-singular}
+For $p_A=0$ the centre rows and positive child branches are also
+determined.
+\end{lemma}
+\begin{proof}
+If $b_B>0$, $c_B$ is known from branching. If $b_B=0$, the type
+of $A$ is known and Lemma~\ref{lem:head} gives every zero row.
+
+First suppose $m\ge2$. The first bracket in~\eqref{eq:cancel}
+cannot vanish identically along any positive child root
+\[
+ Y=\xi\prod_\ell((\alpha-\ell)/(\beta-\ell))^{\mu_\ell},
+ \quad \sum_\ell\mu_\ell=1,\quad \xi\text{ a root of unity}.
+\]
+Indeed take $\alpha=\rho s,\beta=s$ with $\rho>1$ fixed and
+$s\to\infty$. Then $Y\to\xi\rho$. For $\xi=1$ the denominator
+$Y\beta-\alpha$ tends to $(\rho-1)\sum_\ell\ell\mu_\ell>0$,
+and otherwise its modulus tends to infinity. The bracket divided
+by $s^{p_B+1}$ tends to
+$\rho^{p_B+1}-(\xi\rho)^{p_B+m}\ne0$.
+Thus the root multiplicity argument of Lemma~\ref{lem:ratios}
+recovers the positive child records $(p_i,c_i)$.
+When $b_B=0$ subtraction from the terminals gives $c_B$.
+Now~\eqref{eq:cancel} determines $a(s)-s$, since its multiplier
+$A_B(\alpha)-Y^{t_B}A_B(\beta)$ is nonzero. This step uses only the
+leading product $C_0$, even if the zero rows are still unknown.
+
+Following each group by~\eqref{eq:follow} as before gives
+\begin{equation}\label{eq:vanishgroup}
+ a(\alpha)f_B(\alpha,z)-a(\beta)d_B^* f_B(\beta,z)
+\end{equation}
+with $Y=Y_0$ in $a$. The vanishing state sum at $A$ has zero
+constant for all $Y$, so the variation of $Y$ does not affect this
+linear term. The required normalization uses the known leading
+terminal factors. For a group of size $r$, a difference $\Delta f_B$
+has degree at most $r-1$ in its first argument. As $\beta\to\infty$,
+$a(\beta)=O(\beta)$ and $a(\alpha)$ tends to a nonzero function since
+$Y_0\beta\to\prod(\alpha-\ell)^{\mu_\ell}$, whose difference from
+$\alpha$ tends to $-\sum\ell\mu_\ell$ at large $\alpha$.
+Thus $r<m$ forces $\Delta f_B=0$. For $r=m$ the types are known
+if $b_B>0$. Otherwise they can change only by which record of degree
+$t_B$ is removed as $B$. A nonzero $\Delta f_B$ would be a nonzero
+constant times $m-1$ common linear factors. Its roots in $z$ vary
+with its first argument, so its values at independent $\alpha,\beta$
+cannot be proportional by a factor independent of $z$, as required
+by~\eqref{eq:vanishgroup}.
+
+Now let $m=1$, with child $i$. For $b_B>0$ remove all rows of sizes
+other than $p_*$ by Lemma~\ref{lem:onefilter}. The merged proportions
+from the star product now have known size $p_*$, so the merged zero
+total is known. This gives $\bar c_i$ by subtraction. The difference
+at the two centre labels is resolved by~\eqref{eq:missinginterval},
+which holds independently of the tie in~\eqref{eq:tied}.
+
+Finally suppose $b_B=0$. The remaining vertices $B,i$ have two
+known types, and their terminal aggregate is known. Put
+\[
+ C_A=XY^{d_A}Z^{h_A}\prod_{j\text{ zero}}\widehat U_j/U_j,\quad
+ K_A=\frac{1+WC_A}{1+C_A},\qquad
+ C_j=XY^{d_j}Z^{h_j}N_j^*/P_j\quad(j=B,i).
+\]
+Dividing~\eqref{eq:positive} by
+$(1+C_A)P_B P_i\prod_{j\text{ zero}}U_j$ gives
+$1+K_A C_B+C_i+W K_A C_B C_i$. The product $C_B C_i$ is known.
+At $W=1$, $\dd_W K_A=C_A/(1+C_A)$ and this depends on $Y$,
+since there
+\[
+ \lim_{X\to0}C_A/X=Z^{h_A}Y^{b_A}\prod_{j\text{ zero}}
+        \frac{1+aY^{p_j-1}}{1+aY^{p_j}},\qquad a=(Y-Z)/(Z-1),
+\]
+which vanishes at $Y=0$ but is nonzero as a function.
+An exchange of different types, upon differentiating $K_A C_B+C_i$
+in $W$ at one, would give
+\[
+ (XY^{d_B}Z^{h_B}-XY^{d_i}Z^{h_i})
+       (C_A/(1+C_A)+R(X,Z))=0 .
+\]
+Indeed the derivatives of the terminal ratios change oppositely
+at the two types, their total being fixed. This is impossible.
+With types fixed, any change of $N_B^*/P_B$ would make $K_A$
+a multiple of $Y^{d_i-d_B}$ by a function of $W,X,Z$ alone.
+Since $K_A|_{W=1}=1$, this forces $d_i=d_B$ and contradicts the
+dependence just proved. The numerator factors in $V$ recover $c_B$,
+and subtraction recovers $c_i$.
+\end{proof}
+
+\begin{prop}\label{prop:oneactive}
+If exactly one positive centre has positive children and the other
+centre is also positive, the tree is determined.
+\end{prop}
+\begin{proof}
+Lemmas~\ref{lem:one-regular} and~\ref{lem:one-singular} give all
+positive children and both centre rows. When $b_B=0$ the zero rows
+are already known. Otherwise only size $p_*$ remains, by
+Lemma~\ref{lem:onefilter}. Remove the centre records in
+Proposition~\ref{prop:rows}: all branching rows can be removed at
+once, and any remaining centre has $r_i=1$ with known terminal row.
+Remove the known child rows as well. The remaining monic rows and
+the merged proportions of known size give the actual rows by
+Lemma~\ref{lem:merge} for $p_*\ge2$. For $p_*=1$ use the remaining
+terminal aggregate. Apply Proposition~\ref{prop:edge}.
+\end{proof}

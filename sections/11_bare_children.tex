@@ -1,0 +1,198 @@
+\section{Two positive centres with only zero children}\label{sec:noactive}
+
+Here the two positive vertices in $H$ are the centres by
+Proposition~\ref{prop:recognize}. The nonsingleton component of
+$D$ has diameter three, two or one according as two, one or no
+centres have terminal neighbours. Both original centre types are known.
+Use $q_J=\min_{i\text{ at }J}p_i$. Throughout this section
+$L_i(\lambda)=\lambda^{p_i}-A_i(\lambda)$ for a child.
+
+\subsection{The centre rows}
+
+\begin{lemma}\label{lem:terminalcentres}
+The two multisets $c_A,c_B$ are known up to interchange.
+\end{lemma}
+\begin{proof}
+With both nonempty this follows from~\eqref{eq:reg} and its root
+inversion in Lemma~\ref{lem:ratios}. Suppose just $c_B$ is nonempty
+and put $q=p_B$. This number is known from the order of the component
+of $D$. If $B$ branches in $H$ its row is the unique nonempty
+branching row, a recognizable situation. In this case, if $A$ has
+no size-one child, Lemma~\ref{lem:cancel} at $Y=0$ also identifies
+$h_A$ by dividing out $A_B(\alpha)$. Now suppose $b_B=1$.
+Write $x=h_A,y=h_B$ and retain $b_1,L$ from Lemma~\ref{lem:cancel}.
+By that lemma and~\eqref{eq:interval} we know
+\begin{equation}\label{eq:onecent}
+ a(\alpha)A_B(\alpha)-Y^q a(\beta)A_B(\beta),
+ \qquad c_B+\sum_{j=1}^q \mathbf e_{y+j}.
+\end{equation}
+For the second expression subtract~\eqref{eq:interval} from the
+terminal total plus both full intervals of lengths $d_A,d_B$.
+If $x,y$ are assigned, this suffices. Otherwise the two candidates
+exchange different labels and $b_A=q+1$.
+
+The residue at $\alpha=Y\beta$ detects $L=0$.
+In that case $Y=0$ gives $(\alpha-x)A_B(\alpha)$, so the two
+candidate terminal rows can differ only at $x,y$. The interval in
+\eqref{eq:onecent} avoids the smaller label, ruling out a change.
+If $L>0$, multiplying the value at $Y=0$ by $\alpha$ gives
+\[
+ \big(\alpha^2+(b_1-x)\alpha-L\big)A_B(\alpha).
+\]
+The quadratic has exactly one negative and one positive root.
+The competing $A_B$ share all but at most one root with multiplicity.
+For $q\ge2$ the residue determines $\lambda^q-A_B(\lambda)$ up to
+a nonzero scalar by taking the highest $Y$ coefficient after removal
+of $Y-1$. A common positive root fixes the scalar. If $q=1$ a real
+change in the second expression of~\eqref{eq:onecent} requires the
+two terminal labels to be $x+1,y+1$, respectively. The positive roots
+of the quadratics are then $y+1,x+1$, with a common negative root.
+The root sums give $b_1-b'_1=2(x-y)$, impossible with
+$b_1,b'_1\in\{1,2\}$. This proves the assertion. Again if $L=0$, the product at
+$Y=0$ also recovers $x$ once $c_B$ is known.
+\end{proof}
+
+After removing the branching records of Proposition~\ref{prop:rows},
+any remaining centre has one child, and its row is now available.
+For each size $p$ we therefore have the child polynomials $N_i$.
+They determine $L_i(\lambda)$ up to nonzero scalar, because
+\[
+ L_i(\lambda)=-\lambda^p\left(\prod_{\ell\in c_i}
+                                    (1-\ell/\lambda)-1\right).
+\]
+Likewise $D_i^\circ=A_i(Y\lambda)-Y^pA_i(\lambda)$ is determined
+to the same scale. We also have the merged proportions from
+Section~\ref{sec:oneactive} and the actual child label aggregate.
+
+\subsection{Separating sizes}
+
+\begin{lemma}\label{lem:unresolved}
+All sizes can be recovered except possibly one size, or two consecutive
+sizes $Q-1,Q$ and, only if both centre rows are empty, a single
+additional child of smaller size.
+\end{lemma}
+\begin{proof}
+Consider the polynomial~\eqref{eq:filter}. Its centre indicator is
+$\ind{p\le q_J}$. If it is nonzero and every centre with $p=q_J$
+has terminals, the constant in $w$ divided by its leading coefficient is
+\begin{equation}\label{eq:growth}
+ \prod_{p_i=p} L_i(\lambda)
+       \prod_{J:\,q_J=p}
+         \frac{A_J(\lambda)}{A_J(\lambda)-\lambda^{p_J}} .
+\end{equation}
+The first product is over children. Each centre fraction has growth
+degree one at infinity, so this counts the centres with minimum $p$.
+If there are none, monic normalization and factorization recover the group.
+
+Suppose both centres have terminals. If the minima agree, only that
+size remains. If $q_A<q_B$, the global minimum group lies wholly at
+$A$. Since the first product of~\eqref{eq:growth} is known up to
+scale, the one centre fraction there is known to scale too. Its value
+at zero is one. Thus it is known exactly. The monic normalization of
+\eqref{eq:filter} at this size gives
+\[
+ w^{r_A}+\frac{A_A(\lambda)}{A_A(\lambda)-\lambda^{p_A}}
+    \left(\prod_{i\in I_A}(w+L_i)-w^{r_A}\right).
+\]
+Undoing the multiplier recovers all these rows. Only $q_B$ remains.
+
+If at least one centre has no terminals, name such a centre with
+largest minimum $A$ and write $Q=q_A$. This is the first occurring
+size with nonzero~\eqref{eq:filter}: below it the bracket at $A$
+vanishes and at equality the first surviving $w$ coefficient is a
+sum of the $L_i$. For $p>Q$ the only possible further minimum is at
+a centre $B$ with terminals, detected by~\eqref{eq:growth}. If so,
+the full expression at $Q$ is
+\[
+ (A_B(\lambda)-\lambda^{p_B})
+       \left(\prod_{i\in I_A}(w+L_i)-w^{r_A}\right).
+\]
+Here the scalar matters and is given by~\eqref{eq:filter}. This
+recovers the minimum group and leaves only the other minimum.
+Otherwise all sizes above $Q$ are recovered.
+
+For $p\le Q-2$ all children at $A$ have size at least $p+2$.
+In the substitution of Lemma~\ref{lem:filter} use the \emph{whole}
+coefficient of $\epsilon^{N+1}$. Write $s,r$ for the numbers of
+children below and at $p$, respectively, $x=h_A$, and $f=w(Y-1)^p$.
+Divide by
+$(wY)^{R_>}(Y-1)^{\sum_{p_i>p}p_i}$ over larger children. This gives
+\begin{equation}\label{eq:deep}
+\begin{split}
+ \prod_{p_i<p}D_i^\circ\ \bigg(&
+ (Y\lambda-x)A_B(Y\lambda)\prod_{p_i=p}(D_i^\circ+Yf)\\
+ &-(\lambda-x)Y^{p_B+s+r}A_B(\lambda)
+                       \prod_{p_i=p}(D_i^\circ+f)\bigg).
+\end{split}
+\end{equation}
+Indeed the two states at $A$ cancel at leading order. There is no
+size-$p+1$ correction there. Thus only $Y\lambda-x$ or $\lambda-x$
+remains, according to the state of $B$. A larger child of $B$ takes
+away one $Y$ in its selected state, leaving exponent $p_B+s+r$.
+The smaller and equal children are all on side $B$.
+
+When $x$ is known, the coefficient of $f^j$ in the bracket is
+the corresponding elementary function of the $D_i^\circ$ times
+\[
+ (Y\lambda-x)A_B(Y\lambda)Y^j
+            -(\lambda-x)Y^{p_B+s+r}A_B(\lambda).
+\]
+This is nonzero by the orders at $Y=0$ except for a possible tie
+$p_B=s=0,j=r$, when it equals $Y^r\lambda(Y-1)$. Dividing out these
+multipliers and normalizing recovers the $D_i^\circ$ and hence the
+$L_i$ by their top $Y$ coefficients.
+
+If $B$ has terminals and such a smaller size occurs, then $Q\ge3$
+and $L=0$ in Lemma~\ref{lem:terminalcentres}, so $x$ is known.
+If neither centre has terminals and at least two children have size
+below $Q-1$, take the largest such size $p$. The constant in $f$
+in~\eqref{eq:deep}, after removal of the $D_i^\circ$ up to scale,
+determines $(Y\lambda-x)-Y^{s+r}(\lambda-x)$ up to scale.
+Since $s+r\ge2$, the known nonzero coefficient of $\lambda$ fixes
+the scale and gives $x$. This leaves precisely the possibilities
+in the assertion.
+\end{proof}
+
+\begin{prop}\label{prop:noactive}
+Two positive centres with only zero children are reconstructible.
+\end{prop}
+\begin{proof}
+From Lemmas~\ref{lem:terminalcentres} and~\ref{lem:unresolved} we
+need only assign the remaining merged proportions to sizes.
+One size is immediate. For two consecutive sizes, a proportion
+available to both must be supported on one label by coprimality.
+For each such label the number of its pure rows and their total
+weight determine the counts in the two sizes, after subtracting
+all nonpure rows.
+
+Suppose one child of size $p<Q-1$ is also left. If the candidates
+assign different proportions to it, their unmerged small rows have
+the same $N_i$ and hence disjoint support. At least one uses a label
+$\ell$ outside the merged pair, since otherwise both proportions
+would be the same. Choose this candidate first, and call the small
+proportion $v$. In the other candidate, the large groups use one
+extra copy of $v$ and lose no proportion containing $\ell$.
+Every nonpure proportion used there has a unique possible large
+size. Moreover, the number of pure $\ell$ rows at size $Q$ is fixed
+by the monic data since $Q\ge3$ and $(s-1/\ell)^Q$ plus a nonzero constant
+has at most two real roots and no multiple roots. Hence pure $\ell$
+rows can change in number only at size $Q-1$. Whether $v$ is pure
+or not, the extra copy at a larger size increases the total weight
+of $\ell$ strictly more than was lost at the small row, a contradiction.
+
+The merged proportions are therefore assigned to sizes. Apply
+Lemma~\ref{lem:merge} size by size for $p\ge2$, using the actual
+aggregate for the residual size one. Proposition~\ref{prop:edge}
+now gives the tree.
+\end{proof}
+
+\begin{cor}\label{cor:positive}
+Every tree of diameter seven with both centres positive is determined
+among all finite trees.
+\end{cor}
+\begin{proof}
+Use Lemma~\ref{lem:cut} and Proposition~\ref{prop:recognize} to
+restrict the comparison. The positive count in $H$ and the diameter-five
+test distinguish the cases of Propositions~\ref{prop:bothactive},
+\ref{prop:oneactive} and~\ref{prop:noactive}.
+\end{proof}

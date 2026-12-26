@@ -1,0 +1,204 @@
+\section{From branch moments to coefficients of the tree}\label{sec:calculus}
+
+A positive branch at a centre is described by $(h,c)$ with $h>0$.
+We include a terminal vertex adjacent to the centre by taking $c$
+empty. For a signed collection of such branches and an ordinary
+multiset $L$ of multiplicity vector $\alpha$, define its moment entry
+at $(h,L)$ by
+\begin{equation}\label{eq:moment}
+ a_{h,L}=\frac1{\alpha!}\sum_{i:\,h_i=h}\epsilon_i c_i^\alpha ,
+ \qquad \alpha!=\prod_\ell\alpha_\ell!.
+\end{equation}
+Here $\epsilon_i$ are the signed multiplicities and the moment order
+is $|L|$. Order zero counts roots of each label. All moments determine
+the collection by polynomial interpolation on its finite support.
+For example one may separate the distinct vectors by a rational
+linear functional and use univariate interpolation.
+If two collections agree on the sums of $c_i$ for each $(p_i,h_i)$,
+their second moment difference satisfies~\eqref{eq:incidence}, since
+the incidence sum is the difference of $\sum_{i:h_i=h}p_i c_{i,s}$.
+
+\subsection{An exact formula with both ends present}
+
+Change star coordinates to $Z_1=-w$, $Z_{h+1}=Y_h/t$ for $h\ge1$.
+Thus $u=-w$, $\tau=Y_1/t$, $x_i=w+z_i$.
+Set $\Phi_t(F)=\Psi(F)-tw F(0)$, with $F(0)$ evaluated in $E$.
+For a positive branch put
+\begin{align}
+ P_i&=\sum_{S\subseteq c_i} t^{|S|}
+   \frac{\Psi((E+w)^{|S|} E^{h_i+\ell(S)})}{Y_{h_i}Y_S},\label{eq:Pi}\\
+ D_i(E)&=\frac{(E+w)E^{h_i}}{Y_{h_i}P_i}
+   \prod_{\ell\in c_i}\left(1+\frac{t(E+w)E^\ell}{Y_\ell}\right).
+ \label{eq:Di}
+\end{align}
+Here $P_i(0)=1$ in $t$. Denote the product of the $P_i$ over positive
+branches by $P_*$. On side $J$ put
+\[
+ L_J=t^{-1}\sum_{i\text{ positive at }J}\log(1+t D_i(E)).
+\]
+This local use of $L_J$ denotes a series, distinct from a linear
+form $L_c$. For a zero child put
+\[
+ U_i=-w+\sum_{\varnothing\ne S\subseteq c_i}
+ t^{|S|-1}\frac{\Psi((E+w)^{|S|}E^{\ell(S)})}{Y_S}.
+\]
+Write
+\begin{align}
+ \HH_J&=\prod_{i\text{ zero at }J}\left(
+  U_i+(E+w)\prod_{\ell\in c_i}
+          \left(1+\frac{t(E+w)E^\ell}{Y_\ell}\right)\right),\label{eq:Hfull}\\
+ H_J&=[t^0]\HH_J=\prod_{i\text{ zero at }J}(E+p_iw+\sigma_i),
+ \qquad \sigma_i=\sum_{\ell\in c_i}z_\ell,\qquad G_J=\Psi(H_J).
+ \label{eq:H}
+\end{align}
+Empty products are one. If there are $q>0$ zero children,
+$G_J=Y_1 G(L)$ in~\eqref{eq:sideG} at these coordinates.
+
+\begin{prop}[The central edge formula]\label{prop:machine}
+Let $\rho_J=1$ at a zero centre and $\rho_J=tE^{h_J}/Y_{h_J}$
+at a positive centre. Put $\mc A_J=\rho_J\HH_J\exp(tL_J)$.
+The normalized polynomial is exactly
+\begin{equation}\label{eq:machine}
+ P_*\left(
+ \frac{\Phi_t(\mc A_A)\Phi_t(\mc A_B)}{t^2}
+ +\frac{\Phi_t((E+w)\mc A_A\mc A_B)}{t}
+ \right).
+\end{equation}
+\end{prop}
+\begin{proof}
+By Lemma~\ref{lem:block}, a retained core edge gives $E+w$.
+A terminal of label $\ell$ joining a block gives the additional
+$tE^\ell/Y_\ell$. Closing a block is the operation $\Phi_t/t$,
+including the value $-w$ for an isolated zero. A positive branch
+cut from its parent therefore gives $P_i$, while joining it to the
+parent gives $tP_i D_i$. For a zero child the two alternatives are
+exactly the two terms in the bracket of~\eqref{eq:Hfull}. At each
+centre include its own normalized weight $\rho_J$. Cutting the central
+edge closes two blocks, and retaining it closes one with one extra
+edge. This proves the formula.
+\end{proof}
+
+\subsection{Extracting a first difference}
+
+For a table $a$ of length $j\ge1$ define $\KK_j(a)$ by the sum in
+\eqref{eq:K} weighted by $a_{h,L}$, replacing every numerator
+$Y_{h+\ell(D)}$ by $\Psi((E+w)^{|D|}E^{h+\ell(D)})$.
+For a polynomial $W(E)$, define $\VV_a(W)$ by the same weighted sum
+over partitions with one additional marked position. In the marked
+block use
+\[
+ \Psi\big(W(E)(E+w)^{|D_*|-1}E^{h+\ell(D_*)}\big)
+\]
+as numerator. There is no new label in the denominator. Denote by
+$a[d]$ the table formed by appending one label $d$ to each ordinary
+multiset, keeping its coefficient. The new position is distinguished
+when identifying the two partition sums, even if $d$ occurs already.
+Consequently
+\begin{align}
+ \VV_a(1)&=0,\qquad [w^j]\VV_a(E^d)=R_d(a),\label{eq:marked}\\
+ \KK_{j+1}(a[d])&=\VV_a((E+w)E^d/Y_d).\label{eq:append}
+\end{align}
+
+\begin{lemma}\label{lem:transfer}
+If the signed branch data first differ at order $j$ with table $a$,
+the signed sum of the $\log P_i$ has no terms below $t^j$.
+At order $j\ge1$ its coefficient is $\KK_j(a)$, whose $w^j$
+coefficient is $\sum a_{h,L}K(h;L)$. For $j\ge3$, or for $j=2$
+under~\eqref{eq:incidence}, this has degree exactly $j$ in $w$.
+
+The signed sum defining $L_J$ also has no term before $t^j$.
+Write $D_a$ for its coefficient there. For $j\ge1$,
+\begin{equation}\label{eq:transfer}
+ [w^{j+1}]D_a=B_a,\qquad
+ \Psi(W D_a)=\VV_a((E+w)W),\qquad
+ \Psi(D_a)=w^j R_1(a)+O(w^{j-1}),
+\end{equation}
+where $\deg_w D_a\le j+1$. For $j=0$ one has
+$D_a=(E+w)B_a$, $\Psi(B_a)=\sum_h a_{h,\varnothing}$.
+\end{lemma}
+\begin{proof}
+Choosing labels with multiplicities $\beta$ in a branch gives
+$\prod_\ell\binom{c_{i,\ell}}{\beta_\ell}$. Its highest homogeneous
+part is $c_i^\beta/\beta!$. Thus the coefficient at order $s$ in
+each logarithm or quotient used here has degree at most $s$ in $c_i$,
+including the shifted logarithm $t^{-1}\log(1+tD_i)$.
+At the first difference only the top homogeneous part survives.
+In $\log P_i$ an ordered list of $r$ nonempty selections has
+multiplier $(-1)^{r-1}/r$. Passing to partitions of labelled positions
+gives $(-1)^{r-1}(r-1)!$ after the normalization in~\eqref{eq:moment}.
+The highest $w$ coefficient now follows from Lemma~\ref{lem:independence}.
+
+In $t^{-1}\log(1+tD_i)$ every power of $D_i$ beyond the first
+has an extra factor $t$, so only $D_i$ contributes at top homogeneous
+degree. Remove the outer $E+w$ in~\eqref{eq:Di}. Its numerator
+specifies the subset in the marked block. Expanding the reciprocal
+of $P_i$ on the remaining positions gives $(-1)^r r!$ for $r$
+unmarked blocks. This proves the first two identities
+in~\eqref{eq:transfer}. The quotient with $E+w$ removed evaluates
+under $\Psi$ to one, since its numerator evaluates to $P_i$ after
+normalization. Thus the outer $w$ contributes nothing at positive
+orders. The remaining highest coefficient is $R_1(a)$, nonzero by
+Lemma~\ref{lem:product}. Direct substitution gives order zero.
+\end{proof}
+
+Here and below a first nonzero coefficient of a difference of logarithms
+also gives the first difference of the corresponding products if their
+constant terms are one. This follows by exponentiation.
+
+\subsection{A transverse derivative}
+
+We record a second way to obtain low moments. In the three-colour sum
+divide out the factors $1+XZ^\ell$ of all terminals whose placement
+at positive vertices is in question, once for each occurrence. Once
+the total label multiset there is fixed, this division is common.
+A selected positive parent $i$ then acquires the multiplier
+\[
+ T_i(V)=\prod_{\ell\in c_i}\frac{1+VZ^\ell}{1+XZ^\ell},
+ \qquad \theta_i=\left.\dd_V T_i(V)\right|_{V=X}
+       =\sum_{\ell\in c_i}\frac{Z^\ell}{1+XZ^\ell}.
+\]
+This is differentiation at fixed $X$. For $s=(p,h)$, $p,h\ge1$,
+write $s^-=(p-1,h)$, $q_s=q_{p,h}$ as in~\eqref{eq:shares}.
+
+\begin{lemma}[Pole separation]\label{lem:poles}
+If $D_s(X,Z)$ are finite rational linear combinations of
+$Z^\ell/(1+XZ^\ell)$ and
+$\sum_s D_s(-1,Z)q_s|_{X=-1}=0$, all these combinations vanish
+identically. The same conclusion holds with $q_{s^-}-q_s$ in place
+of $q_s$.
+\end{lemma}
+\begin{proof}
+Take a largest remaining $p$ and a primitive $p$th root $\xi$.
+At $Y=\xi Z^{-h/p}$ the only pole is the desired one. Another pole
+would require both the same ratio $h/p$ and a first coordinate
+divisible by $p$. The shifted indices have strictly smaller first
+coordinate. Thus $D_s(-1,Z)=0$. The functions $Z^\ell/(1-Z^\ell)$
+are linearly independent over $\Q$ by the lowest exponent at zero.
+This eliminates all coefficients of $D_s$ for arbitrary $X$ before
+we descend to the next type.
+\end{proof}
+
+\begin{cor}\label{cor:side-deriv}
+Suppose both centres are zero. Suppose their positive neighbour types
+are assigned to sides, all zero child rows are assigned, and only the
+terminal rows at positive children are unknown. The aggregate row
+for each positive child type is determined. If the two weights of
+the events that the respective centres are in state $*$ differ as
+rational functions at $V=X$, each aggregate is determined separately
+on the two sides.
+\end{cor}
+\begin{proof}
+Write $U$ for the sum at $V=X$ after the common division and $U_J$
+for its part with centre $J$ in state $*$. Let $D_{J,s}$ be the
+difference of the sums of $\theta_i$ of this type on side $J$.
+The only unknown derivative comes from $T_i(V)$. Conditioning on
+the centre in~\eqref{eq:three} gives
+\begin{equation}\label{eq:transverse}
+ \sum_{J,s} D_{J,s}\bigl(U q_s+U_J(q_{s^-}-q_s)\bigr)=0 .
+\end{equation}
+At $X=-1$ the $U_J$ vanish and the ordinary product $U$ does not.
+Lemma~\ref{lem:poles} gives $D_{A,s}+D_{B,s}=0$ identically.
+Substitute this into~\eqref{eq:transverse}. If $U_A-U_B\ne0$,
+cancel it in the rational function field \emph{before} setting
+$X=-1$ again. Apply the shifted assertion of Lemma~\ref{lem:poles}.
+\end{proof}

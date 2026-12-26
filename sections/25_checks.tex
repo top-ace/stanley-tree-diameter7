@@ -1,0 +1,183 @@
+\section{Reproducible checks and scope}\label{sec:checks}
+
+\subsection{Exact computations and finite tests}
+
+The proof uses polynomial identities, sign and degree arguments and
+finite case distinctions derived from inequalities. The supplementary
+programs test those calculations independently of the derivations.
+They require only the Python standard library. Integer and rational
+arithmetic are used for symbolic identities. Some comparisons
+of tree polynomials use the prime field of order $1\,000\,000\,007$.
+A difference at a single regular specialization certifies inequality.
+Agreement at a finite list of points is used only as a check.
+
+\paragraph{Multiplicity and elimination.}
+The programs enumerate the cost profiles of Lemma~\ref{lem:profiles}
+before polynomial elimination, retaining opposite changes at the same
+size. Grouping recovered rows into unused positions gives $11,1,7$
+possibilities at orders $2,3,4$, respectively, before the real-root
+tests. A sparse polynomial calculation verifies both resultants and
+the symbolic binomial identity in Theorem~\ref{thm:equal}, the
+three-column cancellation, determinant~\eqref{eq:eqdet}, sum of squares,
+remainders and modular check of Proposition~\ref{prop:low}. Another test enumerates
+the action of the residue operator of Lemma~\ref{lem:residue} on
+$24\,300$ monomials in degrees two through eight.
+
+\paragraph{Marked partitions.}
+One enumeration partitions numbered positions and chooses blocks.
+A second uses only label multiplicities in~\eqref{eq:selected-blocks}.
+On 56 input multisets they give the same $9\,773$ grouped coefficients.
+A separate check of $38\,178$ levels restores all numerators of one
+index together. It compares the difference of successive truncations
+with the sum of the individual changes over labelled partitions.
+For lengths $0,\ldots,6$ the respective bounds on both roots and
+ordinary labels are $9,9,7,6,5,4,3$. On these supports, perform the
+same rational column operations on~\eqref{eq:constant-numerators}
+and on $R_d$ for $d=1,2,3,4,7,11$. The resulting $1\,280$ basis vectors
+have distinct initial monomials at each length, and all $7\,680$
+comparisons agree including coefficients. Thus on each indicated
+support the tests cover arbitrary rational combinations.
+
+\paragraph{Checks from the original tree.}
+The full run constructs every unordered pair of rooted height-three
+halves through total order 22, with counts checked by an independent
+Euler transform. It separates the $753\,713$ trees of diameter seven
+in this range by two evaluations at each order. Through order 14
+it also visits all $8\,644\,480$ edge subsets and compares the colour
+and pruning specializations. Larger constructed instances test the
+two upper star layers, multiple copies in Lemma~\ref{lem:order},
+and the first nonzero coefficients under exchanges of positive
+branches. These include Example~\ref{ex:68} and the following two pairs.
+
+\paragraph{Two tests of the order of differentiation.}
+Take zero centres throughout. In the first pair the zero child at
+$A$ has row $(1)$ and the one at $B$ has row $(2)$. Attach one
+terminal of label $3$ at $A$ and one of label $4$ at $B$. Add a
+positive child of label $1$ to each centre, with row $(1)$ at $A$
+and $(2)$ at $B$. Interchange just these two positive children
+to obtain the other tree. Both trees have 27 vertices.
+At $X=-1$ the first transverse derivative loses the allocation
+because both selected weights vanish in~\eqref{eq:transverse}.
+
+For the second pair let $1^i$ denote $i$ entries equal to one.
+The zero child rows at $A$ are $1^2$ and three copies of $1^6$,
+and at $B$ three copies of $1^3$. The centres have one direct terminal
+each, of labels $21$ and $20$ respectively. Write $C_i$ for a positive
+child of label one with row $(1^{4-i},2^i)$. Add $C_0,C_3,C_3$
+at $A$ and $C_1,C_1,C_4$ at $B$, then exchange these triples for the
+second tree. Both trees have 182 vertices. The index lists have the
+same length, sum and sum of squares. Conditional on a centre state,
+the order-$j$ coefficient of the logarithm of each normalized child
+factor at $V=X$ has degree at most $j$ in $i$. Indeed the terminal
+product has this property by binomial expansion, and the constant
+term of the child factor is independent of $i$. Thus even the first
+two transverse coefficients agree.
+
+For each pair take the difference in the order given above. Set
+$Y=5$, $Z=3$, $V=X+e$ in the core sum $\FF$ after cancellation.
+The first nonzero coefficients modulo $1\,000\,000\,007$ are
+\[
+\begin{array}{@{}rrrr@{}}
+\toprule
+ |T| & X & j & [e^j]\Delta\FF \\
+\midrule
+ 27&-1&2&804659312\\
+ 27&7&1&432200199\\
+ 182&7&3&511934325\\
+\bottomrule
+\end{array}
+\]
+These values are obtained by interpolation from
+\eqref{eq:cut} on the original trees. In particular neither exchange
+preserves the ordinary invariant.
+
+\subsection{What has been checked in Lean}
+
+A separate Lean 4 library verifies Proposition~\ref{prop:edge} for
+finite simple graphs presented by two multisets of rooted branches
+of bounded height. Its input is equality of the proper-colouring
+polynomials in every finite number of variables, together with equality
+of the unassigned branch multisets. Its conclusion includes an
+isomorphism taking the distinguished edge to the distinguished edge.
+The height bound is arbitrary. For the application here it is two.
+
+The library also starts from two finite trees with the same chromatic
+symmetric function and a diameter assumption on the first tree alone.
+It proves equality of their distance enumerators, using
+\[
+ \sum_{x,y\in V(T)} z^{\operatorname{dist}_T(x,y)}
+ =\sum_{S\subseteq E(T)} z^{n-|\pi(S)|}(1-z)^{|\pi(S)|-1}
+                         \sum_{C\in\pi(S)} |C|^2 .
+\]
+Both sides count ordered pairs, including the diagonal. For $0\le z\le1$,
+keeping each edge independently with probability $z$ joins two vertices precisely
+when the path between them survives. The formal argument proves the
+identity by cutting one edge and counting the pairs on opposite sides.
+
+If the first tree has diameter seven, so does the second.
+The library identifies the two vertices of minimum eccentricity,
+proves that the radius is four and constructs the two rooted halves.
+It also proves uniqueness of the branch multiset of a given tree.
+Indeed with $f=xF,g=xG$ in~\eqref{eq:edge}, the two connected-set
+enumerators for sets containing the respective endpoints are $f(g+y),g(f+y)$.
+These determine $f-g$. A second solution $f',g'$ would give
+$(f-f')(g+f'+y)=0$, whose second factor has constant coefficient
+$y$ in $x$. Thus only reversal is possible when the ends are unordered.
+Under equality of the chromatic symmetric functions, the formal
+reduction now gives equivalence between graph isomorphism and
+equality of the unassigned multisets.
+
+The formal proof uses two equivalent readings of the cut data.
+Conditioning on the root colour in a proper colouring subtracts exactly
+the assignments with equal colours at the ends of a newly joined
+edge. Recursion gives the substitution
+$p_j\mapsto(-1)^{j-1}\sum_i w_i^j$ in~\eqref{eq:cut} for a finite
+list of rational colour weights $w_i$. To see that these tests
+separate the formal polynomials, take a fixed set of distinct rational
+weights with freely chosen nonnegative integer multiplicities. The
+identity is polynomial in those multiplicities and so extends to
+rational multiplicities. Inverting a Vandermonde matrix realizes any
+finite initial segment of moments.
+
+For the second reading put $q=1-y$. A direct identity, equivalent to
+the extraction in Lemma~\ref{lem:cut}, is
+\[
+ P_T(qx,y)=
+ q\sum_{S\subseteq E(T)}
+       q^{n-|\pi(S)|}y^{|\pi(S)|-1}\sum_{C\in\pi(S)}x^{|C|}.
+\]
+Indeed a fixed connected set of size $s$ requires $s-1$ retained
+edges, and every boundary edge must be cut. All other choices sum to
+one. The library derives the two side factors by carrying the component
+at the root separately and then forgetting the root. It also proves
+that this procedure counts exactly the spanning subgraphs, preserving
+the multiplicity of equal component sizes.
+
+Other modules verify the selected-block count in~\eqref{eq:selected-blocks},
+the common initial term and its weighted sum directly from set partitions,
+and the exact order in Lemma~\ref{lem:order} for each normalized
+form in the table of Lemma~\ref{lem:toplist}. They also
+prove the dimension bounds from the projected equations, the
+Taylor coefficient obstruction in Lemma~\ref{lem:rolle}, the low-order
+case split under the counting restrictions and the two-radius argument
+for a uniform side. For the last two polynomials of
+Proposition~\ref{prop:low} the library uses an integer combination
+equal to $14\,336$ as a second certificate.
+The checker reports the axiom dependencies of 542 lemmas and theorems
+and replays all 74 local proof modules in the Lean 4.36 kernel.
+No proof uses \texttt{sorry}. The classification recovering the unassigned
+branch multiset from $\X_T$ is proved in the text and has not been
+fully formalized.
+
+The proof uses diameter seven to obtain a double star after two
+prunings and to determine the terminal structure of each child branch.
+
+\paragraph{Preparation.}
+Language models assisted with the development and checking of the
+arguments, the preparation of the manuscript and the verification
+programs. The mathematical proof is given in the text.
+
+\paragraph{Materials.}
+\href{https://github.com/top-ace/stanley-tree-diameter7}{Manuscript source and verification programs}
+\enspace$\cdot$\enspace
+\href{https://creativecommons.org/licenses/by/4.0/}{Paper licensed under CC BY 4.0}.

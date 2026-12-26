@@ -1,0 +1,171 @@
+\section{A side with just one zero child}\label{sec:short}
+
+Take $m=1\le n$. The weights of the two centres are again $a,b$.
+The split between a positive neighbour of type $(0,h)$ and a
+positive child is part of the polynomial $T_J$, through its exponent
+of $Y$.
+
+\subsection{A longer opposite side}
+
+\begin{lemma}\label{lem:short}
+If $m=1<n$, the individual zero rows on both sides and the two
+type polynomials $T_A,T_B$ are determined.
+\end{lemma}
+\begin{proof}
+Write $s$ for the size at $A$. Since $G_A=1$, Lemma~\ref{lem:compression}
+gives $G_B$, including the sum of the zero rows at $B$. If both
+centres branch, Lemmas~\ref{lem:weakdata} and~\ref{lem:splitagg}
+give all side aggregates and $T_A,T_B$. Suppose $A$ does not branch.
+Then $A$ has no positive children. The unique branching row gives
+the direct terminals at $B$ and all positive children occur there.
+Thus $T_B$ is known.
+
+Write $\delta=\Delta T_A$, independent of $Y$. By the aggregate
+over all zeros in Proposition~\ref{prop:aggregate} and the known sum
+at $B$, the row difference at the unique child of $A$ is $-\delta$.
+The aggregate at each weight gives
+$\Delta C_{B,p}=(\ind{p=s}-\ind{p=a})\delta$.
+For $s\ne a$, if either size is missing at $B$, we are done.
+Otherwise~\eqref{eq:sideagg} gives
+\[
+ (W_A-W_{A,s}+W_{B,s}-W_{B,a})\delta=0 ,
+\]
+omitting the last two terms for $s=a$.
+
+The bracket is a polynomial in the independent variables $g_0,Y$.
+To see it is nonzero, take $[g_0]$ by enumerating nonempty connected
+sets, with sign $(-1)^{|S|-1}$. Put $x=Y^s,y=Y^a,z=Y^b$.
+In $W_A-W_{A,s}$ the sets containing both indicated vertices
+cancel, leaving $y(1-zQ_{M_B})-x$. For $s=a$ this is $-xzQ_{M_B}$.
+Otherwise choose one child of each size $s,a$ at $B$ and put
+$Q'=Q_{M_B}/((1-x)(1-y))$. In $W_{B,s}-W_{B,a}$ the singletons
+give $x-y$ and sets containing $B$ give $z(1-y+xy)(y-x)Q'$,
+the factor $1-y+xy$ accounting for $A$ and its child.
+The combined linear coefficient is $-xz(1-2y+xy)Q'$.
+In either case the coefficient of $g_0Y^{s+b}$ is $-1$.
+This proves $\delta=0$, including the tie where a highest-degree
+test could vanish.
+
+We know the single row and the reduced centre rows. If the sizes
+at $B$ are nonconstant use Lemma~\ref{lem:columns}. Otherwise
+Proposition~\ref{prop:last} recovers the missing function on side $B$.
+\end{proof}
+
+\subsection{The four-vertex path}
+
+For $m=n=1$ the zero path has weights $s,a,b,t$ in that order.
+Use $H_i$ for the four weights $W_i$ of~\eqref{eq:sideagg} in
+path order, and $L,R$ for the two end label polynomials.
+Put $x=Y^s,y=Y^a,z=Y^b,w=Y^t$. Summing the sixteen subsets with
+weights $\omega_S$ gives the following differences after division
+by $g_0(1+g_0)$:
+\begin{equation}\label{eq:pathtable}
+\begin{array}{ccc}
+ \toprule
+ \text{condition}&\text{difference}&\text{quotient}\\
+ \midrule
+ x=y&H_1-H_2&xz(1-w)\\
+ x=w&H_1-H_4&x(z-y)\\
+ y=w&H_2-H_4&xy(z-1)\\
+ y=z=w&H_2-H_4&xy(y-1)\\
+ y=z=w&H_3-H_4&y^2(x-1)\\
+ x=y=z&H_1-H_3&xw(1-x)\\
+ x=y=z&H_2-H_3&x(w-x)\\
+ \bottomrule
+\end{array}
+\end{equation}
+For instance each entry is the sum of the terms containing just the
+first indicated vertex minus those containing just the second.
+Equivalently one can use~\eqref{eq:conditional} and~\eqref{eq:Wdiff}
+with one child per side.
+
+\begin{lemma}\label{lem:pathquad}
+If all four weights equal $a$, then $L+R$, $T_A+T_B$ and the
+individual end rows up to reversal are known.
+\end{lemma}
+\begin{proof}
+The sum of all four polynomials is known from
+Proposition~\ref{prop:aggregate} and the positive types.
+The first row of~\eqref{eq:pathtable} and path symmetry distinguish
+the two sums in~\eqref{eq:sideagg}. Put $q=Y^a$, $U=L-R$ and
+$V_0=T_A-T_B$. As in the derivation of~\eqref{eq:subsetquad},
+all terms linear in the individual data are determined by the
+two sums. In the remaining square subtract the known symmetric
+part and divide by $g_0q/2$. This gives
+\begin{equation}\label{eq:pathquad}
+ (1-q+g_0q+q^2)U^2-2q(1+g_0)UV_0
+                +(1-q)(1+g_0q)V_0^2 .
+\end{equation}
+Indeed a subset with indicators $i,j,k,l$ contributes the square
+of $((i-l)U+(j-k)V_0)/2$ to this part. The cross term with the
+symmetric part cancels on reversing the path.
+
+Work over $\Q(Z)$, where $g_0$ is affine in $Y$. The coefficient
+degrees in~\eqref{eq:pathquad} are at most $2a,a+1,2a+1$, respectively,
+with equality for the last. If the squares of $V_0,V'_0$ differ,
+their difference has degree at least $j=\max(\deg V_0,\deg V'_0)$:
+one of the sum and difference has degree $j$, and the other is nonzero.
+Since $U$ has no $Y$, the highest degree cannot cancel. Thus the
+squares agree. Taking $Y=0$ now gives equality of $U^2$, hence the
+end rows up to reversal.
+\end{proof}
+
+\begin{prop}\label{prop:path}
+If $m=n=1$, the tree is determined.
+\end{prop}
+\begin{proof}
+If both centres branch, Lemma~\ref{lem:weakdata} gives the end
+rows separately or as a pair if $s=t$. In particular the square
+sum required by Lemma~\ref{lem:splitagg} is available. That lemma
+assigns $T_A,T_B$ and the end rows up to a common reversal.
+
+Suppose neither centre branches. Then there are no positive children.
+For a weight occurring at most twice, we know the full labels in
+aggregate by Proposition~\ref{prop:aggregate}, the number of added
+zero roots by the path positions, and the monic rows by
+Proposition~\ref{prop:rows}. Lemma~\ref{lem:merge} gives these rows
+and the zero roots distinguish a centre from an end. We need only
+the unordered end rows and the combined centre terminals.
+If a weight occurs three times, reverse the path to write the
+pattern as $(a,a,b,a)$ or $(b,a,a,a)$ with $a\ne b$.
+In the first pattern use $H_1-H_4,H_2-H_4$ from
+\eqref{eq:pathtable}. After the common division their degrees are
+$a+\max(a,b)$ and $2a+b$, hence distinct. In the second use
+$H_2-H_4,H_3-H_4$. After division by the extra common $Y^a$
+their highest powers agree and their lowest are $b,a$, so they are
+independent. The three unknown rows, with fixed sum, are separated
+by~\eqref{eq:sideagg}. Four equal weights are covered by
+Lemma~\ref{lem:pathquad}. Proposition~\ref{prop:edge} finishes this
+case directly.
+
+Suppose exactly one centre branches, with all positive children on
+its side. For $a\ne b$ name it $B$ by its weight. Then $T_B$ is
+known. Among $L,T_A,R$ the totals by weight are known. If just two
+positions share a weight, one of the first three rows of
+\eqref{eq:pathtable} separates them. If all three agree, use the
+two different degrees just computed for $(a,a,b,a)$.
+
+Let $a=b,s\ne t$. If neither end has weight $a$, both are known.
+Otherwise orient so $s=a,t\ne a$. Then $R$ is known,
+$\Delta T_A+\Delta T_B=-\delta$ with $\delta=\Delta L$, and the
+last two rows of~\eqref{eq:pathtable} give
+\[
+ (Y^t-Y^a)\Delta T_A=Y^t(Y^a-1)\delta .
+\]
+At $Z=1$ we have $\delta(1)=0$. Hence the positive children cannot
+change sides, since there is at least one and all are on one side.
+Now $\Delta T_A$ is independent of $Y$. Degrees force $\delta=0$.
+For $a=b,s=t\ne a$ the two end rows are recovered by the last
+assertion of Lemma~\ref{lem:weakdata}. For four equal weights use
+Lemma~\ref{lem:pathquad}. In each case the recovered end rows
+supply the square sum if needed, and Lemma~\ref{lem:splitagg} gives
+the types and the end rows with simultaneous orientation.
+
+For these cases with a branching centre, identical end rows allow
+Proposition~\ref{prop:symmetric}. With different end rows, if
+$s\ne t$ the weights in~\eqref{eq:Wdiff} differ, so
+Corollary~\ref{cor:side-deriv} gives the separate aggregates.
+For $s=t$ only the total aggregates in Proposition~\ref{prop:aggregate}
+are needed. Use Proposition~\ref{prop:asymmetric} and then
+Proposition~\ref{prop:edge}.
+\end{proof}

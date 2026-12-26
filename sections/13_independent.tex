@@ -1,0 +1,172 @@
+\section{One zero centre without an incident zero edge}\label{sec:independent}
+
+Keep the notation of Section~\ref{sec:single} and suppose $q=0$.
+If $r=0$ then $C$ is the unique zero. At $V=X$, dividing $\FF$ by
+all ordinary factors gives
+\[
+ 1+\frac{gY^d}{1+XY^d}\prod_{i\sim C} K_{d_i,h_i}.
+\]
+For fixed $h$ the exponent of $P_{t,h}$ in this product is the
+number of neighbours of type $(t+1,h)$ minus the number of type
+$(t,h)$. Descend from the largest $t$ to recover all neighbour
+types, hence $c_C$ and the types of $I,J$. Proposition~\ref{prop:single-ready}
+applies.
+
+Let $r\ge1$. Every zero is adjacent to $B$. By
+Lemmas~\ref{lem:top} and~\ref{lem:head} we know $b$ and the unordered
+lists $L_j$ of the labels of all positive neighbours other than $B$
+at each zero $j$. These lists have sizes $d_j$, including at $C$,
+where the list also counts the roots of the children in $I_0$.
+
+\subsection{Identifying which row belongs to the zero centre}
+
+At $V=X$ set
+\[
+ R_j=\frac{gY^{d_j}}{1+XY^{d_j}}\prod_{\ell\in L_j}K_{0,\ell},
+ \quad M=\prod_j(1+R_j),\qquad N=\prod_j(1+R_j/Y),
+\]
+\[
+ D_*=\prod_{i\in I_0}\frac{K_{p_i,h_i}}{K_{0,h_i}},\qquad
+ z_B=XY^eZ^b.
+\]
+Here $j$ ranges over all zeros. Dividing by the ordinary factors at
+all vertices gives
+\begin{equation}\label{eq:isolate}
+ \frac{M+z_B N}{1+z_B}
+ +\frac{D_*-1}{1+z_B}
+       \left(M\frac{R_C}{1+R_C}+z_B N\frac{R_C}{Y+R_C}\right).
+\end{equation}
+Indeed conditional on selection of $B$, each incident third state
+loses one $Y$. The only correction to treating all private neighbours
+as terminals is at $C$. Write
+\[
+ R=\prod_j\frac{f_{d_j-1}}{f_{d_j}},\quad
+ Q_k=\frac{aY^k}{f_k},\quad
+ S=\sum_{i\in I_0}(Y^{p_i}-1)Z^{h_i}.
+\]
+Subtract $M$ from~\eqref{eq:isolate}, take $[X]$ and divide by
+$M|_{X=0}$. This gives
+\begin{equation}\label{eq:isolated-first}
+ Y^e Z^b(R-1)+(Y^{-1}-1)Q_d S .
+\end{equation}
+
+\begin{lemma}\label{lem:knowne}
+Knowledge of $e=d_B$ suffices for reconstruction when $q=0,r>0$.
+\end{lemma}
+\begin{proof}
+In~\eqref{eq:isolated-first} remove the first term. The pole at
+$Z=\tau_d$ identifies $d$, since $S(Y,\tau_d)>0$ for $Y>1$
+and $I_0\ne\varnothing$. Thus $S$ and the types in $I_0$ are known,
+and so are the types in $J$. Also $D_*\ne1$ since its linear
+coefficient is $(Y^{-1}-1)S$. If two different positions $i,j$ in
+the known list can represent $C$, subtract~\eqref{eq:isolate} for
+these choices. After removing common factors,
+\[
+ (R_i-R_j)\left\{\prod_{l\ne i,j}(1+R_l)
+        +\frac{z_B}{Y}\prod_{l\ne i,j}(1+R_l/Y)\right\}=0 .
+\]
+The bracket is nonzero at $X=0$. Thus $R_i=R_j$, and the linear
+coefficient of the product of $K_{0,\ell}$ identifies the same
+labels. This recovers $L_C$, hence $c_C$ by removal of the roots
+in $I_0$, and the remaining zero child rows. Apply
+Proposition~\ref{prop:single-ready}.
+\end{proof}
+
+\subsection{The exceptional exchange of two positive components}
+
+The positive forest consists of a star for every child in $I_0$,
+the component containing $B$, and possibly singletons. If $|J|\ge2$,
+the unique diameter-four component identifies $B$ as its only vertex
+with at least two nonleaf neighbours. Its degree and number of leaf
+neighbours are determined by the type extraction of Lemma~\ref{lem:three}
+applied to this component (the same substitution works with a
+nontrivial core). This gives $|J|,p_B$. If $|J|=1,p_B>0$, the unique
+diameter-three component gives the two leaf counts at its middle
+edge by its degrees. Combine these with the leaf counts of the other
+nonsingleton stars. The list of positive $d_i$ on $H$ replaces just
+$p_B$ in this combined list by $p_B+r+1$, identifying $p_B$.
+
+If all nonsingleton components are stars, either $J$ is empty or
+$|J|=1,p_B=0$. In the latter case $e=r+1$. With $J$ empty,
+the number of positive children is known, so the star count detects
+$p_B=0$. Otherwise the star leaf counts change by just
+$p_B\mapsto p_B+r$ to give the positive $d_i$ on $H$. Hence $e$
+is determined within each alternative.
+
+\begin{lemma}\label{lem:exchange}
+The alternatives $J=\varnothing$ and $|J'|=1,p'_{B}=0$ cannot give
+the same invariant.
+\end{lemma}
+\begin{proof}
+Let the unprimed candidate have $J=\varnothing$. By the number of
+nonsingleton components $p_B=0$ too. The unordered side counts from
+Proposition~\ref{prop:rows} now require $|I_0|=r+1$ and $|I'_0|=r$.
+The branching record at $C$ is that of $B'$ in the other tree.
+Thus $d=r+1$ and $p_C=0$. For $r\ge2$ the other branching record
+also gives $d'=r$. For $r=1$ we initially know only $d'\ge1$.
+
+Let the unique child in $J'$ have label $f$. Its size is $r$:
+in the primed forest its star leaf count is one more than its size
+because $B'$ supplies an extra leaf. Comparing the two lists of star
+leaf counts with the two lists of positive $d_i$ forces this increment
+to be $r\mapsto r+1$. The positive types and~\eqref{eq:isolated-first},
+with $e=r,e'=r+1$, now give
+\begin{align}
+ S-S'&=(Y^{r+1}-Y^r)Z^b+(Y^r-1)Z^f,\notag\\
+ Q_d S-Q_{d'}S'&=Y^{r+1}Z^b(1-R).\label{eq:conflict}
+\end{align}
+
+Suppose $d\ne d'$. For fixed $Y>1$, let $k$ be the largest zero
+weight. At $\tau_k$ the pole order of $R$ is the multiplicity of
+$k$, so $k=\max(d,d')$ and its multiplicity is one.
+Here $\dd_Z f_k=Y^k(1-Y)/(Z-1)^2<0$ and every $f_i$, $i<k$, is
+positive. Hence $R$ has negative residue and $Q_k=1-1/f_k$ has
+positive residue. Since $S,S'$ are positive there, the largest
+weight must be $d$. This also gives $d'=r$ when $r=1$.
+Divide the second equation by $a$, let $Z\to Y$, and use the first
+equation. We obtain
+\begin{equation}\label{eq:minimum}
+ S'(Y,Y)+Y^{r+1+b}+(Y+\cdots+Y^r)Y^f
+                  =Y^b\sum_jY^{d_j}.
+\end{equation}
+The highest term on the right is already exhausted by $Y^{r+1+b}$.
+The leading coefficient of $S'(Y,Y)$ is positive, so $f\le b$.
+If $f<b$, rewrite~\eqref{eq:conflict} as
+\[
+ (Q_d-Q_r)S'=Y^{r+1}Z^b(1-R)-Q_d\big((Y^{r+1}-Y^r)Z^b+(Y^r-1)Z^f\big).
+\]
+For fixed sufficiently large $Y>1$ and $Z\to+\infty$ the left side
+is negative, since $Q_i\to(1-Y^{-i})^{-1}$. On the right the limit
+after division by $Z^b$ is positive because the limit of $R$ lies in
+$[0,Y^{-r-1})$ and $(1-Y^{-r-1})^2>1-Y^{-1}$. If $f=b$, the
+same equation bounds the $Z$-degree of $S'$ by $b$. Its lowest
+term at $Z=Y$ is then negative of degree at most $b$, impossible
+in~\eqref{eq:minimum}.
+
+Only $r=1,d=d'=2$ remains. In~\eqref{eq:conflict} the growth at
+$Z=\infty$ rules out $f>b$ and the same strict inequality rules
+out $f<b$. Thus $f=b$ and $R=f_0/f_2$. The other zero has weight
+one, by cancelling $f_1/f_2$ and comparing $f_{j-1}/f_j$ with
+$f_0/f_1$. Write $(s,u)$ for the sole child type at $C'$.
+The unprimed children at $C$ have types $(s,u),(2,b)$, by the
+common type list. The row $L_C=L_{C'}$ has size two, so the
+terminal at $C'$ has label $b$. Denote the label at the other zero
+by $\ell$. Put $T_i=1+XY^iZ^b,H_i=1+XY^iZ^u$.
+Substitution in~\eqref{eq:isolate} and cancellation of common
+factors requires
+\[
+ (1+XY^2)H_s(Y+XZ^\ell)T_0
+       =Y H_{s-1}T_1(1+XY)(1+XZ^\ell).
+\]
+Indeed the size-one zero contributes
+$(1+XY)(1+XZ^\ell)+g(Y+XZ^\ell)$ or the same with $g/Y$.
+At $X=-Y^{-2}$ only the left side vanishes identically.
+\end{proof}
+
+\begin{cor}\label{cor:single0}
+A tree with just one zero centre and no zero edge is determined.
+\end{cor}
+\begin{proof}
+The opening argument covers $r=0$. Otherwise the component tests
+and Lemma~\ref{lem:exchange} give $e$, so use Lemma~\ref{lem:knowne}.
+\end{proof}

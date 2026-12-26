@@ -1,0 +1,186 @@
+\section{One zero centre and its positive neighbour}\label{sec:single}
+
+Suppose $C$ is the only zero centre, and denote the positive centre
+by $B$. This is a comparison within a determined class, by
+Proposition~\ref{prop:forest}, Corollary~\ref{cor:edgeorient},
+Lemma~\ref{lem:incidence} and Corollary~\ref{cor:positive}.
+Use the following notation throughout the one-zero-centre argument.
+\[
+ \begin{array}{c|cc}
+                  & C & B\\ \hline
+ \text{type} &(d,0)&(e,b)\\
+ \text{positive children}& I_0 & J\\
+ \text{number of zero children}& q & r
+ \end{array}
+ \qquad I=I_0\sqcup\{B\}.
+\]
+Thus $d=q+|I_0|+p_C$, $e=r+|J|+p_B$.
+At $V=X$ put $a=(Y-Z)/(Z-1)$ and
+\[
+ f_p=1+aY^p,\quad \tau_p=\frac{Y^{p+1}-1}{Y^p-1}\ (p\ge1),
+\]
+\[
+ P=\prod_{i\text{ zero at }C} f_{p_i},\quad
+ Q=\prod_{i\text{ zero at }C}(1-Y^{p_i}),\quad W_C=aY^d Q .
+\]
+The $\tau_p$ are distinct nonconstant functions of $Y$, as is
+seen from $\tau_p=Y+(Y-1)/(Y^p-1)$. They are the zeros of $f_p$
+as functions of $Z$.
+
+\subsection{Identifying the centre in a type list}
+
+\begin{lemma}\label{lem:markB}
+Suppose $r=0$ and the zero child rows, $c_C$ and the two type
+multisets of $I,J$ are given. Then we can identify the type of
+$B$ inside $I$ and recover the aggregates in $I,J$ separately,
+including $B$ in $I$.
+\end{lemma}
+\begin{proof}
+Here $J$ is nonempty. Write $u,u'$ for two possible types of $B$.
+For each type $s=(t,h)$ write $D_{I,s},D_{J,s}$ for the candidate
+differences of the sums of $\theta_i$ in the two groups, as defined
+before Lemma~\ref{lem:poles}. Condition on $C$ being ordinary or in
+state $*$ at $V=X$. Denote the two total weights after common
+terminal division by $H_0,H_*$. In these alternatives put
+$q_s^{(0)}=q_s,\ q_s^{(*)}=q_{s^-}$. The transverse derivative gives
+\begin{equation}\label{eq:mark}
+ \sum_{\sigma=0,*}H_\sigma\left\{
+ \sum_s D_{I,s}q_s^{(\sigma)}+\sum_s D_{J,s}q_s
+ +\frac{q_u^{(\sigma)}-q_{u'}^{(\sigma)}}X\sum_{i\in J} q_{s_i}
+                         \right\}=0 .
+\end{equation}
+Indeed the last term differentiates the edges $Bi$, $i\in J$.
+Other than those edges and the terminal attachments, every
+differentiated factor is common to both candidates.
+Ordinary vertices interact only at the derivative itself.
+The weights $H_0,H_*$ agree between candidates, since at $V=X$
+the special identity of $B$ inside $I$ has no effect.
+
+Put $M=\max(t_u,t_{u'})$ for the maximum of their first coordinates
+and $R=\max_{i\in J}p_i$. At $X=-1$ we have $H_*=0,H_0\ne0$.
+By the pole argument of Lemma~\ref{lem:poles}, every $D_{I,s}$
+with $t>\max(M,R)$ vanishes identically, eliminating these terms
+before extracting the next information. Define
+\[
+ A=\sum_sY^tZ^hD_{J,s}(0,Z),\quad
+ E=\sum_sY^tZ^hD_{I,s}(0,Z),\quad
+ T_J=\sum_{i\in J} Y^{p_i}Z^{h_i},\qquad v(s)=Y^t Z^h .
+\]
+In~\eqref{eq:mark} take $[X]$. The constant weights of $C$ in the
+two alternatives are $P,W_C$, giving
+\begin{equation}\label{eq:markX}
+ (P+W_C)A+(P+W_C/Y)\{E+(v(u)-v(u'))T_J\}=0 .
+\end{equation}
+Assume $u\ne u'$, so $d>q$. In $Y$, $P+W_C$ has degree exactly
+one larger than $P+W_C/Y$. If $M\ge2$ the product in braces has
+degree $M+R$ before addition of $E$, exceeding both $\max(M,R)$
+and $R+1$. This is impossible.
+
+For $M=1$ we have $|J|=1$, and $A$ is $Y^R$ times a function of $Z$.
+Suppose first $d\ge2$. The polynomial $P+W_C/Y$ has nonzero constant
+and has a nonzero root other than one which is not a root of $P+W_C$.
+Indeed for $q>0$ each $f_p$ has a simple zero at $Y=1$. The order
+of $P+W_C/Y$ there is exactly $q$, since the leading coefficient
+of $P$ there has a pole of order $q$ at $Z=1$ and the other one
+does not. Its degree is $d+\sum p_i>q$, summing over zero children
+at $C$. Any common nonzero root other than one would have to annul
+both $P$ and $aQ$. At $a=0$ we have $P=1$, and at any fixed root of
+unity other than one no $f_p$ vanishes identically in $Z$.
+For $q=0$ the two polynomials are $f_{d-1},f_d$,
+with $f_d-Y f_{d-1}=1-Y$ and a simple common root at one.
+Thus~\eqref{eq:markX} forces $A=0$, and degree $R+1$ is impossible.
+
+The remaining case has $q=0,d=1$. The set $I$ has two members,
+both of first coordinate one if there is an ambiguity. Only the
+noncentre has a terminal. Now $f_1/f_0=Y+1-Z$. If $R>1$ the
+coefficient of $Y^R$ after division by $f_0$ gives $A=0$, again
+impossible. If $R=1$, let $\ell,\ell'$ be the terminal labels at
+the sole child of $B$ in the two trees, and $b,b'$ the proposed
+centre labels. The coefficient of $Y^2$ gives
+$Z^\ell-Z^{\ell'}=Z^{b'}-Z^b$, forcing $\ell=b',\ell'=b$.
+The other terminal labels must then be $b,b'$ respectively, so
+$E=0$. The linear coefficient would give
+$(1-Z)(Z^\ell-Z^{\ell'})=0$. This proves $u=u'$.
+
+The last term in~\eqref{eq:mark} is now zero. First use $X=-1$
+and Lemma~\ref{lem:poles} for the combined aggregates. Then cancel
+$H_*$, nonzero at $X=0$ as a rational function of $Y,Z$, and use
+the shifted assertion of the lemma. This recovers both lists of
+aggregates.
+\end{proof}
+
+\subsection{Separating a centre from others of its type}
+
+\begin{lemma}\label{lem:markrow}
+Under the assumptions of Lemma~\ref{lem:markB}, the individual row
+$c_B$ is determined.
+\end{lemma}
+\begin{proof}
+If $|J|\ge2$, use Proposition~\ref{prop:rows}, removing the row
+of $C$ when present. Suppose $J=\{i\}$. Then $c_i$ is known by
+Lemma~\ref{lem:markB}. Set $X=-1,V=X+\epsilon$ and compare second
+coefficients. For the ordinary states at $C$ first omit the edge
+$Bi$. The factor for a type in $I$, after removing common factors,
+is $\prod_{j\in I:s_j=s}(1+q(T_j(V)-1))$ for a common share $q$
+depending on the state of $C$. Its first coefficient agrees for
+every $q$ by the aggregate. Its second difference is a polynomial
+of degree at most two vanishing at $q=0,1$, since the product of
+the $T_j(V)$ is fixed. Thus the variation of $q$ does not affect
+the comparison, and we can use its value $q_s$ at $\epsilon=0$.
+A component in state $*$ already costs one $\epsilon$, and the
+first-order differences in its conditional products are zero.
+
+When $B$ is selected, reinstating $Bi$ multiplies its selected
+term by $1+\epsilon q_{s_i}/X+O(\epsilon^2)$ with known coefficients.
+In the type $u$ of $B$ the opposite first differences of $B$ and
+its peers leave $(\theta_B-\theta'_B)q_u(1-q_u)$ when the selected
+term is marked. After dividing by the common ordinary weight the
+second comparison therefore has the form
+\begin{equation}\label{eq:marksecond}
+ \sum_s a_s(Z)q_s(1-q_s)
+  +\frac{\theta_B-\theta'_B}{X}q_{s_i}q_u(1-q_u)=0,\qquad X=-1 .
+\end{equation}
+At a pole $Y_0$ of $q_u$ use $Y=Y_0\exp(v)$. The functions
+$q_s(1-q_s)$ are derivatives with respect to $v$ divided by $t_s$,
+so they have at most double poles and no residues. If $q_{s_i}$
+has a pole there, the last product has a triple pole. Otherwise
+its factor $q_{s_i}$ has nonzero derivative there, giving a nonzero
+residue in the product. Either comparison forces
+$\theta_B=\theta'_B$ at $X=-1$, which fixes its labels.
+\end{proof}
+
+\begin{prop}\label{prop:single-ready}
+Suppose the zero child rows are known on each side, $c_C$ is known
+and the types in $I,J$ are known. If $r>0$, assume the type of $B$
+is identified in $I$. These data suffice to reconstruct the tree.
+\end{prop}
+\begin{proof}
+For $r=0$ use Lemmas~\ref{lem:markB} and~\ref{lem:markrow} and remove
+$B$ from its type aggregate. Suppose $r>0$. If $r+|J|\ge2$,
+$c_B$ is known by Proposition~\ref{prop:rows}. Use~\eqref{eq:mark}
+with $B$ omitted from $I$ and the last term zero. Its ordinary
+and third-state weights now include $B$ and its zero children, all
+with fixed data. They do not change the conditional shares of the
+other positive children. The same two applications of
+Lemma~\ref{lem:poles} separate their aggregates. The third-state
+weight at $X=0$ is $W_C\prod_{i\text{ zero at }B}f_{p_i}\ne0$.
+
+If $r=1,J=\varnothing$, include $B$ in $I$. At $X=-1$ the
+third states disappear, so the combined aggregates are known as
+before. For general $X$ the selected share of $B$ differs from
+that of an ordinary child of the same type. In the first $X$
+coefficient of the transverse derivative the extra factor on
+selection is $R=f_{p-1}/f_p$, where $p$ is the single zero child
+size at $B$. The ordinary and third states at $C$ have respective
+weights $P,W_C$ and the second lowers the selected exponent by one.
+After cancelling the common isolate factor $f_p$, the difference is
+\[
+ Y^e Z^b(R-1)(P+W_C/Y)\,
+       \Delta\sum_{\ell\in c_B} Z^\ell=0.
+\]
+Here $R\ne1$, and $P+W_C/Y$ has constant term one in $Y$ if
+$d>1$. For $d=1$ it equals $1+a$ whether $q=0$ or $q=1$.
+This gives $c_B$ and hence the remaining aggregates.
+In every case Proposition~\ref{prop:onefinish} gives the positive
+branches, and Proposition~\ref{prop:edge} gives the tree.
+\end{proof}

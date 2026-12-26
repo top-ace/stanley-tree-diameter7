@@ -1,0 +1,203 @@
+\section{Star coordinates and single-side reconstruction}\label{sec:stars}
+
+\subsection{The weight of a block}
+
+Let $Z_j$ be $U$ for the star of order $j$, including $Z_1=p_1$.
+We use the triangular change of variables
+\[
+ Z_{a+1}=\sum_{i=0}^a\binom ai p_{i+1}p_1^{a-i},\qquad
+ Z_1=u,\quad Z_2=\tau,\quad
+ x_h=Z_{h+2}/Z_{h+1}-u,\quad S_h=\prod_{j=1}^{h-1}(u+x_j).
+\]
+In particular $Z_{h+1}=\tau S_h$ for $h\ge1$.
+We retain $\tau$ as an independent coordinate. The $x_h$ are local
+variables unrelated to the colours in the definition of $\X_T$.
+
+\begin{lemma}\label{lem:block}
+Fix a spanning subforest of $K$. A block with $a$ original leaf
+neighbours in total and $b$ retained core edges contributes
+$(E-u)^b Z_{a+1}$, where $E$ shifts the subscript of the indicated
+$Z$ by one and fixes scalar coefficients. After division by
+$\prod_{h_i>0} Z_{h_i+1}$, a block containing $r>0$ positive vertices
+has $\tau$-degree $1-r$. A pure zero block has degree at most one,
+and a zero singleton gives $u$.
+\end{lemma}
+\begin{proof}
+The block contributes $\sum_i\binom ai u^{a-i}p_{i+b+1}$ by summing
+the incident original leaf edges. Each application of $E-u$ advances
+the $p$ subscript by one in this binomial sum, by Pascal's identity.
+All terms with a positive total label are linear in $\tau$. For
+$a=0$ the unshifted term is scalar. This proves the degree assertions.
+\end{proof}
+
+We call the quotient in Lemma~\ref{lem:block} the normalized polynomial.
+Its denominator is known. A collection of terminal labels $c$ gives
+a linear form $L_c=\sum_{\ell\in c}x_\ell$. More generally the same
+notation applies to a list of positive neighbour labels. For forms
+$L_1,\ldots,L_s$ write $e_i=e_i(L_1,\ldots,L_s)$ with $e_0=1$ and
+$e_i=0$ outside $[0,s]$. Define
+\begin{align}
+ F_h(L)&=\sum_{j=0}^s e_{s-j}\prod_{i=0}^{j-1}(u+x_{h+i})
+                       &&(h\ge1),\label{eq:head}\\
+ G(L)&=\sum_{j=1}^s e_{s-j}S_j &&(s\ge1).\label{eq:sideG}
+\end{align}
+
+\begin{lemma}\label{lem:top}
+At the highest possible $\tau$-degree the following local rules apply.
+\begin{enumerate}
+\item If the zero vertices under consideration are independent and
+share a positive neighbour of label $h$, with all other positive
+neighbours private, their contribution is $F_h$. Here $L_i$ counts
+the private neighbours of the $i$th zero.
+\item If a zero centre must belong to a pure zero block of size at
+least two, formed with some of its $s$ adjacent zero vertices, the
+coefficient of $\tau$ is $G$. The $L_i$ count the positive neighbours
+of these $s$ vertices. Other positive vertices stay separate.
+\end{enumerate}
+The rules multiply when the positive vertices available to the local
+choices are disjoint and no other retained edge can attain that degree.
+\end{lemma}
+\begin{proof}
+No two positives can be joined at this degree. Connecting a zero
+vertex to a private positive neighbour of label $\ell$ gives
+$(E-u)Z_{\ell+1}/Z_{\ell+1}=x_\ell$. If it does not use such a
+neighbour, the two choices of being isolated or joining the central
+block give $u+(E-u)=E$. For a positive head this shifts $Z_{h+1}$
+and we divide by $Z_{h+1}$. For a zero head it shifts $Z_1$, whose
+unshifted term has no $\tau$. This gives both formulas.
+\end{proof}
+
+\subsection{A head with unknown label}
+
+\begin{lemma}[Single positive head, after Feng]\label{lem:head}
+Given $h$, the polynomial $F_h$ recovers the entire multiset of
+linear forms. If $s\ge2$, $h\ge1$ and the forms have nonnegative
+integral coefficients of positive sum, it recovers $h$ as well.
+\end{lemma}
+\begin{proof}
+For a known head, compare descending powers of $u$ and factor
+$\prod_i(v+L_i)$. The following is the weight argument of
+\cite[lemma labelled \texttt{lem:weight}]{Feng}, with centre weight
+$1+h$. At all $x_i=r$ the result is $\prod_i(u+r+k_i r)$, where
+$k_i=L_i(\one)$. Thus we can pair forms by $k_i$.
+
+Suppose two heads satisfy $h<h'$. For $s\ge3$, perturb only
+$x_{h'+s-1}$ from $r$ to $r+v$ and set $u+r=1$. The last head slot
+in the second product is the only perturbed slot. Writing $m_i,m'_i$
+for the multiplicities of this label gives
+\[
+ \prod_i(1+k_i r+m_i v)-\prod_i(1+k_i r+m'_i v)=v.
+\]
+On $r=-1/k_i-(m_i/k_i)v$ the first product vanishes. After cancellation
+of $v$, the second product must give a nonzero constant. Hence
+$m_i\ne m'_i$ and $m'_j/k_j=m_i/k_i$ for every $j\ne i$.
+Three distinct indices give a contradiction.
+
+For $s=2$ put $r=x_h,R=x_{h+1},s_0=x_{h'},S=x_{h'+1}$ and
+$L'_i=L_i+\Gamma_i$. Comparing the coefficient of $u$ and the constant
+in~\eqref{eq:head}, with $\delta_i=\Gamma_i-r+s_0$, gives
+\begin{align*}
+ \delta_1+\delta_2&=-r+R+s_0-S,\\
+ \delta_1L_2+\delta_2L_1+\Gamma_1\Gamma_2&=(r-s_0)(R-s_0).
+\end{align*}
+Linearization at $\one$ in the second equation gives
+$k_2\delta_1+k_1\delta_2=0$ since each $\Gamma_i(\one)=0$.
+If $k_1=k_2$ this contradicts the coefficient of $S$.
+Otherwise set $S=-r+R+s_0$, possible since $S$ has the largest index.
+Then $\delta_1=\delta_2=0$ and $(r-s_0)(r-R)=0$, impossible even
+when $R=s_0$.
+\end{proof}
+
+For $s=1$ only $u+x_h+L_1$ is available. An unknown head cannot be
+recovered from this expression alone.
+
+\subsection{The missing constant and the first moment that changes}
+
+For a multiset $M$ of $s$ sizes $p_i=L_i(\one)$ put
+\[
+ P(v)=\prod_i(v+p_i),\qquad a=P(0),\qquad B(v)=(P(v)-a)/v.
+\]
+At $x_i=1$, $G=B(u+1)$. Knowing $G$ gives exactly the elementary
+functions through $e_{s-1}$ by triangular comparison in $u$.
+For $x_i=1+t z_i$ put $v=u+1$ and $l_i=L_i(z)$. The transformation
+$\LL_t$ on polynomials in $v$ kills the constant monomial and maps
+$v^r$ for $r\ge1$ to $\prod_{i=1}^{r-1}(v+t z_i)$. Thus
+\begin{equation}\label{eq:linmap}
+ G=\LL_t\left(\prod_i(v+p_i+t l_i)\right),\qquad
+ \LL_0(D)=\frac{D(v)-D(0)}v .
+\end{equation}
+With $F_h$ the corresponding map sends $v^r$ to
+$\prod_{i=0}^{r-1}(v+t z_{h+i})$ for $r\ge0$ and is the identity
+at $t=0$.
+
+\begin{lemma}[Single-side columns]\label{lem:columns}
+Suppose the size multisets agree and all grouped sums
+$\sum_{p_i=p}l_i^j$ agree for $j<k$. Write $f_p=\Delta\sum_{p_i=p}l_i^k$
+and $D(v)=\sum_p f_p/(v+p)^k$. Then $PD$ is a polynomial and
+\begin{equation}\label{eq:column}
+ [t^k]\Delta G=\frac{(-1)^{k-1}}k\LL_0(PD).
+\end{equation}
+For $F_h$ with fixed $h$ replace $\LL_0(PD)$ by $PD$.
+For $2\le k<s$ the vanishing of $\LL_0(PD)$ forces every $f_p=0$.
+The same holds for $k=1$ if at least one size repeats.
+In particular, for nonconstant sizes, $G$ and the grouped first
+moments recover all the forms.
+\end{lemma}
+\begin{proof}
+Groups of multiplicity less than $k$ have already been recovered by
+Newton's identities and factorization over $\Q(z)$. In particular
+$PD$ has no poles. Use the formal logarithm
+\begin{equation}\label{eq:logside}
+ \log\frac{\prod_i(v+p_i+t l_i)}{P(v)}
+ =\sum_{j\ge1}\frac{(-1)^{j-1}t^j}{j}
+           \sum_p\frac{\sum_{p_i=p}l_i^j}{(v+p)^j}.
+\end{equation}
+The first change in the untransformed product is
+$(-1)^{k-1}PD/k$ at order $k$. Only $\LL_0$ acts on that change.
+This proves~\eqref{eq:column} without applying $\LL_t$ to a rational
+function with poles.
+
+If $PD$ is constant, a size of multiplicity different from $k$
+makes the constant zero by evaluation at its negative. If all
+multiplicities are $k$, there are at least two sizes and $k\ge2$
+under the stated hypotheses. At the negative of the smallest size
+the derivative of $PD$ receives a contribution only from this size,
+with a strictly positive multiplier. Its coefficient is zero, and
+evaluation again makes the constant zero. Partial fractions now finish
+the argument. For nonconstant sizes the largest multiplicity is less
+than $s$, so induction recovers every group.
+\end{proof}
+
+\begin{lemma}[Two rows and a merger]\label{lem:merge}
+For two rows of fixed degree, knowing the multiset of all roots
+including zeros and the two monic rows with their constants deleted
+recovers the unordered pair of full rows. Also, for any number of
+child rows of fixed size $p\ge2$, it suffices to have the multiset
+of their $N_i$ and separately the multiset of their label vectors
+after merging two specified labels $a<b$.
+\end{lemma}
+\begin{proof}
+Write the full rows $N_i+b_i$. Their product gives $b_1b_2$ and
+$b_1N_2+b_2N_1$. Distinct monic polynomials of the same degree are
+linearly independent in pairs. Equal ones yield $b_1+b_2$ instead.
+
+For the second assertion remove common rows in two candidates and
+pair the remaining ones in two ways, by $N_i$ and by merged vector.
+Every row uses $a$ or $b$, since otherwise the merger partner would
+be identical. The $N_i$ partners have disjoint support by
+Proposition~\ref{prop:rows} and its root observation. Thus every row
+uses exactly one of $a,b$, and both pairings exchange their roles.
+Starting with a row using $a$, alternate a merger edge and an $N_i$
+edge. The reciprocal sum strictly decreases on the first and is
+preserved on the second because $p\ge2$. A finite alternating cycle
+is impossible.
+\end{proof}
+
+\begin{remark}\label{rem:splitdiff}
+If the two monic products $\prod_i(v+L_i)$ differ only in their
+constant terms, their difference is either zero or a product of $s$
+nonzero linear forms up to sign. Substitute $v=-L_1$ from the first
+product. In particular a nonzero difference stays nonzero on
+$x_i=Z^i$. This last assertion need not hold for an arbitrary
+homogeneous polynomial.
+\end{remark}
