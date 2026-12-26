@@ -1,0 +1,747 @@
+module	scope	named	reached	local_imports
+D7.AllCuts	term	3	3	D7.CanonicalPool
+D7.Allocation	term	10	9	D7.CutData
+D7.Anchor	term	10	10	D7.Presentation
+D7.BareComplete	term	2	1	D7.DoubleComplete D7.ZeroPairRecover
+D7.Bisect	term	3	3	D7.JoinMetric
+D7.Bounds	term	5	4	
+D7.BranchLink	term	8	8	D7.PositiveModel
+D7.Bridge	term	20	19	D7.Colourings
+D7.CanonicalPool	term	10	9	D7.Anchor
+D7.CentralEdge	term	7	5	D7.Bridge
+D7.CentralMachine	term	9	9	D7.BranchLink D7.StateRecognize
+D7.CentreSet	term	4	4	D7.Middle
+D7.Colourings	term	6	6	D7.Palette
+D7.CommonTerm	term	5	0	D7.Initial
+D7.Comparison	term	12	11	D7.LiveSides D7.StateTypes
+D7.CoreAsymmetric	term	4	2	D7.CoreDistinct D7.LawFinal D7.RowRecSame
+D7.CoreBare	term	6	6	D7.CoreStreams
+D7.CoreCompare	term	8	8	D7.CoreLit
+D7.CoreCross	term	3	3	D7.CoreEliminate
+D7.CoreDelta	term	11	11	D7.CoreFirst
+D7.CoreDistinct	term	4	2	D7.CoreDouble D7.RowRecMixed D7.ZeroSoloRecover
+D7.CoreDouble	term	3	3	D7.CoreOne
+D7.CoreEliminate	term	5	5	D7.CoreProfile
+D7.CoreFirst	term	10	10	D7.CoreGain
+D7.CoreGain	term	8	8	D7.CoreLeading
+D7.CoreLeading	term	14	14	D7.ScaleOrder
+D7.CoreLit	term	3	3	D7.CoreBare
+D7.CoreOne	term	4	4	D7.CoreCross
+D7.CoreProfile	term	2	2	D7.CoreCompare
+D7.CoreStats	term	11	11	D7.PairRecover
+D7.CoreStream	term	5	5	D7.CoreStats
+D7.CoreStreamLow	term	5	5	D7.CoreStream
+D7.CoreStreams	term	10	9	D7.CoreStreamLow
+D7.CumulantClean	term	7	7	D7.CumulantIsolate
+D7.CumulantDerivative	term	6	6	D7.CumulantClean
+D7.CumulantDetect	term	3	3	D7.CumulantDerivative
+D7.CumulantIndependent	term	4	4	D7.CumulantDetect
+D7.CumulantIsolate	term	6	6	D7.CumulantTrace
+D7.CumulantParts	term	10	10	D7.CumulantRing
+D7.CumulantRing	term	14	14	D7.PositiveIncidence D7.SeriesJoin
+D7.CumulantSymbol	term	13	13	D7.CentralMachine D7.CumulantIndependent
+D7.CumulantTrace	term	7	7	D7.CumulantParts
+D7.CumulantTransfer	term	12	11	D7.CumulantSymbol
+D7.CutData	term	12	12	D7.EdgeSplit
+D7.Cutoff	term	9	9	D7.Realize
+D7.DeckTransfer	term	9	9	D7.SeriesDifference
+D7.DegreeTable	term	8	8	D7.OrientLabels D7.StateDegrees
+D7.Diameter	term	8	8	D7.JoinCounts
+D7.DoubleComplete	term	3	2	D7.CoreAsymmetric D7.RowRecPairEnd
+D7.EdgeSplit	term	8	8	
+D7.EulerLog	term	16	16	D7.DeckTransfer
+D7.Exceptional	supplement	8	0	D7.PoleOrder
+D7.Falling	import	9	0	D7.Translated
+D7.FirstBranch	term	10	9	D7.RowRec D7.StarCharge
+D7.FlatJet	term	8	8	D7.RowRecDifferent D7.Uniform
+D7.FlatRecover	term	6	6	D7.FlatSeparate D7.PureClasses
+D7.FlatSelect	term	6	6	D7.FlatJet
+D7.FlatSeparate	term	4	4	D7.FlatSelect
+D7.FlatShared	term	3	3	D7.PureDifferent
+D7.ForestMatch	term	11	11	D7.ZeroFiber D7.ZeroForest
+D7.ForwardDiff	term	12	12	D7.PositiveDeck
+D7.FreeMoments	supplement	8	0	D7.MomentData
+D7.FullCost	term	8	6	D7.Quadratic
+D7.Gluing	term	8	8	D7.Allocation
+D7.GraphData	term	12	12	D7.Regions
+D7.Grouped	term	7	3	D7.Weighted
+D7.Head	term	5	5	D7.Quadratic
+D7.Hub	term	16	15	D7.Comparison
+D7.Initial	term	9	6	D7.Partitions
+D7.IsolatedRecover	term	6	6	D7.CoreDelta
+D7.Jets	term	8	8	
+D7.JoinCounts	term	11	11	D7.PairScore
+D7.JoinMetric	term	9	9	D7.RootedIso
+D7.Ladder	term	10	10	D7.FirstBranch
+D7.LastRow	supplement	4	0	D7.ReducedRows
+D7.LawEarliest	term	4	4	D7.LawInitial
+D7.LawFinal	term	3	3	D7.LawLink
+D7.LawInitial	term	4	4	D7.LawSeed
+D7.LawInput	term	4	4	D7.LawEarliest
+D7.LawIterate	term	6	6	D7.LawPlain
+D7.LawLadder	term	6	6	D7.LawVectors
+D7.LawLevel	term	4	4	D7.LawResponse
+D7.LawLink	term	2	2	D7.LawInput
+D7.LawPlain	term	4	4	D7.LawUnits
+D7.LawResponse	term	5	5	D7.LawIterate
+D7.LawSeed	term	6	6	D7.LawLadder
+D7.LawUnits	term	5	5	D7.Marked D7.RowRecCommon
+D7.LawVectors	term	9	9	D7.LawLevel
+D7.Levels	import	10	0	D7.Numerators
+D7.LiveSides	term	10	10	D7.ReturnLayers
+D7.LogDegree	supplement	10	0	D7.Exceptional
+D7.MarkExtend	term	7	7	D7.MarkLine
+D7.MarkLine	term	11	11	D7.PairEqual
+D7.MarkResponse	term	10	9	D7.MarkExtend
+D7.Marked	import	5	0	D7.Levels
+D7.MarkedAppend	term	7	7	D7.MarkedQuotient
+D7.MarkedQuotient	term	9	9	D7.ShiftDetect
+D7.MarkedShift	term	7	7	D7.MarkedAppend
+D7.Matching	term	13	13	D7.ForestMatch
+D7.Middle	term	6	6	D7.RootedHeight
+D7.MomentData	supplement	9	0	D7.Multiplicity D7.Rival
+D7.Multiplicity	supplement	3	0	
+D7.Numerators	term	10	1	D7.Positions
+D7.OneComplete	term	6	3	D7.BareComplete D7.RowRecStarPrepared D7.SinglePrepared
+D7.OneRow	supplement	4	0	D7.LogDegree
+D7.OrientLabels	term	3	3	D7.PowerColumns
+D7.Original	supplement	7	0	D7.Realize
+D7.PairCollision	term	5	5	D7.PairEmpty
+D7.PairCommon	term	7	7	D7.PairIdentity
+D7.PairEmpty	term	9	9	D7.PairCommon D7.PoleCross
+D7.PairEqual	term	7	6	D7.PairCollision
+D7.PairIdentity	term	8	8	D7.RecoveredChildren
+D7.PairRecover	term	3	3	D7.PairUnequal
+D7.PairScore	term	12	12	D7.AllCuts
+D7.PairUnequal	term	4	4	D7.MarkResponse
+D7.Palette	term	5	5	D7.PowerSums
+D7.Partitions	import	4	0	
+D7.PeelCount	term	7	7	D7.PeelJoin
+D7.PeelFactor	term	10	10	D7.PeelWeight
+D7.PeelHalves	term	8	8	D7.PeelProbe
+D7.PeelJoin	term	8	8	D7.PeelLeading
+D7.PeelLayers	term	8	8	D7.PeelCount
+D7.PeelLeading	term	14	14	D7.PeelPositive
+D7.PeelLink	term	6	5	D7.Matching D7.PeelSplitPositive
+D7.PeelOrders	term	10	10	D7.PeelHalves
+D7.PeelOrient	term	9	9	D7.PeelOrders
+D7.PeelPositive	term	12	12	D7.PeelFactor
+D7.PeelProbe	term	12	12	D7.PeelSize
+D7.PeelRecover	term	5	5	D7.PeelLayers
+D7.PeelSize	term	9	9	D7.PeelRecover
+D7.PeelSplit	term	9	9	D7.PeelOrient
+D7.PeelSplitPositive	term	11	7	D7.PeelSplit
+D7.PeelWeight	term	12	12	D7.ZeroFiber
+D7.Pencils	term	8	8	D7.Quadratic
+D7.PoleCross	term	5	5	D7.PoleMiddle
+D7.PoleExtra	term	8	8	D7.PoleReduce
+D7.PoleHighest	term	5	5	D7.PolePacket
+D7.PoleLast	term	7	7	D7.PoleHighest
+D7.PoleLeading	term	9	9	D7.PoleLinear
+D7.PoleLinear	term	19	18	D7.PoleLast
+D7.PoleMiddle	term	5	5	D7.PoleExtra
+D7.PoleOrder	supplement	5	0	D7.Quadratic
+D7.PolePacket	term	6	6	D7.PoleShift
+D7.PoleProjection	term	6	5	D7.MarkedShift
+D7.PoleReduce	term	4	4	D7.PoleTwo
+D7.PoleShift	term	8	8	D7.PoleProjection
+D7.PoleTwo	term	4	4	D7.PoleLeading
+D7.Positions	term	12	12	D7.Cutoff
+D7.PositiveDeck	term	12	12	D7.Comparison
+D7.PositiveIncidence	term	10	10	D7.PositiveDeck D7.ZeroSplitData
+D7.PositiveModel	term	14	14	D7.PositiveTypes D7.SeriesOpen
+D7.PositiveTypes	term	8	1	D7.PositiveIncidence D7.RowRecShort
+D7.PowerColumns	term	7	7	D7.RankBudget D7.RowProjection
+D7.PowerSums	term	9	6	D7.Relabel
+D7.Presentation	term	2	2	D7.CentreSet
+D7.PrimitiveRow	term	4	4	D7.RowRecFormal
+D7.ProfileCases	term	5	5	D7.ProfileCounts
+D7.ProfileCounts	term	4	4	D7.Bounds
+D7.PureBranches	term	12	12	D7.DegreeTable D7.WeightedForest D7.ZeroIncRecover
+D7.PureClasses	term	8	6	D7.PureTotals D7.RowRecUnion D7.StarProduct
+D7.PureDifferent	term	5	3	D7.Separated D7.ZeroSplitFirst
+D7.PureExpanded	term	4	1	D7.FlatShared
+D7.PureReduction	term	5	3	D7.RowRecLow D7.ZeroPureShort
+D7.PureTotals	term	11	11	D7.PureBranches
+D7.Quadratic	term	9	9	
+D7.QuietAlign	term	6	6	D7.QuietWidths
+D7.QuietComplete	term	4	4	D7.QuietAlign D7.RowRecAdjacent D7.StateDeepRecover D7.ZeroQuietUpper
+D7.QuietCount	term	4	4	D7.QuietTerminal
+D7.QuietEdges	term	6	6	D7.QuietPole
+D7.QuietOne	term	4	4	D7.QuietRecords
+D7.QuietPole	term	5	5	D7.QuietOne D7.SinglePrepared
+D7.QuietRecords	term	5	5	D7.PowerColumns D7.StateSizeRead
+D7.QuietTerminal	term	6	6	D7.QuietEdges
+D7.QuietWidths	term	2	2	D7.QuietCount
+D7.RankBudget	term	5	5	D7.FullCost
+D7.ReadMoment	supplement	5	0	D7.TopForms
+D7.Realize	term	9	4	D7.Falling
+D7.Reconstruction	term	3	2	D7.OneComplete D7.StatePositiveRecover
+D7.RecoveredChildren	term	8	3	D7.IsolatedRecover
+D7.ReducedRows	supplement	8	0	D7.OneRow
+D7.Regions	term	16	16	D7.Gluing
+D7.Relabel	term	6	6	D7.GraphData
+D7.ReturnLayers	term	12	11	D7.TypeFormula
+D7.Reversed	term	9	9	D7.Quadratic
+D7.Rival	supplement	7	0	D7.LastRow
+D7.RootedHeight	term	5	5	D7.Bisect
+D7.RootedIso	term	7	7	D7.CentralEdge
+D7.RowLimits	supplement	4	0	D7.FreeMoments
+D7.RowProjection	term	10	10	D7.PrimitiveRow
+D7.RowRec	term	19	18	D7.Head
+D7.RowRecAdjacent	term	4	4	D7.RowRecAdjacentSum
+D7.RowRecAdjacentPure	term	5	5	D7.QuietOne
+D7.RowRecAdjacentSum	term	8	8	D7.RowRecAdjacentPure
+D7.RowRecAllocated	term	4	4	D7.RowRecEdgeCut
+D7.RowRecAssign	term	6	6	D7.RowRecBook
+D7.RowRecBook	term	10	10	D7.RowRecScale
+D7.RowRecBoundary	term	3	3	D7.RowRecNatural
+D7.RowRecBudget	term	7	7	D7.RowRecSpace
+D7.RowRecCancel	term	6	6	D7.RowRecObserve
+D7.RowRecChoose	term	7	7	D7.RowRecLex
+D7.RowRecColumn	term	9	8	D7.RowRecGroups
+D7.RowRecCommon	term	0	0	D7.CoreCompare D7.Weighted
+D7.RowRecCosts	term	6	6	D7.RowRecIsolated
+D7.RowRecCount	term	10	10	D7.Bounds D7.RankBudget D7.RowRecInfinity
+D7.RowRecCross	term	9	9	D7.RowRecObstruction
+D7.RowRecCrossJet	term	5	5	D7.RowRecSlope
+D7.RowRecCutPower	term	6	6	D7.RowRecTriPencil
+D7.RowRecDegree	term	7	6	D7.RowRecProducts
+D7.RowRecDet	term	8	8	D7.RowRecGraded
+D7.RowRecDifferent	term	5	5	D7.RowRecUnion
+D7.RowRecDistinct	term	18	17	D7.RowRecDifferent
+D7.RowRecDivisor	term	8	8	D7.RowRecTopMatrix
+D7.RowRecDouble	term	9	9	D7.RowRecNormal
+D7.RowRecEdgeCard	term	6	6	D7.RowRecNeighbors
+D7.RowRecEdgeCut	term	5	5	D7.RowRecScoreShift
+D7.RowRecEdgeMiddle	term	5	5	D7.RowRecEdgeCard
+D7.RowRecEqual	term	7	7	D7.RowRecPairReverse D7.RowRecTriple
+D7.RowRecEuler	term	7	7	D7.RowRecSmall
+D7.RowRecFeasible	term	9	9	D7.RowRecNarrow
+D7.RowRecFew	term	7	7	D7.RowRecLevels
+D7.RowRecFlat	term	6	5	D7.RowRecReflect
+D7.RowRecFlow	term	9	9	D7.RowRecFeasible
+D7.RowRecFormal	term	8	7	D7.RowRecFormula D7.RowRecHead D7.RowRecMerge D7.RowRecRecover
+D7.RowRecFormula	term	11	11	D7.RowRecPerturb
+D7.RowRecFour	term	5	5	D7.RowRecFourCuts
+D7.RowRecFourBase	term	5	5	D7.RowRecHigh
+D7.RowRecFourCuts	term	7	7	D7.RowRecFourMatch
+D7.RowRecFourMatch	term	15	15	D7.RowRecFourBase
+D7.RowRecFourth	term	4	4	D7.RowRecNormalize
+D7.RowRecFrame	term	10	10	D7.RowRecOpen
+D7.RowRecFront	term	9	9	D7.LawIterate D7.RowRecSame
+D7.RowRecFrontRec	term	5	5	D7.RowRecFront
+D7.RowRecGraded	term	4	4	D7.RowRecCommon D7.RowRecMixed
+D7.RowRecGroups	term	16	16	D7.RowRecJet
+D7.RowRecHalf	term	4	4	D7.RowRecPencil
+D7.RowRecHead	term	8	8	D7.RowRecPerturb
+D7.RowRecHigh	term	3	2	D7.RowRecCosts
+D7.RowRecHits	term	9	9	D7.RowRecPolar
+D7.RowRecInfinity	term	9	9	D7.RowRecCross
+D7.RowRecInitial	term	5	5	D7.RowRecFour
+D7.RowRecInteraction	term	10	10	D7.RowRecDouble
+D7.RowRecInverse	term	4	4	D7.RowRecBudget
+D7.RowRecIsolated	term	8	8	D7.RowRecPrefix
+D7.RowRecJet	term	12	11	D7.RowRecNewton D7.RowRecPerturb
+D7.RowRecLaurent	term	11	11	D7.RowRecChoose
+D7.RowRecLevels	term	7	7	D7.RowRecHits
+D7.RowRecLex	term	11	11	D7.RowRecWords
+D7.RowRecLow	term	4	4	D7.RowRecUniformFour
+D7.RowRecMachine	term	15	15	D7.CentralMachine D7.FlatShared D7.RowRecLow
+D7.RowRecMasks	term	15	14	D7.RowRecTensor
+D7.RowRecMatrix	term	6	6	D7.RowRecMasks
+D7.RowRecMerge	term	9	9	D7.RowRecPair
+D7.RowRecMinimal	term	8	8	D7.RowRecInverse
+D7.RowRecMixed	term	6	6	D7.RowRecAllocated
+D7.RowRecNarrow	term	12	12	D7.ProfileCases D7.RowRecSecond
+D7.RowRecNatural	term	9	9	D7.RowRecWhole
+D7.RowRecNeighbors	term	13	13	D7.RowRecThreeRows
+D7.RowRecNewton	term	12	12	D7.RowRec
+D7.RowRecNoChange	term	4	4	D7.RowRecUnmarked
+D7.RowRecNormal	term	10	9	D7.RowRecDegree
+D7.RowRecNormalize	term	14	14	D7.RowRecAssign D7.Sextic
+D7.RowRecObserve	term	8	8	D7.RowRecSurface
+D7.RowRecObstruction	term	4	4	D7.RowRecInteraction
+D7.RowRecOpen	term	14	14	D7.RowRecMachine
+D7.RowRecOrder	term	13	13	D7.RowRecColumn
+D7.RowRecOrient	term	5	5	D7.CoreDelta D7.RowRecPure D7.ZeroEdgeInputs
+D7.RowRecPair	term	14	14	D7.RowRec
+D7.RowRecPairChange	term	5	5	D7.RowRecPairPeak
+D7.RowRecPairEnd	term	4	4	D7.RowRecPairChange
+D7.RowRecPairKernel	term	7	7	D7.RowRecFrontRec
+D7.RowRecPairNon	term	4	4	D7.RowRecRank
+D7.RowRecPairPeak	term	7	7	D7.RowRecPairZero
+D7.RowRecPairReverse	term	6	6	D7.RowRecPairShape
+D7.RowRecPairShape	term	3	3	D7.RowRecShape D7.TwoSizes
+D7.RowRecPairZero	term	9	9	D7.RowRecPairNon
+D7.RowRecPencil	term	9	9	D7.RowRecEuler
+D7.RowRecPerturb	term	11	11	D7.RowRec
+D7.RowRecPoint	term	15	15	D7.RowRecOrient
+D7.RowRecPolar	term	12	12	D7.RowRecRolle
+D7.RowRecPowers	term	8	8	D7.RowRecFew
+D7.RowRecPrefix	term	12	12	D7.RowRecShort
+D7.RowRecProducts	term	21	20	D7.RowRecFormal
+D7.RowRecProfiles	term	5	5	D7.RowRecSpare
+D7.RowRecPure	term	6	5	D7.PureReduction D7.RowRecFlat
+D7.RowRecQuad	term	5	5	D7.RowRecFourth
+D7.RowRecRank	term	7	7	D7.RowRecPairKernel
+D7.RowRecRecover	term	14	14	D7.RowRecOrder
+D7.RowRecReflect	term	6	6	D7.RowRecTopBalance
+D7.RowRecResidual	term	10	10	D7.RowRecDistinct
+D7.RowRecResidue	term	5	5	D7.RowRecCount
+D7.RowRecResidueEdge	term	9	9	D7.RowRecBoundary
+D7.RowRecRolle	term	6	6	D7.Jets D7.RowRecSpan
+D7.RowRecSame	term	3	2	D7.CoreOne D7.RowRecNoChange
+D7.RowRecScale	term	10	10	D7.RowRecUniform
+D7.RowRecScoreShift	term	7	7	D7.RowRecSelected
+D7.RowRecSecond	term	3	3	D7.RowRecTriLimits
+D7.RowRecSelected	term	7	6	D7.RowRecCrossJet
+D7.RowRecShape	term	7	7	D7.RowRecProfiles
+D7.RowRecShift	term	5	5	D7.RowRecSwing
+D7.RowRecShort	term	10	10	D7.RowRecTests
+D7.RowRecSlope	term	7	7	D7.RowRecTrans
+D7.RowRecSmall	term	3	3	D7.RowRecInitial
+D7.RowRecSpace	term	10	10	D7.RowRecResidual
+D7.RowRecSpan	term	6	2	D7.RowRecMinimal
+D7.RowRecSpare	term	6	6	D7.RowRecResidue
+D7.RowRecStarBase	term	8	8	D7.RowRecStarJet
+D7.RowRecStarBounds	term	5	5	D7.RowRecStarPole
+D7.RowRecStarCap	term	8	8	D7.RowRecStarInfinity
+D7.RowRecStarCharge	term	5	5	D7.RowRecStarHead
+D7.RowRecStarCompare	term	6	6	D7.RowRecStarBase
+D7.RowRecStarCorner	term	12	12	D7.RowRecStarLabel
+D7.RowRecStarCurve	term	15	15	D7.RowRecStarCompare
+D7.RowRecStarDivide	term	3	3	D7.RowRecStarTriple
+D7.RowRecStarEnds	term	8	8	D7.RowRecStarBounds
+D7.RowRecStarEquation	term	8	8	D7.RowRecStarCorner
+D7.RowRecStarFacts	term	7	7	D7.PeelLink D7.RowRecPairEnd D7.SingleData
+D7.RowRecStarFar	term	3	3	D7.RowRecStarDivide D7.ZeroSquareTotal D7.ZeroStarData
+D7.RowRecStarGroups	term	4	4	D7.RowRecStarLimit
+D7.RowRecStarHead	term	8	8	D7.RowRecStarEnds
+D7.RowRecStarInfinity	term	11	9	D7.RowRecStarReflect
+D7.RowRecStarInvert	term	7	7	D7.RowRecStarTotal
+D7.RowRecStarIsolate	term	6	6	D7.RowRecStarResidue
+D7.RowRecStarJet	term	8	8	D7.RowRecStarOrient
+D7.RowRecStarLabel	term	8	8	D7.RowRecStarValue
+D7.RowRecStarLimit	term	7	7	D7.RowRecStarInvert
+D7.RowRecStarMass	term	10	10	D7.RowRecStarCurve
+D7.RowRecStarMoments	term	6	6	D7.RowRecStarOuter
+D7.RowRecStarNewton	term	6	6	D7.RowRecStarWord
+D7.RowRecStarNext	term	5	5	D7.RowRecStarPlacement
+D7.RowRecStarOne	term	10	9	D7.RowRecStarGroups
+D7.RowRecStarOneAt	term	6	6	D7.RowRecStarOneCross
+D7.RowRecStarOneCore	term	4	4	D7.RowRecStarOneRoot
+D7.RowRecStarOneCross	term	3	3	D7.RowRecStarOneCore
+D7.RowRecStarOneRay	term	6	6	D7.RowRecStarOneZero
+D7.RowRecStarOneRoot	term	8	8	D7.RowRecStarOne
+D7.RowRecStarOneSolved	term	5	5	D7.RowRecStarOneRay
+D7.RowRecStarOneZero	term	5	5	D7.RowRecStarOneAt
+D7.RowRecStarOrient	term	9	9	D7.RowRecStarFacts
+D7.RowRecStarOuter	term	9	9	D7.RowRecStarProject
+D7.RowRecStarPath	term	10	10	D7.RowRecStarMass
+D7.RowRecStarPlacement	term	8	8	D7.RowRecStarUpper
+D7.RowRecStarPole	term	10	10	D7.RowRecStarEquation
+D7.RowRecStarPrepared	term	1	1	D7.ZeroStarRows
+D7.RowRecStarProject	term	5	5	D7.RowRecStarNewton
+D7.RowRecStarReflect	term	6	6	D7.RowRecStarIsolate
+D7.RowRecStarResidue	term	12	12	D7.RowRecStarSite
+D7.RowRecStarSite	term	7	7	D7.RowRecStarCharge
+D7.RowRecStarTotal	term	6	6	D7.RowRecStarNext
+D7.RowRecStarTriple	term	5	5	D7.RowRecStarOneSolved
+D7.RowRecStarUpper	term	5	5	D7.RowRecStarCap
+D7.RowRecStarValue	term	12	12	D7.RowRecStarPath
+D7.RowRecStarWord	term	6	6	D7.RowRecStarFar D7.ZeroStarIsolates
+D7.RowRecSurface	term	4	4	D7.RowRecTranslate
+D7.RowRecSwing	term	6	6	D7.RowRecMatrix
+D7.RowRecTensor	term	10	8	D7.RowRecResidueEdge
+D7.RowRecTests	term	10	10	D7.RowRecPowers
+D7.RowRecThreeCase	term	1	1	D7.RowRecQuad
+D7.RowRecThreeRows	term	7	7	D7.RowRecCutPower
+D7.RowRecTopBalance	term	7	7	D7.RowRecTopRead
+D7.RowRecTopMatrix	term	11	11	D7.RowRecShift
+D7.RowRecTopRead	term	7	7	D7.RowRecLaurent
+D7.RowRecTrans	term	6	6	D7.RowRecPoint
+D7.RowRecTranslate	term	6	6	D7.RowRecDet
+D7.RowRecTriData	term	7	7	D7.RowRecHalf
+D7.RowRecTriLimits	term	4	4	D7.RowRecTriRank
+D7.RowRecTriPencil	term	12	12	D7.RowRecTriData
+D7.RowRecTriRank	term	5	5	D7.RowRecEdgeMiddle
+D7.RowRecTriple	term	7	7	D7.RowRecShape D7.ThreeSizes
+D7.RowRecUniform	term	8	8	D7.RowRecFlow D7.Uniform
+D7.RowRecUniformFour	term	6	6	D7.RowRecThreeCase
+D7.RowRecUnion	term	5	5	D7.RowRecEqual
+D7.RowRecUnmarked	term	5	5	D7.RowRecCancel
+D7.RowRecWhole	term	5	5	D7.RowRecFrame
+D7.RowRecWords	term	6	6	D7.RowRecDivisor
+D7.ScaleOrder	term	14	12	D7.MarkedShift D7.RowRecOpen
+D7.Selection	import	7	0	D7.Slots
+D7.SelectionWeight	supplement	5	0	D7.Original
+D7.Separated	term	6	5	D7.FlatRecover D7.RowRecHigh
+D7.SeriesChain	term	13	13	D7.SeriesJoin D7.StarProduct
+D7.SeriesDifference	term	9	8	D7.ForwardDiff
+D7.SeriesJoin	term	5	5	D7.SeriesTransfer
+D7.SeriesOpen	term	11	11	D7.SeriesChain
+D7.SeriesOps	term	12	12	D7.ShiftSupport
+D7.SeriesTransfer	term	11	11	D7.EulerLog
+D7.Sextic	term	7	7	D7.Pencils
+D7.ShiftDetect	term	6	6	D7.CumulantTransfer
+D7.ShiftSupport	import	5	0	D7.CommonTerm D7.Selection
+D7.Simultaneous	supplement	8	0	D7.RowLimits
+D7.SingleAt	term	7	7	D7.SingleFactor
+D7.SingleAttach	term	8	8	D7.SingleAt D7.ZeroSoloLayout
+D7.SingleAttached	term	7	7	D7.SingleIsolateWeight
+D7.SingleBand	term	9	9	D7.SinglePlaced
+D7.SingleBinary	term	5	5	D7.SingleBundle
+D7.SingleBound	term	6	6	D7.SingleCost
+D7.SingleBundle	term	5	5	D7.SingleDiagonal
+D7.SingleCost	term	8	8	D7.SingleHigh
+D7.SingleData	term	2	2	D7.CoreOne D7.ZeroEdgeInputs
+D7.SingleDiagonal	term	7	7	D7.SingleLinked
+D7.SingleDivision	term	6	6	D7.SingleUnmarked
+D7.SingleEndpoints	term	5	5	D7.SingleLinear
+D7.SingleEntry	term	4	4	D7.SingleMoment
+D7.SingleExchange	term	5	5	D7.SingleHeight
+D7.SingleFactor	term	6	6	D7.SingleBand
+D7.SingleHeight	term	5	5	D7.SingleBound
+D7.SingleHigh	term	2	2	D7.SingleRegular
+D7.SingleIdentify	term	4	4	D7.SinglePath
+D7.SingleIsolate	term	5	5	D7.SingleAttach
+D7.SingleIsolateWeight	term	4	4	D7.SingleWeight
+D7.SingleJet	term	6	6	D7.SingleTransit
+D7.SingleLayout	term	12	12	D7.RowRecAllocated D7.SingleData
+D7.SingleLimit	term	5	5	D7.SingleDivision
+D7.SingleLinear	term	7	7	D7.SingleMonomial
+D7.SingleLinked	term	12	12	D7.SingleEntry
+D7.SingleLocal	term	7	7	D7.SingleScale
+D7.SingleMoment	term	6	6	D7.SingleShift
+D7.SingleMonomial	term	7	7	D7.SingleExchange
+D7.SinglePath	term	5	5	D7.SingleEndpoints
+D7.SinglePlaced	term	5	5	D7.SingleJet
+D7.SinglePolynomial	term	6	5	D7.SingleLimit
+D7.SinglePrepared	term	6	6	D7.SingleResidue D7.ZeroPrivatePrepared
+D7.SingleRatio	term	7	7	D7.SingleSignal
+D7.SingleRegular	term	10	10	D7.SinglePolynomial
+D7.SingleResidue	term	3	3	D7.SingleLocal
+D7.SingleScale	term	6	6	D7.SingleVariance
+D7.SingleShift	term	6	6	D7.SingleIdentify
+D7.SingleSignal	term	4	4	D7.SingleBinary
+D7.SingleTransit	term	6	6	D7.SingleLayout
+D7.SingleUnmarked	term	6	6	D7.SingleAttached
+D7.SingleVariance	term	6	6	D7.SingleRatio
+D7.SingleWeight	term	8	8	D7.SingleIsolate
+D7.Slots	import	3	0	D7.Partitions
+D7.StarBranch	term	11	11	D7.StarScale
+D7.StarCharge	term	10	10	D7.StarBranch
+D7.StarProduct	term	12	10	D7.Ladder D7.WeightedForest
+D7.StarScale	term	13	13	D7.Hub
+D7.StateActive	term	5	4	D7.StateOne
+D7.StateAffected	term	5	5	D7.StateSample
+D7.StateAlternative	term	6	6	D7.PeelLink D7.StateRival
+D7.StateAlternativeData	term	13	13	D7.StateAlternative
+D7.StateArcActive	term	9	9	D7.StateArcMissing
+D7.StateArcChild	term	6	6	D7.StateArcTerminal
+D7.StateArcConstant	term	9	9	D7.StateArcSeparate
+D7.StateArcCross	term	13	12	D7.StateArcExchange
+D7.StateArcDouble	term	5	5	D7.StateArcShift
+D7.StateArcExchange	term	9	8	D7.StateArcSides
+D7.StateArcFilled	term	11	11	D7.StateArcGeneric
+D7.StateArcFresh	term	17	16	D7.StateArcPair
+D7.StateArcGeneric	term	10	10	D7.StateArcJoin
+D7.StateArcInitial	term	16	16	D7.StateOpposite
+D7.StateArcJoin	term	6	6	D7.StateArcSide
+D7.StateArcLines	term	10	10	D7.StateArcOpen
+D7.StateArcMissing	term	5	5	D7.StateArcConstant
+D7.StateArcOpen	term	8	8	D7.StateArcFilled
+D7.StateArcPair	term	7	7	D7.StateArcDouble
+D7.StateArcSeparate	term	7	7	D7.StateArcFresh
+D7.StateArcShift	term	7	7	D7.StateArcCross
+D7.StateArcSide	term	6	6	D7.StateArcChild
+D7.StateArcSides	term	15	14	D7.StateArcWitness
+D7.StateArcTerminal	term	12	12	D7.StateArcInitial
+D7.StateArcWitness	term	13	9	D7.StateArcLines
+D7.StateBalance	term	4	4	D7.StateDrift
+D7.StateBareDelay	term	4	4	D7.StateBareOffset
+D7.StateBareOffset	term	7	7	D7.StateBareShift
+D7.StateBareRead	term	10	10	D7.StateBareDelay
+D7.StateBareShift	term	6	6	D7.StateDiscRead
+D7.StateBinPrime	term	6	6	D7.StateBinomial
+D7.StateBinary	term	7	7	D7.StateRows
+D7.StateBinomial	term	8	8	D7.StatePacket
+D7.StateBlend	import	5	0	D7.StateMixed
+D7.StateBlendRead	term	9	2	D7.StateBlend
+D7.StateBothActive	term	11	11	D7.StateTraceWeight
+D7.StateBranch	term	7	7	D7.StateMonic
+D7.StateBranching	term	4	4	D7.StateBranch
+D7.StateCancel	term	6	6	D7.StateProjection
+D7.StateChild	term	5	5	D7.StateTerminal
+D7.StateCore	term	10	10	D7.StateLabels D7.StateWeights
+D7.StateCoupled	import	7	0	D7.StateHeads
+D7.StateCrest	term	7	7	D7.StatePackets
+D7.StateCrestProduct	term	7	7	D7.StateMass
+D7.StateDarkRows	term	5	5	D7.StateCrestProduct
+D7.StateDarkSlope	term	6	6	D7.StateRegular
+D7.StateDecode	term	8	8	D7.StateCancel
+D7.StateDeepLayer	term	4	4	D7.StateSizeTie
+D7.StateDeepMarker	term	8	8	D7.StateDeepPairs
+D7.StateDeepPairs	term	6	6	D7.StateDeepLayer
+D7.StateDeepRecover	term	6	5	D7.StateDeepMarker
+D7.StateDeform	term	7	7	D7.StatePositive
+D7.StateDegrees	term	6	6	D7.StateDual
+D7.StateDifferences	term	6	6	D7.StateDirection
+D7.StateDirection	term	8	8	D7.RowRecPair
+D7.StateDiscPrime	term	10	10	D7.StateSingularLock
+D7.StateDiscRead	term	6	6	D7.StateDiscPrime
+D7.StateDrift	term	6	6	D7.StateTangent
+D7.StateDual	term	10	10	D7.StateEdgeData
+D7.StateEdgeData	term	8	8	D7.StateLabels D7.StatePairExtract
+D7.StateEncoded	term	5	5	D7.StateSingle
+D7.StateEqualProportions	term	7	7	D7.StateProportions
+D7.StateExponent	term	5	5	D7.StatePoint
+D7.StateFlip	term	8	8	D7.StateIrreducible
+D7.StateFormula	import	8	0	D7.StateCancel
+D7.StateFree	term	8	8	D7.StateTypedEdges
+D7.StateGap	term	5	5	D7.StateLaw
+D7.StateGrid	term	9	8	D7.StateMixRead
+D7.StateHeadPole	term	8	8	D7.StateUnmixed
+D7.StateHeads	term	7	2	D7.StateAffected
+D7.StateHensel	term	8	8	D7.StateLists
+D7.StateHigh	term	4	4	D7.StateFlip
+D7.StateIdentify	term	7	7	D7.StateHeadPole
+D7.StateIrreducible	term	8	8	D7.StateCrest
+D7.StateJet	term	15	14	D7.StateObstruction D7.StateVanishing
+D7.StateLabels	term	6	6	D7.Allocation
+D7.StateLaw	term	6	6	D7.StateBalance
+D7.StateLists	term	5	5	D7.StatePadding
+D7.StateLocal	term	6	6	D7.StateJet
+D7.StateMap	term	6	6	D7.StateCore
+D7.StateMarks	term	6	6	D7.StateSwitch
+D7.StateMass	term	8	8	D7.StateHigh
+D7.StateMixRead	term	3	3	D7.StateResponseRead
+D7.StateMixed	import	7	0	D7.StateCoupled
+D7.StateMonic	term	8	8	D7.StateDifferences D7.StateRowLeading
+D7.StateObstruction	term	8	1	D7.Comparison D7.StateDegrees
+D7.StateOne	term	7	7	D7.StateSupply
+D7.StateOpposite	term	3	2	D7.StateIdentify
+D7.StateOrdinary	term	7	6	D7.StateLocal D7.WeightedForest
+D7.StatePacket	term	9	9	D7.StateRecognize
+D7.StatePackets	term	6	6	D7.StateBinPrime
+D7.StatePadding	term	8	8	D7.StateFree
+D7.StatePairExtract	term	4	4	D7.StatePairProbe
+D7.StatePairProbe	term	8	8	D7.StateWeights
+D7.StatePeak	term	8	8	D7.StateBareRead
+D7.StatePoint	term	5	5	D7.StateSign
+D7.StatePositive	term	8	8	D7.StateChild D7.StateFormula
+D7.StatePositiveRecover	term	4	4	D7.QuietComplete D7.StateSolo
+D7.StateProjection	term	6	6	D7.StateMap
+D7.StateProportions	term	6	6	D7.PrimitiveRow D7.StateRegularRecover
+D7.StateRecognize	term	6	6	D7.StateSqueeze D7.ZeroIncRecover
+D7.StateRegular	term	11	11	D7.StateDeform
+D7.StateRegularRecover	term	8	8	D7.StateBothActive
+D7.StateResponse	term	11	11	D7.StateSeeds
+D7.StateResponseRead	term	8	8	D7.StateMarks
+D7.StateRival	term	6	6	D7.StateStarInput
+D7.StateRivalLeading	term	11	11	D7.StateThird
+D7.StateRoof	term	4	4	D7.StatePeak
+D7.StateRowLeading	term	6	6	D7.StateTerminal
+D7.StateRows	term	8	8	D7.Comparison
+D7.StateSample	term	5	5	D7.StateUnmarked
+D7.StateSeeds	term	8	7	D7.StateHensel
+D7.StateSign	term	6	6	D7.StateDarkRows
+D7.StateSingle	term	9	7	D7.StarProduct D7.StateBlendRead
+D7.StateSingular	term	13	12	D7.StateSpan
+D7.StateSingularEqual	term	9	8	D7.StateSingular
+D7.StateSingularLock	term	7	7	D7.StateSingularProbe
+D7.StateSingularProbe	term	9	9	D7.StateSingularEqual
+D7.StateSizeBase	term	12	12	D7.StateRoof
+D7.StateSizeDelay	term	7	7	D7.StateSizeThreshold
+D7.StateSizeJoin	term	7	6	D7.StateSizeBase
+D7.StateSizeLayer	term	8	8	D7.StateSizeJoin
+D7.StateSizeRead	term	11	11	D7.StateSizeSample
+D7.StateSizeSample	term	13	13	D7.StateSizeLayer
+D7.StateSizeThreshold	term	11	11	D7.StateSizeRead
+D7.StateSizeTie	term	8	8	D7.StateSizeDelay
+D7.StateSolo	term	9	9	D7.StateTailMerge
+D7.StateSpan	term	8	8	D7.StateEqualProportions
+D7.StateSqueeze	term	7	7	D7.StateRivalLeading
+D7.StateStarInput	term	5	5	D7.StateOrdinary
+D7.StateSupply	term	12	12	D7.StateGrid
+D7.StateSwitch	term	7	7	D7.StateTwist
+D7.StateTail	term	8	8	D7.QuietOne D7.StateDeepRecover
+D7.StateTailMerge	term	6	6	D7.StateTail
+D7.StateTangent	term	8	8	D7.StateVariation
+D7.StateTerminal	term	9	9	D7.StateBinary
+D7.StateThird	term	6	6	D7.StateGap
+D7.StateTraceBranches	term	8	7	D7.StateTraceShade
+D7.StateTraceCore	term	8	8	D7.StateArcActive
+D7.StateTraceLimit	term	14	14	D7.StateTraceTree
+D7.StateTraceScore	term	14	14	D7.StateTraceCore
+D7.StateTraceShade	term	12	9	D7.StateTraceShare
+D7.StateTraceShare	term	17	17	D7.StateTraceScore
+D7.StateTraceTree	term	11	11	D7.StateTraceBranches
+D7.StateTraceWeight	term	11	10	D7.StateTraceLimit
+D7.StateTransverse	term	6	6	D7.StateEncoded
+D7.StateTwist	term	11	10	D7.StateResponse
+D7.StateTypedEdges	term	12	12	D7.StateTypedJet
+D7.StateTypedJet	term	6	6	D7.StateTransverse
+D7.StateTypes	term	2	2	D7.StateDecode
+D7.StateUnmarked	term	7	7	D7.StateExponent
+D7.StateUnmixed	term	11	11	D7.StateActive
+D7.StateVanishing	term	10	7	D7.StateDarkSlope
+D7.StateVariation	term	5	5	D7.StateAlternativeData
+D7.StateWeights	term	8	8	D7.GraphData
+D7.ThreeSizes	term	10	10	D7.Quadratic
+D7.TopForms	supplement	3	0	D7.Transverse
+D7.Translated	term	7	5	D7.Grouped
+D7.Transverse	supplement	9	0	D7.Simultaneous
+D7.Trunk	term	16	16	D7.Diameter D7.StateLabels
+D7.TwoRadii	term	5	5	
+D7.TwoSizes	term	6	6	D7.Reversed
+D7.TypeFormula	term	12	12	D7.Trunk
+D7.Uniform	term	4	4	D7.TwoRadii
+D7.Weighted	term	5	4	D7.SeriesOps
+D7.WeightedForest	term	17	16	D7.Matching D7.StateBranching
+D7.ZeroBareColumns	term	14	14	D7.ZeroBareStar
+D7.ZeroBareEquation	term	8	8	D7.ZeroBareLift
+D7.ZeroBareFinish	term	4	2	D7.RecoveredChildren D7.ZeroBareInputs
+D7.ZeroBareInputs	term	6	5	D7.ZeroBareEquation
+D7.ZeroBareLift	term	13	13	D7.ZeroBareObstruction
+D7.ZeroBareMass	term	10	10	D7.ZeroSoloRecover
+D7.ZeroBareObstruction	term	7	7	D7.ZeroBareColumns
+D7.ZeroBareSolo	term	10	10	D7.ZeroBareFinish
+D7.ZeroBareSoloJet	term	5	5	D7.ZeroBareSolo
+D7.ZeroBareSoloRecover	term	9	9	D7.ZeroBareSoloSwitch
+D7.ZeroBareSoloSlope	term	10	10	D7.ZeroBareSoloTest
+D7.ZeroBareSoloSwitch	term	9	9	D7.ZeroBareSoloSlope
+D7.ZeroBareSoloTest	term	5	5	D7.ZeroBareSoloJet
+D7.ZeroBareStar	term	11	11	D7.ZeroBareMass
+D7.ZeroBareStarGraph	term	4	3	D7.ZeroBareSoloRecover
+D7.ZeroBasic	term	26	26	D7.EdgeSplit D7.Quadratic
+D7.ZeroEdgeInputs	term	12	9	D7.ZeroEdgeRecover
+D7.ZeroEdgeJet	term	10	10	D7.ZeroFlipInputs
+D7.ZeroEdgeJoin	term	7	7	D7.ZeroEdgeSide
+D7.ZeroEdgeLabels	term	9	9	D7.ZeroEdgeUnique
+D7.ZeroEdgePole	term	8	8	D7.ZeroEdgeTable
+D7.ZeroEdgeRecover	term	6	6	D7.ZeroEdgeLabels
+D7.ZeroEdgeSide	term	8	8	D7.ZeroEdgeJet
+D7.ZeroEdgeTable	term	10	10	D7.PositiveTypes D7.ZeroEdgeJoin
+D7.ZeroEdgeUnique	term	5	5	D7.ZeroEdgePole
+D7.ZeroFiber	term	11	11	D7.Comparison D7.ZeroBasic
+D7.ZeroFlipCheck	term	11	11	D7.ZeroFlipLead
+D7.ZeroFlipExclude	term	8	8	D7.ZeroFlipOrder
+D7.ZeroFlipExtract	term	5	5	D7.ZeroFlipLinear
+D7.ZeroFlipInputs	term	8	7	D7.ZeroFlipTotals D7.ZeroSplitSecond
+D7.ZeroFlipInvariant	term	9	9	D7.ZeroFlipSample
+D7.ZeroFlipLead	term	10	10	D7.ZeroFlipPair
+D7.ZeroFlipLinear	term	6	6	D7.ZeroFlipExclude
+D7.ZeroFlipOrder	term	14	14	D7.ZeroFlipSlope
+D7.ZeroFlipPair	term	6	6	D7.ZeroFlipThird
+D7.ZeroFlipRead	term	7	7	D7.ZeroFlipCheck
+D7.ZeroFlipRows	term	6	3	D7.ZeroFlipRead
+D7.ZeroFlipSample	term	7	7	D7.ZeroFlipExtract
+D7.ZeroFlipSlope	term	13	13	D7.ZeroFlipRows
+D7.ZeroFlipThird	term	7	7	D7.StateSingle D7.ZeroFreeRecover
+D7.ZeroFlipTotals	term	12	12	D7.ZeroFlipInvariant
+D7.ZeroForest	term	5	5	D7.ZeroVisible
+D7.ZeroFreeBranch	import	9	0	D7.ZeroFreeTip
+D7.ZeroFreeJoin	import	8	0	D7.ZeroFreeSide
+D7.ZeroFreeProbe	import	11	0	D7.ZeroFreeZero
+D7.ZeroFreeRecover	import	11	0	D7.ZeroFreeRows
+D7.ZeroFreeRows	import	6	0	D7.ZeroFreeProbe
+D7.ZeroFreeScale	import	25	0	D7.PositiveIncidence D7.ZeroPureShort
+D7.ZeroFreeSide	import	8	0	D7.ZeroFreeBranch
+D7.ZeroFreeTip	import	10	0	D7.ZeroFreeScale
+D7.ZeroFreeZero	import	10	0	D7.ZeroFreeJoin
+D7.ZeroIncMass	term	14	14	D7.ZeroIncPole
+D7.ZeroIncPole	term	6	6	D7.ZeroIncidence
+D7.ZeroIncRecover	term	11	11	D7.ZeroIncStrict
+D7.ZeroIncStrict	term	5	5	D7.ZeroIncMass
+D7.ZeroIncidence	term	6	6	D7.PeelLink D7.StatePositive
+D7.ZeroMarkBranch	term	7	7	D7.ZeroMarkJet
+D7.ZeroMarkExpansion	term	8	8	D7.ZeroMarkSide
+D7.ZeroMarkJet	term	19	17	D7.ZeroIncRecover
+D7.ZeroMarkShares	term	9	9	D7.ZeroMarkExpansion
+D7.ZeroMarkSide	term	8	8	D7.ZeroMarkBranch
+D7.ZeroMarkWeight	term	9	8	D7.ZeroMarkShares
+D7.ZeroPairBase	term	10	10	D7.PairRecover D7.ZeroBareStarGraph
+D7.ZeroPairDecode	term	8	8	D7.ZeroPairRegular
+D7.ZeroPairDescend	term	6	6	D7.ZeroPairDecode
+D7.ZeroPairDirect	term	9	9	D7.ZeroPairExchange
+D7.ZeroPairExchange	term	7	7	D7.ZeroPairPossible
+D7.ZeroPairGap	term	4	3	D7.ZeroPairJoin
+D7.ZeroPairHalf	term	7	7	D7.ZeroPairShift
+D7.ZeroPairIncidence	term	9	9	D7.ZeroPairBase
+D7.ZeroPairJoin	term	6	6	D7.ZeroPairHalf
+D7.ZeroPairPossible	term	9	9	D7.ZeroPairIncidence
+D7.ZeroPairRecover	term	9	8	D7.ZeroPairDescend
+D7.ZeroPairRegular	term	13	13	D7.ZeroPairGap
+D7.ZeroPairShift	term	7	7	D7.StateTypedJet D7.ZeroPairDirect
+D7.ZeroPath	term	14	14	D7.ZeroShort
+D7.ZeroPathBalance	term	5	5	D7.ZeroShortRecover
+D7.ZeroPathDerivative	term	6	6	D7.ZeroPathBalance
+D7.ZeroPathProducts	term	9	9	D7.ZeroPathTotals
+D7.ZeroPathTotals	term	6	6	D7.ZeroPathDerivative
+D7.ZeroPrivateArm	term	7	7	D7.RowRecHead D7.SingleData D7.ZeroPairRecover
+D7.ZeroPrivateCancel	term	6	6	D7.ZeroPrivateEmpty
+D7.ZeroPrivateDegree	term	7	6	D7.ZeroPrivateOrders
+D7.ZeroPrivateEmpty	term	9	9	D7.ZeroPrivateTypes
+D7.ZeroPrivateFlip	term	5	5	D7.ZeroPrivateFree
+D7.ZeroPrivateFree	term	8	8	D7.ZeroPrivateVariation
+D7.ZeroPrivateHead	term	5	5	D7.ZeroPrivateArm
+D7.ZeroPrivateLeading	term	7	7	D7.ZeroPrivateFlip
+D7.ZeroPrivateLimit	term	9	9	D7.ZeroPrivateRegular
+D7.ZeroPrivateOrders	term	8	8	D7.ZeroPrivateLimit
+D7.ZeroPrivatePole	term	8	8	D7.ZeroPrivateDegree
+D7.ZeroPrivatePrepared	term	3	3	D7.ZeroPrivateCancel
+D7.ZeroPrivateRegular	term	7	7	D7.ZeroPrivateLeading
+D7.ZeroPrivateRows	term	10	10	D7.ZeroPrivateHead
+D7.ZeroPrivateScore	term	8	8	D7.ZeroPrivateRows
+D7.ZeroPrivateTypes	term	9	9	D7.ZeroPrivatePole
+D7.ZeroPrivateVariation	term	7	7	D7.ZeroPrivateScore
+D7.ZeroPureShort	term	6	3	D7.ZeroPathProducts
+D7.ZeroQuietUpper	term	8	8	D7.QuietOne D7.StateSizeThreshold
+D7.ZeroRecovery	term	5	5	D7.ZeroStar
+D7.ZeroShort	term	11	11	D7.ZeroRecovery
+D7.ZeroShortBase	term	9	9	D7.ZeroShortLabels
+D7.ZeroShortCoefficient	term	7	7	D7.ZeroSplitSecond
+D7.ZeroShortLabels	term	12	12	D7.PureExpanded D7.ZeroShortCoefficient
+D7.ZeroShortRecover	term	9	9	D7.ZeroShortBase
+D7.ZeroSoloCounts	term	5	5	D7.ZeroSoloLayout
+D7.ZeroSoloExtra	term	5	5	D7.ZeroSoloCounts
+D7.ZeroSoloLayout	term	14	14	D7.ZeroSoloMass
+D7.ZeroSoloMass	term	7	7	D7.ZeroEdgeInputs
+D7.ZeroSoloRecover	term	8	5	D7.ZeroSoloExtra
+D7.ZeroSplitData	term	9	9	D7.RowRecGroups D7.ZeroSplitWeights
+D7.ZeroSplitField	term	21	21	D7.ZeroMarkWeight
+D7.ZeroSplitFirst	term	10	10	D7.WeightedForest D7.ZeroSplitRecover
+D7.ZeroSplitRecover	term	10	10	D7.ZeroSplitData
+D7.ZeroSplitSecond	term	8	5	D7.ZeroSquareMinor
+D7.ZeroSplitUnique	term	11	11	D7.ZeroSplitField
+D7.ZeroSplitWeights	term	11	11	D7.ZeroSplitUnique
+D7.ZeroSquareBase	term	8	8	D7.ZeroSquareJoin
+D7.ZeroSquareCalc	term	10	10	D7.ZeroSplitFirst
+D7.ZeroSquareJoin	term	11	11	D7.ZeroSquareTotal
+D7.ZeroSquareMinor	term	10	10	D7.ZeroSquareBase
+D7.ZeroSquareMixture	term	8	8	D7.ZeroSquareRows
+D7.ZeroSquareRows	term	7	7	D7.ZeroSquareCalc
+D7.ZeroSquareSide	term	9	9	D7.ZeroSquareMixture
+D7.ZeroSquareTotal	term	8	8	D7.ZeroSquareSide
+D7.ZeroStar	term	11	10	D7.ZeroBasic
+D7.ZeroStarActive	term	3	3	D7.ZeroStarHigh
+D7.ZeroStarBalance	term	6	6	D7.ZeroStarSlope
+D7.ZeroStarData	term	15	15	D7.ZeroPrivatePrepared D7.ZeroStarSplit
+D7.ZeroStarExclude	term	8	8	D7.ZeroStarRoot
+D7.ZeroStarFinite	term	10	10	D7.ZeroStarJoin
+D7.ZeroStarHigh	term	10	10	D7.ZeroStarData
+D7.ZeroStarIsolates	term	6	6	D7.ZeroStarPole
+D7.ZeroStarJoin	term	9	9	D7.ZeroStarSquare
+D7.ZeroStarMarked	term	5	5	D7.ZeroStarActive D7.ZeroStarExclude
+D7.ZeroStarPassive	term	4	4	D7.ZeroStarMarked
+D7.ZeroStarPole	term	8	8	D7.ZeroStarFinite
+D7.ZeroStarRoot	term	6	6	D7.RowRecStarHead D7.ZeroPrivateRegular
+D7.ZeroStarRows	term	2	2	D7.RowRecStarMoments D7.ZeroStarVariation
+D7.ZeroStarSlope	term	8	8	D7.ZeroStarStill
+D7.ZeroStarSplit	term	3	3	D7.RowRecStarHead
+D7.ZeroStarSquare	term	5	5	D7.RowRecStarResidue D7.ZeroSquareMinor D7.ZeroStarPassive
+D7.ZeroStarStill	term	4	4	D7.ZeroStarIsolates
+D7.ZeroStarVariation	term	8	8	D7.RowRecStarFar D7.ZeroStarBalance
+D7.ZeroVisible	term	11	11	D7.ZeroPath

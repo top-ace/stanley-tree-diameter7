@@ -2,28 +2,27 @@
 
 <p align="center">
   <strong>Shuhao Yan</strong> · Nankai University, Tianjin, China<br>
-  December 26, 2026 · v1.0.0
+  December 26, 2026 · v2.0.0
 </p>
 
 <p align="center">
-  <a href="https://doi.org/10.5281/zenodo.25647819"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25647819-007EC6?style=flat-square&logo=zenodo&logoColor=white" alt="DOI · 10.5281/zenodo.25647819"></a>
-  <a href="main.pdf"><img src="assets/pdf.svg" alt="Preprint PDF · 74 pages"></a>
-  <a href="CITATION.cff"><img src="assets/version.svg" alt="Release · v1.0.0"></a>
+  <a href="main.pdf"><img src="assets/pdf.svg" alt="Preprint PDF · 75 pages"></a>
+  <a href="CITATION.cff"><img src="assets/version.svg" alt="Release · v2.0.0"></a>
   <a href="https://orcid.org/0009-0002-6707-6889"><img src="assets/orcid.svg" alt="ORCID · 0009-0002-6707-6889"></a><br>
-  <a href="lean/README.md"><img src="assets/lean.svg" alt="Lean 4.36 · 74 Modules / 542 Theorems Verified (0 sorry)"></a>
+  <a href="lean/D7/Reconstruction.lean"><img src="assets/lean.svg" alt="Lean 4.36 · 100% Verified (0 sorry, 746/746 leanchecker)"></a>
   <a href="code/README.md"><img src="assets/python.svg" alt="Python · 14/14 Checks"></a><br>
+  <a href="https://doi.org/10.5281/zenodo.25647818"><img src="assets/concept.svg" alt="Concept DOI · 10.5281/zenodo.25647818"></a>
   <a href="https://creativecommons.org/licenses/by/4.0/"><img src="assets/paper-license.svg" alt="Paper · CC BY 4.0"></a>
   <a href="LICENSE"><img src="assets/code-license.svg" alt="Code · MIT"></a>
 </p>
 
 <p align="center">
-  <a href="https://doi.org/10.5281/zenodo.25647819"><strong>Zenodo v1.0.0</strong></a> ·
-  <a href="https://doi.org/10.5281/zenodo.25647818">All versions</a> ·
   <a href="main.pdf"><strong>Read the paper</strong></a> ·
-  <a href="main.tex">LaTeX source</a> ·
-  <a href="code/README.md">Python checks</a> ·
-  <a href="lean/README.md">Lean proofs</a> ·
-  <a href="#citation">BibTeX</a>
+  <a href="lean/D7/Reconstruction.lean"><strong>Main theorem in Lean</strong></a> ·
+  <a href="lean/PROGRESS.md">Verification record</a> ·
+  <a href="main.tex">LaTeX</a> ·
+  <a href="code/README.md">Python</a> ·
+  <a href="#citation">Cite</a>
 </p>
 
 ## Main Theorem
@@ -35,9 +34,61 @@ $$
 \mathrm{diam}(T)=7,\qquad \mathcal{X}_T=\mathcal{X}_{T'} \quad\Longrightarrow\quad T\cong T'.
 $$
 
-Diameter is measured in edges. There is no diameter assumption on the second tree
-and no restriction on order, degree or branch multiplicity. The proof in the
-[preprint](main.pdf) is independent of the finite computations.
+Diameter is measured in edges. The second tree has no prescribed diameter.
+The theorem places no bound on the number of vertices, degrees or multiplicities.
+
+## What changed in v2.0.0
+
+- **The complete theorem is now formalized.** The first edition reduced graph
+  isomorphism to equality of the unoriented branch multisets. The new
+  [recovery proof](lean/D7/Reconstruction.lean) derives that equality from the
+  ordinary invariant. It includes every matching number of the zero forest
+  and the allocation of positive branches with repeated root labels.
+- **Section 7 now treats the coincident index explicitly.** When $h=b+1$,
+  the numerator of $z_b=Y_{b+1}/Y_b$ contains $Y_h$. Its contribution
+  at the selected order vanishes. The [revised argument](sections/07_positive.tex)
+  and [Lean projection](lean/D7/PoleMiddle.lean) give the same conclusion.
+- **The verification record is reproducible.** [Section 25.2](sections/25_checks.tex)
+  distinguishes the complete library from the dependencies of the main theorem.
+  [Proof refinements](lean/REFINEMENTS.md) explain where Lean uses alternative
+  intermediate arguments.
+
+## The statement in Lean
+
+[**`D7.diameter_seven`**](lean/D7/Reconstruction.lean) has the following type,
+using Mathlib's `SimpleGraph`, tree predicate, diameter and graph isomorphism.
+
+```lean
+D7.diameter_seven :
+  ∀ {V W : Type} [Fintype V] [Fintype W]
+    {G : SimpleGraph V} {H : SimpleGraph W},
+    G.IsTree → H.IsTree → G.diam = 7 →
+    D7.Trunk.OrdinaryCSFEq G H → Nonempty (G ≃g H)
+```
+
+[`OrdinaryCSFEq`](lean/D7/Comparison.lean) compares the integer polynomials
+obtained by summing one monomial per proper colouring for every finite
+palette. [Verify.lean](lean/Verify.lean) checks the same implication with the
+two sums written out. The proof constructs the central edges and recovers
+the diameter of the second tree.
+
+| Verification | Result |
+| :--- | ---: |
+| Lean toolchain | 4.36.0 |
+| Proof modules | 746 |
+| Named lemmas and theorems | 5,779 |
+| Lines in the proof modules | 70,489 |
+| [Kernel replay](lean/logs/full-replay.log) | 746/746 |
+| [Matching declaration records in two builds](lean/logs/compare-builds.log) | 13,197/13,197 |
+| [Modules reached from the main theorem](lean/logs/proof-modules.tsv) | 709 |
+| [Named results reached from the main theorem](lean/logs/proof-edges.tsv) | 5,312 |
+| `sorry`, `admit`, `native_decide` in the proofs | 0 |
+| Independent Python checks | 14/14 |
+
+The [axiom reports](lean/logs/axioms.log) contain only `propext`,
+`Classical.choice` and `Quot.sound`. The [formalization guide](lean/README.md)
+explains how these checks work. The finite Python tests are independent
+of the proof.
 
 ## How the proof works
 
@@ -65,61 +116,72 @@ ends. Recovering the multiset takes most of the paper.
 | [16–19](sections/16_variable.tex) | Use independent moments to read multiplicities and recover missing coefficients, including the short-side cases. |
 | [20–23](sections/20_equal.tex) | Compare equal size profiles and bound the multiplicities possible at the first difference between unequal profiles. |
 | [24](sections/24_conclusion.tex) | Align the recovered lists and finish the proof by allocation at the central edge. |
-| [25](sections/25_checks.tex) | Reproduce finite tests and identify exactly which deductions have been formalized. |
-
-## What Lean verifies
-
-**74 proof modules · 542 lemmas and theorems · 0 sorry.** The checker reports
-the axiom dependencies of every named result and replays each proof module
-in the Lean kernel. The tally covers the formal supplement.
-
-| Statement | Scope |
-| :--- | :--- |
-| [Diameter-seven reduction](lean/D7/Diameter.lean) | For two finite trees with equal chromatic symmetric functions, if the first has diameter seven, the second does too. Both radii are four. Isomorphism is equivalent to equality of the unassigned rooted branch multisets. |
-| [Allocation at an edge](lean/D7/CentralEdge.lean) | Given the unassigned multiset and the invariant, recover the allocation up to reversal and obtain an isomorphism preserving the distinguished edge. |
-| [Marked partitions](lean/D7/Marked.lean) and [multiplicity](lean/D7/ReadMoment.lean) | Prove the common initial term and the multiplicity test on the normalized forms. Further modules check selected algebraic eliminations and counting bounds. |
-| Recovery of the unassigned multiset | **Proved in the paper.** The complete classification deriving this multiset from the invariant has not been formalized. |
-
-The [formalization guide](lean/README.md) gives the exact inputs, module
-map and pinned Mathlib revision. The [verification guide](code/README.md)
-details the independent polynomial calculations and finite tests.
+| [25](sections/25_checks.tex) | Reproduce finite tests and document the complete Lean proof and its dependencies. |
 
 ## Reproduce the results
 
-Run from the repository root or the unpacked combined source archive.
-Building the paper from the archive produces `main.pdf`.
+Run these commands from the repository root or the unpacked combined source.
+The archive contains the same sources as the repository. Building the paper
+produces `main.pdf`.
 
-**Run all three checks in one command.** On a Unix-like system with Tectonic
-0.17.0, Python 3.10 or later, Lean 4.36.0 and their resources in place, run
+**Verify the recorded evidence first.** Only Python 3.10 or newer is needed.
+
+```sh
+python3 -BIS lean/verify_evidence.py
+```
+
+**Rebuild the paper, run the extended tests and replay the proof.** With
+Tectonic 0.17.0, the TeX bundle, Lean 4.36.0 and the pinned Mathlib
+dependencies in place, run
 
 ```sh
 SOURCE_DATE_EPOCH=1798243200 tectonic -C --untrusted main.tex && \
-  python3 -I -S -B code/verify.py --extended && \
-  (cd lean && LEAN_NUM_THREADS=4 python3 -I -S -B check.py)
+  python3 -BIS code/verify.py --extended && \
+  (cd lean && LEAN_NUM_THREADS=4 python3 -BIS check.py)
 ```
 
-The TeX command uses cached resources only. The first Lean build needs the
-pinned toolchain and Mathlib dependencies. To prepare them when absent, run
-`(cd lean && LEAN_NUM_THREADS=4 lake build D7)`. The Python checks use only
-the standard library and can be run independently.
+The TeX command uses cached resources only. For a first Lean installation,
+see [dependency preparation](lean/README.md). The kernel checker replays one
+local module at a time in its imported environment. The [Python suite](code/README.md)
+uses only the standard library.
 
-| Check | Command from the repository root | Verified result |
+| Separate check | Command | Scope |
 | :--- | :--- | :--- |
-| Paper | `tectonic -C --untrusted main.tex` | 74 pages, no warnings |
-| Python | `python3 -I -S -B code/verify.py` | 14 groups, 18,208 trees through order 17 |
-| Extended Python | `python3 -I -S -B code/verify.py --extended` | 14 groups, 753,713 trees through order 22 |
-| Lean | `(cd lean && LEAN_NUM_THREADS=4 python3 -I -S -B check.py)` | 542 declarations, 74 modules replayed |
+| Paper | `SOURCE_DATE_EPOCH=1798243200 tectonic -C --untrusted main.tex` | 75 pages, no warnings |
+| Python | `python3 -BIS code/verify.py` | 18,208 trees through order 17 |
+| Extended Python | `python3 -BIS code/verify.py --extended` | 753,713 trees through order 22 |
+| Lean | `(cd lean && LEAN_NUM_THREADS=4 python3 -BIS check.py)` | All 746 proof modules |
 
-The extended run enumerates every unlabelled diameter-seven tree through
-order 22. For orders 8 through 14 it also visits all 8,644,480 edge subsets.
-The two bounds refer to different tests.
+The extended run visits every unlabelled diameter-seven tree through order 22.
+It also checks all 8,644,480 edge subsets of the trees through order 14.
 
 ## Citation
 
-[CITATION.cff](CITATION.cff) provides the citation metadata for this version.
+[CITATION.cff](CITATION.cff) contains the preferred citation.
+The [Zenodo concept DOI](https://doi.org/10.5281/zenodo.25647818)
+identifies all versions. A version-specific DOI for v2.0.0 will be added
+after the new Zenodo deposit.
 
 ```bibtex
-@misc{YanDiameterSeven2026,
+@unpublished{YanDiameterSeven2026v2,
+  author  = {Shuhao Yan},
+  title   = {Trees of diameter seven are determined by their chromatic symmetric functions},
+  year    = {2026},
+  month   = dec,
+  version = {2.0.0},
+  note    = {Preprint v2.0.0, December 26, 2026},
+  url     = {https://github.com/top-ace/stanley-tree-diameter7}
+}
+```
+
+<details>
+<summary>Archived v1.0.0 citation and BibTeX</summary>
+
+The [first edition](https://doi.org/10.5281/zenodo.25647819) contains the
+original 74-module Lean supplement.
+
+```bibtex
+@misc{YanDiameterSeven2026v1,
   author    = {Shuhao Yan},
   title     = {Trees of diameter seven are determined by their chromatic symmetric functions},
   year      = {2026},
@@ -131,21 +193,22 @@ The two bounds refer to different tests.
 }
 ```
 
-- **Version 1.0.0 DOI:** [10.5281/zenodo.25647819](https://doi.org/10.5281/zenodo.25647819)
-- **All-versions Concept DOI:** [10.5281/zenodo.25647818](https://doi.org/10.5281/zenodo.25647818)
+</details>
 
 ## Companion preprints
 
-- [Reconstructing trees with at least three edges of maximum split size](https://github.com/top-ace/stanley-tree-m3) · v3.0.0 (100% Lean 4.36 verified) · [Zenodo DOI 10.5281/zenodo.25651282](https://doi.org/10.5281/zenodo.25651282)
-- [Four structural reductions for the chromatic symmetric function of a tree](https://github.com/top-ace/stanley-tree-reductions) · v1.0.0 · [Zenodo DOI 10.5281/zenodo.25647288](https://doi.org/10.5281/zenodo.25647288)
+| Paper | Edition | Zenodo DOI | Formal verification |
+| :--- | :--- | :--- | :--- |
+| [8] [Reconstructing trees with at least three edges of maximum split size](https://github.com/top-ace/stanley-tree-m3) | v3.0.0 (2026) | [10.5281/zenodo.25651282](https://doi.org/10.5281/zenodo.25651282) | 100% · Lean 4.36 |
+| [9] [Four structural reductions for the chromatic symmetric function of a tree](https://github.com/top-ace/stanley-tree-reductions) | v1.0.0 (2026) | [10.5281/zenodo.25647288](https://doi.org/10.5281/zenodo.25647288) | 100% · Lean 4.36 |
 
 ## License and contact
 
-The paper, LaTeX sources, README files and illustrations are licensed under
+The paper, LaTeX sources, documentation and illustrations are available under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The original
-[Python](code/LICENSE) and [Lean](lean/LICENSE) code is licensed under MIT.
+[Python](code/LICENSE) and [Lean](lean/LICENSE) code uses the MIT License.
 The adapted [EdgeSplit proof](lean/D7/EdgeSplit.lean) retains its
-[Apache-2.0 license](lean/LICENSE-EdgeSplit.txt). See the [license notice](LICENSE).
+[Apache-2.0 license](lean/LICENSE-EdgeSplit.txt). See [LICENSE](LICENSE).
 
 **Shuhao Yan** · Nankai University, Tianjin, China  
 [ORCID 0009-0002-6707-6889](https://orcid.org/0009-0002-6707-6889) ·

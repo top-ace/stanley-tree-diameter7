@@ -1,7 +1,7 @@
 # Verification supplement for the diameter-seven manuscript
 
 [Shuhao Yan](https://orcid.org/0009-0002-6707-6889) · Nankai University, Tianjin, China  
-[Diameter-seven preprint](https://github.com/top-ace/stanley-tree-diameter7) · December 26, 2026 · v1.0.0
+[Diameter-seven preprint](https://github.com/top-ace/stanley-tree-diameter7) · December 26, 2026 · v2.0.0
 
 The programs use only Python 3.10 or later and its standard library.
 They require no network connection, data files, compiled extension

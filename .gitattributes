@@ -1,0 +1,8 @@
+# Preserve the proof-source digests on every platform.
+* text=auto eol=lf
+*.lean text eol=lf
+*.log text eol=lf
+*.tsv text eol=lf
+*.sha256 text eol=lf
+*.pdf binary
+*.zip binary

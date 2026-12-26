@@ -1,0 +1,22 @@
+Root D7.diameter_seven
+Compiled local constants 13182 reached 10690
+Named lemmas and theorems 5779 reached 5312
+Library modules 746 main import closure 729 term references 709
+Named dependency edges 13951
+Both the module graph and the named-result graph are acyclic.
+Supplementary modules D7.Exceptional D7.FreeMoments D7.LastRow D7.LogDegree D7.MomentData D7.Multiplicity D7.OneRow D7.Original D7.PoleOrder D7.ReadMoment D7.ReducedRows D7.Rival D7.RowLimits D7.SelectionWeight D7.Simultaneous D7.TopForms D7.Transverse
+Imported without a local term reference D7.Falling D7.Levels D7.Marked D7.Partitions D7.Selection D7.ShiftSupport D7.Slots D7.StateBlend D7.StateCoupled D7.StateFormula D7.StateMixed D7.ZeroFreeBranch D7.ZeroFreeJoin D7.ZeroFreeProbe D7.ZeroFreeRecover D7.ZeroFreeRows D7.ZeroFreeScale D7.ZeroFreeSide D7.ZeroFreeTip D7.ZeroFreeZero
+
+D7.diameter_seven -> D7.Trunk.lift
+D7.diameter_seven -> D7.Trunk.lift -> D7.Trunk.observations
+D7.diameter_seven -> D7.recover_children -> D7.State.positive_recover
+D7.diameter_seven -> D7.recover_children -> D7.Trunk.some_bare -> D7.Trunk.one_left -> D7.Trunk.one_oriented
+D7.diameter_seven -> D7.recover_children -> D7.Trunk.some_bare -> D7.Trunk.bare_children -> D7.Trunk.double_children
+D7.diameter_seven -> D7.recover_children -> D7.Trunk.some_bare -> D7.Trunk.bare_children -> D7.Zero.bare_one_children
+D7.diameter_seven -> D7.recover_children -> D7.State.positive_recover -> D7.State.bare_recover -> D7.State.Singular.recover -> D7.State.Singular.active_recover -> D7.State.Singular.positive_tags -> D7.State.Singular.one_tag
+D7.diameter_seven -> D7.recover_children -> D7.State.positive_recover -> D7.State.bare_recover -> D7.State.Singular.recover -> D7.Quiet.recover
+D7.diameter_seven -> D7.recover_children -> D7.Trunk.some_bare -> D7.Trunk.one_left -> D7.Trunk.one_oriented -> D7.RowRec.star_prepared
+D7.diameter_seven -> D7.recover_children -> D7.Trunk.some_bare -> D7.Trunk.one_left -> D7.Trunk.one_oriented -> D7.Single.prepared_children -> D7.Single.Free.recover -> D7.Single.Placed.recover -> D7.Seat.one_children -> D7.Seat.one_centre -> D7.Seat.Relation.one -> D7.Seat.Moment.compensate -> D7.Pole.cross_shifts -> D7.Pole.Packet.cross -> D7.Pole.Packet.middle -> D7.Pole.Packet.second_proj
+D7.diameter_seven -> D7.recover_children -> D7.Trunk.some_bare -> D7.Trunk.bare_children -> D7.Trunk.double_children -> D7.RowRec.mixed_inputs -> D7.RowRec.mixed_order -> D7.RowRec.oriented_placement -> D7.RowRec.placed_different -> D7.RowRec.DifferentData.separate -> D7.RowRec.Narrow.not_two -> D7.RowRec.Narrow.second_three -> D7.RowRec.Narrow.cancelled
+D7.diameter_seven -> D7.recover_children -> D7.Trunk.some_bare -> D7.Trunk.bare_children -> D7.Trunk.double_children -> D7.Trunk.double_mixed -> D7.Seat.asymmetric_pool -> D7.Seat.asymmetric -> D7.Arc.common
+D7.diameter_seven -> D7.recover_children -> D7.Trunk.some_bare -> D7.Trunk.bare_children -> D7.Trunk.double_children -> D7.Trunk.double_mixed -> D7.RowRec.MixedData.same_children

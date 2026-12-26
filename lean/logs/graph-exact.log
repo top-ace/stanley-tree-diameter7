@@ -1,0 +1,14 @@
+theorem D7.diameter_seven : ∀ {V W : Type} [inst : Fintype V] [inst_1 : Fintype W] {G : SimpleGraph V}
+  {H : SimpleGraph W}, G.IsTree → H.IsTree → G.diam = 7 → D7.Trunk.OrdinaryCSFEq G H → Nonempty (G ≃g H) :=
+fun {V W} [Fintype V] [Fintype W] {G} {H} hg hh hd e => D7.Trunk.lift hg hh hd e fun x x_1 m => D7.recover_children m
+def D7.Trunk.OrdinaryCSFEq : {V W : Type} → [Fintype V] → [Fintype W] → SimpleGraph V → SimpleGraph W → Prop :=
+fun {V W} [Fintype V] [Fintype W] G H => D7.EqualChromatic G H
+def D7.EqualChromatic : {A B : Type} → [Fintype A] → [Fintype B] → SimpleGraph A → SimpleGraph B → Prop :=
+fun {A B} [Fintype A] [Fintype B] G H => ∀ (n : ℕ), D7.chromatic G n = D7.chromatic H n
+def D7.chromatic : {A : Type} → [Fintype A] → SimpleGraph A → (n : ℕ) → MvPolynomial (Fin n) ℤ :=
+fun {A} [Fintype A] G n => ∑ f, if D7.Colours.proper G f then ∏ v, MvPolynomial.X (f v) else 0
+def D7.Colours.proper : {A ι : Type} → SimpleGraph A → (A → ι) → Prop :=
+fun {A ι} G f => ∀ ⦃u v : A⦄, G.Adj u v → f u ≠ f v
+'D7.recover_children' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D7.recover_branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D7.diameter_seven' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -93,19 +93,27 @@ preserves the ordinary invariant.
 
 \subsection{What has been checked in Lean}
 
-A separate Lean 4 library verifies Proposition~\ref{prop:edge} for
-finite simple graphs presented by two multisets of rooted branches
-of bounded height. Its input is equality of the proper-colouring
-polynomials in every finite number of variables, together with equality
-of the unassigned branch multisets. Its conclusion includes an
-isomorphism taking the distinguished edge to the distinguished edge.
-The height bound is arbitrary. For the application here it is two.
+\paragraph{The theorem.}
+The Lean~4.36.0 library proves the Main Theorem in full, including
+recovery of the unassigned branch multiset. The theorem \texttt{D7.diameter\_seven}
+concerns finite simple graphs $G,H$ on possibly different vertex types.
+It assumes \texttt{G.IsTree}, \texttt{H.IsTree}, \texttt{G.diam = 7}
+and \texttt{OrdinaryCSFEq G H}. The conclusion
+\texttt{Nonempty (G}~$\simeq_{\mathrm g}$~\texttt{H)}
+asserts the existence of a graph isomorphism. Treehood, diameter and
+isomorphism use the definitions in Mathlib.
 
-The library also starts from two finite trees with the same chromatic
-symmetric function and a diameter assumption on the first tree alone.
-It proves equality of their distance enumerators, using
+For every $n$, the equality in \texttt{OrdinaryCSFEq} compares the sums
+of monomials of all proper colourings with palette $\{1,\ldots,n\}$,
+over the integers. These are precisely the finite-variable restrictions
+of the ordinary chromatic symmetric function. They determine it since
+each monomial uses only finitely many variables. The file
+\texttt{Verify.lean} also checks the statement with these sums expanded.
+
+\paragraph{From the invariant to the branches.}
+The formal proof recovers the distance enumerator by the identity
 \[
- \sum_{x,y\in V(T)} z^{\operatorname{dist}_T(x,y)}
+ \sum_{x,y\in V(T)} z^{\mathrm{dist}_T(x,y)}
  =\sum_{S\subseteq E(T)} z^{n-|\pi(S)|}(1-z)^{|\pi(S)|-1}
                          \sum_{C\in\pi(S)} |C|^2 .
 \]
@@ -114,20 +122,27 @@ keeping each edge independently with probability $z$ joins two vertices precisel
 when the path between them survives. The formal argument proves the
 identity by cutting one edge and counting the pairs on opposite sides.
 
-If the first tree has diameter seven, so does the second.
-The library identifies the two vertices of minimum eccentricity,
-proves that the radius is four and constructs the two rooted halves.
-It also proves uniqueness of the branch multiset of a given tree.
-Indeed with $f=xF,g=xG$ in~\eqref{eq:edge}, the two connected-set
-enumerators for sets containing the respective endpoints are $f(g+y),g(f+y)$.
+The second tree therefore also has diameter seven. The proof identifies
+the two central vertices, establishes radius four and constructs both
+rooted halves. For each tree it obtains a multiset of branches at the
+central edge, unique up to reversal of the two sides. Indeed with
+$f=xF,g=xG$ in~\eqref{eq:edge}, the two connected-set enumerators
+for sets containing the respective endpoints are $f(g+y),g(f+y)$.
 These determine $f-g$. A second solution $f',g'$ would give
-$(f-f')(g+f'+y)=0$, whose second factor has constant coefficient
-$y$ in $x$. Thus only reversal is possible when the ends are unordered.
-Under equality of the chromatic symmetric functions, the formal
-reduction now gives equivalence between graph isomorphism and
-equality of the unassigned multisets.
+$(f-f')(g+f'+y)=0$, whose second factor has constant coefficient $y$
+in $x$. Thus only reversal is possible when the ends are unordered.
 
-The formal proof uses two equivalent readings of the cut data.
+The key new step is \texttt{D7.recover\_children}. The depth conditions
+and equal cut tables follow from the graphs. From these data alone,
+the proof recovers the pooled nonterminal children, with multiplicities.
+It separates the cases according to whether the two centres have original
+leaf neighbours, including all three matching numbers of the zero forest.
+The result \texttt{D7.recover\_branches} gives the full unassigned
+multiset. The equivalent child criterion and the allocation argument
+of Proposition~\ref{prop:edge} then yield the isomorphism.
+
+\newpage
+\paragraph{Two readings of the cut data.}
 Conditioning on the root colour in a proper colouring subtracts exactly
 the assignments with equal colours at the ends of a newly joined
 edge. Recursion gives the substitution
@@ -153,31 +168,59 @@ at the root separately and then forgetting the root. It also proves
 that this procedure counts exactly the spanning subgraphs, preserving
 the multiplicity of equal component sizes.
 
-Other modules verify the selected-block count in~\eqref{eq:selected-blocks},
-the common initial term and its weighted sum directly from set partitions,
-and the exact order in Lemma~\ref{lem:order} for each normalized
-form in the table of Lemma~\ref{lem:toplist}. They also
-prove the dimension bounds from the projected equations, the
-Taylor coefficient obstruction in Lemma~\ref{lem:rolle}, the low-order
-case split under the counting restrictions and the two-radius argument
-for a uniform side. For the last two polynomials of
-Proposition~\ref{prop:low} the library uses an integer combination
-equal to $14\,336$ as a second certificate.
-The checker reports the axiom dependencies of 542 lemmas and theorems
-and replays all 74 local proof modules in the Lean 4.36 kernel.
-No proof uses \texttt{sorry}. The classification recovering the unassigned
-branch multiset from $\X_T$ is proved in the text and has not been
-fully formalized.
+\paragraph{Verification record.}
+The counts below refer to the full library unless the row specifies the
+main theorem. Each proof module was replayed in its imported environment
+by \texttt{leanchecker}. The axiom check covers all named results and
+also inspects generated declarations. Only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound} occur. No proof uses
+\texttt{sorry}, \texttt{admit} or \texttt{native\_decide}.
 
-The proof uses diameter seven to obtain a double star after two
-prunings and to determine the terminal structure of each child branch.
+\begin{center}
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Scope of the check & Result \\
+\midrule
+Proof modules & 746 \\
+Named lemmas and theorems & 5,779 \\
+Lines of Lean proof source & 70,489 \\
+Modules replayed in the kernel & 746/746 \\
+Declaration records agreeing across two builds & 13,197/13,197 \\
+\midrule
+Modules reached from \texttt{D7.diameter\_seven} & 709 \\
+Named results reached from \texttt{D7.diameter\_seven} & 5,312 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The direct and Lake builds were compared by declaration, including
+generated auxiliaries. The last two rows count the local references
+reachable by following types and proof terms, starting at the main
+theorem. The library also contains independent calculations, including
+the marked partition and multiplicity tests. For the last two polynomials
+of Proposition~\ref{prop:low}, it provides an integer combination equal
+to $14\,336$ as a second certificate.
+
+\paragraph{Relation to the written proof.}
+Some intermediate arguments have different formal proofs. For example,
+the four-vertex path in Section~\ref{sec:short} is treated by a common
+coefficient comparison across weight classes. When $h=b+1$ in the
+projection following~\eqref{eq:isoshift}, the formal proof and the present
+text both retain the extra power of $Y_h$ before taking the coefficient.
+The companion file \texttt{REFINEMENTS.md} describes the alternative
+arguments and the boundary cases.
 
 \paragraph{Preparation.}
 Language models assisted with the development and checking of the
-arguments, the preparation of the manuscript and the verification
-programs. The mathematical proof is given in the text.
+arguments, the preparation of the manuscript, the verification programs
+and the Lean formalization. The mathematical proof is given in the text.
 
 \paragraph{Materials.}
-\href{https://github.com/top-ace/stanley-tree-diameter7}{Manuscript source and verification programs}
+\href{https://github.com/top-ace/stanley-tree-diameter7}{Source and proofs}
 \enspace$\cdot$\enspace
-\href{https://creativecommons.org/licenses/by/4.0/}{Paper licensed under CC BY 4.0}.
+\href{https://doi.org/10.5281/zenodo.25647818}{All versions}
+\enspace$\cdot$\enspace
+\href{https://doi.org/10.5281/zenodo.25647819}{Version 1.0.0}
+\enspace$\cdot$\enspace
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.

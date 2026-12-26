@@ -105,13 +105,26 @@ Suppose $\eta>0,b\ge2$. At a contributing root $h=b$ the term
 $z_bR_b/Y_b$ gives two extra pole orders in $Y_b$, impossible by
 the pole computation in Lemma~\ref{lem:two-shifts}. At a contributing
 $h\ge2$ different from $b$, that computation forces the coefficient
-of $z_h$ in $W_0$ to vanish and gives
+of $z_h$ in $W_0$ to vanish. Put
+\[
+ \widehat z_b^{(h)}=\left.z_b\right|_{Y_h=0}
+   =\begin{cases}
+      0 & \text{if } h=b+1,\\
+      z_b & \text{if } h\ne b+1.
+    \end{cases}
+\]
+Indeed $z_b=Y_{b+1}/Y_b$ contributes one extra power of $Y_h$
+when $h=b+1$. The coefficient then required from $R_b$ lies strictly
+below its first possible order and is zero. Thus in both cases
+the leading projection of~\eqref{eq:isoshift} gives
 \[
  W_0|_{Y_h=0}Y_{h+1}+(D-P)Y_{h+2}
- -\eta(Y_1/Y_b)(Y_{h+b+1}-z_bY_{h+b})=0 .
+ -\eta\frac{Y_1}{Y_b}\bigl(Y_{h+b+1}-\widehat z_b^{(h)}Y_{h+b}\bigr)=0 .
 \]
-The only possible competing numerator at $Y_{h+b+1}$ from $W_0$
-has multiplier $Y_{h+1}/Y_{h+b}$, distinct from $Y_1/Y_b$.
+Take exponent one in $Y_{h+b+1}$ and exponent zero in $Y_{h+b}$.
+The only competing numerator in $W_0$ comes from
+$z_{h+b}=Y_{h+b+1}/Y_{h+b}$, which has exponent $-1$ in $Y_{h+b}$.
+The resulting coefficient is $-\eta Y_1/Y_b\ne0$, a contradiction.
 Thus only $h=1$ remains. Its pole eliminates $z_1$ from $W_0$ and
 gives $W_0=(P-D)Y_3/Y_2$. For the maximal ordinary sum $N$, the
 variable $Y_{1+N+b+1}$ now occurs only in $R_{b+1}$ with a nonzero

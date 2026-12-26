@@ -1,0 +1,8 @@
+✔ [1454/1459] Built D7.StateSolo (1.7s)
+✔ [1456/1459] Built D7.StatePositiveRecover (1.4s)
+✔ [1458/1459] Built D7.Reconstruction (1.5s)
+Build completed successfully (1459 jobs).
+Checked 16 declarations in 3 modules: Classical.choice, Quot.sound, propext
+replaying D7.StateSolo
+replaying D7.StatePositiveRecover
+replaying D7.Reconstruction

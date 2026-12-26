@@ -1,6 +1,7 @@
 """Build the local library, check theorem dependencies and replay each module."""
 
 import argparse
+import hashlib
 import os
 import re
 import subprocess
@@ -28,11 +29,15 @@ def inspect_sources(files):
         if path.stem == "D7":
             require(all(s.startswith("import ") for s in text.splitlines() if s), path)
             continue
+        # Documentation can begin a line with words such as "theorem".
+        text = re.sub(r"/-.*?-/", "", text, flags=re.S)
         namespaces = re.findall(r"^namespace (\S+)", text, re.M)
         require(len(namespaces) == 1, (path, namespaces))
         for name in re.findall(r"^(?:@\[[^]]*\] )?(?:theorem|lemma) ([^\s(:{]+)", text, re.M):
             declared.append(namespaces[0] + "." + name)
-    require(len(declared) == len(set(declared)) and "D7.central_edge" in declared, "declarations")
+    require(len(declared) == len(set(declared)), "duplicate declaration")
+    require({"D7.central_edge", "D7.recover_branches", "D7.diameter_seven"} <= set(declared),
+            "required entry points are missing")
     return declared
 
 
@@ -41,6 +46,8 @@ def main():
     args.add_argument("--packages", type=Path, help="optional local Lake package overrides")
     cfg = args.parse_args()
     env = dict(os.environ, LEAN_NUM_THREADS="4")
+    if not cfg.packages and (ROOT / "local-packages.json").is_file():
+        cfg.packages = ROOT / "local-packages.json"
     env.pop("LEAN_PATH", None)
     lake = ["lake", "--no-ansi", "--no-cache", "--wfail"]
     if cfg.packages:
@@ -57,12 +64,34 @@ def main():
         return result.stdout
 
     files = sorted((ROOT / "D7").glob("*.lean"))
-    names = inspect_sources(files + [ROOT / "D7.lean"])
+    require(files == sorted((ROOT / "D7").rglob("*.lean")), "unexpected nested sources")
+    library = files + [ROOT / "D7.lean"]
+    names = inspect_sources(library)
+    inputs = library + [ROOT / f for f in (
+        "Verify.lean", "check.py", "lakefile.toml", "lake-manifest.json", "lean-toolchain",
+    )]
+
+    def fingerprint():
+        h = hashlib.sha256()
+        for f in inputs:
+            h.update(f.relative_to(ROOT).as_posix().encode() + b"\0")
+            h.update(hashlib.sha256(f.read_bytes()).digest())
+        return h.hexdigest()
+
+    initial = fingerprint()
+    print("Library and check input digest:", initial, flush=True)
+    version = run("env", "lean", "--version")
+    require("version 4.36.0," in version, version)
+    print(version, end="", flush=True)
     print(run("build", "D7"), end="", flush=True)
+    report = run("env", "lean", "-j4", "-DwarningAsError=true", "Verify.lean")
+    print(report, end="", flush=True)
+    compiled = re.search(r"Audited (\d+) compiled constants from (\d+) proof modules", report)
+    require(compiled and int(compiled[2]) == len(files), "incomplete umbrella import")
     query = "import D7\n" + "".join(f"#print axioms {name}\n" for name in names)
     raw = run("env", "lean", "-j4", "-DwarningAsError=true", "--stdin", data=query)
     lines = re.findall(
-        r"'([^']+)' (?:does not depend on any axioms|depends on axioms:\s*\[([^]]*)\])",
+        r"'(\S+)' (?:does not depend on any axioms|depends on axioms:\s*\[([^]]*)\])",
         raw,
     )
     require(sorted(n for n, _ in lines) == sorted(names), "incomplete axiom dump\n" + raw)
@@ -77,6 +106,7 @@ def main():
         log = run("env", "leanchecker", "-v", mod)
         require(log.strip() == "replaying " + mod, log)
         print(log, end="", flush=True)
+    require(initial == fingerprint(), "the source changed during verification")
     print(f"Passed kernel replay for {len(files)} proof modules.")
 
 

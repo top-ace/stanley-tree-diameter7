@@ -7,17 +7,15 @@ by their chromatic symmetric functions\par}
 \end{center}
 \begin{abstract}
 We prove that the ordinary chromatic symmetric function distinguishes
-every tree of diameter seven from every other finite tree. Deleting the
-two ends of the central edge leaves a multiset of rooted trees of height
-at most two. We recover this multiset without knowing its allocation to
-the two ends. The main obstruction is the loss of a constant coefficient
-in each of two symmetric products. We bound the multiplicities needed
-for a first difference, and separate the remaining products by a second
-coefficient in star coordinates. To assign the terminal stars to branches
-with repeated root labels, we prove a common initial monomial identity
-for a family of marked set partitions. The proof has no bound on
-order, degree or multiplicity, and uses no computer enumeration as a
-hypothesis.
+every tree of diameter seven from every other finite tree. Removing the
+central vertices leaves rooted branches of height at most two. We
+recover their multiset before assigning them to the two ends of the
+central edge. Two symmetric products each lose a constant coefficient.
+We bound the multiplicities needed for a first difference and use a
+second coefficient in star coordinates to separate the remaining products.
+A common initial monomial for marked set partitions resolves repeated
+root labels. We impose no bound on order, degree or multiplicity.
+The complete theorem is formalized in Lean~4.36.0 without \texttt{sorry}.
 
 \smallskip\noindent\textit{2020 Mathematics Subject Classification.}
 Primary 05C60. Secondary 05C05, 05C15, 05E05.\\
@@ -40,26 +38,27 @@ Let $T$ be a finite tree of diameter seven and let $T'$ be any finite
 tree. If $\X_T=\X_{T'}$, then $T\cong T'$.
 \end{mainthm}
 
-Diameter is measured in edges. Gonzalez, Orellana and Tomba~\cite{GOT}
-treat diameter at most five, and Feng~\cite{Feng} treats diameter six.
-We give the needed single-centre inversion in star coordinates.
-At a central edge, even known branch sizes can allow exchanges of
-factors invisible to first order.
+Diameter is measured in edges. The Lean theorem
+\texttt{D7.diameter\_seven} proves this result from the two tree hypotheses,
+the diameter of $T$ alone and equality of the proper-colouring polynomials
+on every finite palette. The formal proof includes recovery of the
+unassigned branch multiset (Section~\ref{sec:checks}).
 
-For example, the pairs $2,6$ and $3,3$ give the same monic polynomial
-$s^2-\tfrac23s$ after taking reciprocal roots and deleting the constant.
-We use multiplicities across branches to constrain such simultaneous
-ambiguities. Orellana and Tomba~\cite{OT} reduce Stanley's question
-to trees in which every nonleaf has a leaf neighbour. We allow
-nonleaves without leaf neighbours. Related approaches by the author
-concern maximum splits and structural reductions~\cite{YanM,YanR}.
+Gonzalez, Orellana and Tomba~\cite{GOT}
+treat diameter at most five, and Feng~\cite{Feng} treats diameter six.
+We give the needed single-centre inversion in star coordinates. At a central
+edge, two distinct pairs can give the same data. For instance,
+after deletion of the constant term, both \mbox{$(s-\tfrac12)(s-\tfrac16)$}
+and \mbox{$(s-\tfrac13)^2$} give \mbox{$s^2-\tfrac23s$}.
+Orellana and Tomba~\cite{OT} reduce Stanley's question
+to trees in which every nonleaf has a leaf neighbour. We allow nonleaves
+without leaf neighbours. For related results on maximum splits and
+structural reductions see~\cite{YanM,YanR}.
 
 \paragraph{Structure of the argument.}
-Two rounds of leaf deletion expose a double star. The remaining
-vertices with no original leaf neighbours induce a forest of matching
-number at most two. Its edges distinguish the cases. When both centres
-have leaf neighbours, we take limits in a three-colour sum. With just
-one such centre, a star and isolated vertices may give overlapping
-factors. With neither, the two most singular terms of one polynomial
-record a product and its first correction. Once the branches are known,
-rooted factorization assigns them to the two ends of the central edge.
+Two prunings expose a double star. Its vertices without original leaf
+neighbours induce a forest of matching number at most two. If both
+centres have leaf neighbours, we use a three-colour sum. With just
+one such centre, a star and isolates may give overlapping factors.
+With neither, we extract a product and its first correction.
+Rooted factorization assigns the recovered branches to the two ends.

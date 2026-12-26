@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the preprint when using this manuscript, its verification programs or its Lean proofs."
+message: "Please cite the v2.0.0 preprint when using the paper, its Lean proof or the verification code."
 title: "Trees of diameter seven are determined by their chromatic symmetric functions"
 type: software
 authors:
@@ -14,19 +14,24 @@ contact:
     affiliation: "Nankai University, Tianjin, China"
     orcid: "https://orcid.org/0009-0002-6707-6889"
     email: "2612088@mail.nankai.edu.cn"
-version: "v1.0.0"
+version: "v2.0.0"
 date-released: "2026-12-26"
 url: "https://github.com/top-ace/stanley-tree-diameter7"
 repository-code: "https://github.com/top-ace/stanley-tree-diameter7"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25647818"
+    description: "Zenodo concept DOI for all versions of the preprint and supplements."
 license:
   - CC-BY-4.0
   - MIT
   - Apache-2.0
-license-url: "https://github.com/top-ace/stanley-tree-diameter7/blob/v1.0.0/LICENSE"
+license-url: "https://github.com/top-ace/stanley-tree-diameter7/blob/v2.0.0/LICENSE"
 keywords:
   - chromatic symmetric function
   - tree reconstruction
   - algebraic combinatorics
+  - formal verification
   - Lean 4
 preferred-citation:
   type: unpublished
@@ -39,6 +44,37 @@ preferred-citation:
       email: "topaace@gmail.com"
   year: 2026
   month: 12
-  version: "v1.0.0"
-  notes: "Preprint, December 26, 2026."
+  version: "v2.0.0"
+  notes: "Preprint v2.0.0, December 26, 2026. Includes the complete proof in Lean 4.36.0."
   url: "https://github.com/top-ace/stanley-tree-diameter7"
+references:
+  - type: unpublished
+    title: "Trees of diameter seven are determined by their chromatic symmetric functions"
+    authors:
+      - family-names: Yan
+        given-names: Shuhao
+        orcid: "https://orcid.org/0009-0002-6707-6889"
+    version: "v1.0.0"
+    year: 2026
+    doi: "10.5281/zenodo.25647819"
+    notes: "Archived first edition."
+  - type: unpublished
+    title: "Reconstructing trees with at least three edges of maximum split size"
+    authors:
+      - family-names: Yan
+        given-names: Shuhao
+        orcid: "https://orcid.org/0009-0002-6707-6889"
+    year: 2026
+    version: "v3.0.0"
+    doi: "10.5281/zenodo.25651282"
+    url: "https://github.com/top-ace/stanley-tree-m3"
+  - type: unpublished
+    title: "Four structural reductions for the chromatic symmetric function of a tree"
+    authors:
+      - family-names: Yan
+        given-names: Shuhao
+        orcid: "https://orcid.org/0009-0002-6707-6889"
+    year: 2026
+    version: "v1.0.0"
+    doi: "10.5281/zenodo.25647288"
+    url: "https://github.com/top-ace/stanley-tree-reductions"
