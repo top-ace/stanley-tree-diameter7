@@ -16,9 +16,13 @@ contact:
     email: "2612088@mail.nankai.edu.cn"
 version: "v2.0.0"
 date-released: "2026-12-26"
+doi: "10.5281/zenodo.25654164"
 url: "https://github.com/top-ace/stanley-tree-diameter7"
 repository-code: "https://github.com/top-ace/stanley-tree-diameter7"
 identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25654164"
+    description: "Zenodo version DOI for v2.0.0 of the preprint and supplements."
   - type: doi
     value: "10.5281/zenodo.25647818"
     description: "Zenodo concept DOI for all versions of the preprint and supplements."
@@ -34,7 +38,7 @@ keywords:
   - formal verification
   - Lean 4
 preferred-citation:
-  type: unpublished
+  type: generic
   title: "Trees of diameter seven are determined by their chromatic symmetric functions"
   authors:
     - family-names: Yan
@@ -45,8 +49,9 @@ preferred-citation:
   year: 2026
   month: 12
   version: "v2.0.0"
+  doi: "10.5281/zenodo.25654164"
   notes: "Preprint v2.0.0, December 26, 2026. Includes the complete proof in Lean 4.36.0."
-  url: "https://github.com/top-ace/stanley-tree-diameter7"
+  url: "https://doi.org/10.5281/zenodo.25654164"
 references:
   - type: unpublished
     title: "Trees of diameter seven are determined by their chromatic symmetric functions"

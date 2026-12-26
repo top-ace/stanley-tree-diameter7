@@ -158,19 +158,20 @@ It also checks all 8,644,480 edge subsets of the trees through order 14.
 ## Citation
 
 [CITATION.cff](CITATION.cff) contains the preferred citation.
-The [Zenodo concept DOI](https://doi.org/10.5281/zenodo.25647818)
-identifies all versions. A version-specific DOI for v2.0.0 will be added
-after the new Zenodo deposit.
+
+- **Version 2.0.0 DOI:** [10.5281/zenodo.25654164](https://doi.org/10.5281/zenodo.25654164)
+- **All-versions Concept DOI:** [10.5281/zenodo.25647818](https://doi.org/10.5281/zenodo.25647818)
 
 ```bibtex
-@unpublished{YanDiameterSeven2026v2,
-  author  = {Shuhao Yan},
-  title   = {Trees of diameter seven are determined by their chromatic symmetric functions},
-  year    = {2026},
-  month   = dec,
-  version = {2.0.0},
-  note    = {Preprint v2.0.0, December 26, 2026},
-  url     = {https://github.com/top-ace/stanley-tree-diameter7}
+@misc{YanDiameterSeven2026v2,
+  author    = {Shuhao Yan},
+  title     = {Trees of diameter seven are determined by their chromatic symmetric functions},
+  year      = {2026},
+  month     = dec,
+  version   = {2.0.0},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25654164},
+  url       = {https://doi.org/10.5281/zenodo.25654164}
 }
 ```
 
